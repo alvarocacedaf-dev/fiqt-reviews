@@ -18,7 +18,7 @@ export function validateRegions(value: unknown, pages: QuestionPage[]): Question
 export function suggestQuestions(pages: QuestionPage[]) {
   const starts: { page: number; top: number; number: number; text: string }[] = [];
   for (const p of pages) for (const line of [...p.lines].sort((a, b) => a.y - b.y || a.x - b.x)) {
-    const m = line.text.match(/^\s*(?:(?:pregunta|problema|ejercicio)\s*)?(\d{1,2})\s*[.)\-:]/i);
+    const m = line.text.match(/^\s*(?:(?:pregunta|problema|ejercicio|p)\s*)?(\d{1,2})\s*[.)\-:]/i);
     const number = Number(m?.[1]);
     if (m && number >= 1 && number <= 30 && line.x < .35
       && !starts.some(s => s.page === p.page && Math.abs(s.top - line.y) < .015)) {

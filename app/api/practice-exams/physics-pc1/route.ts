@@ -30,5 +30,5 @@ export async function POST(request: Request) {
   if (data[0].pending) return NextResponse.json({ pending: true }, { status: 202, headers: { 'Cache-Control': 'private, no-store' } });
   const questions = questionsAtRank(selection.pool, count, Number(data[0].combination_rank));
   for (let i = questions.length - 1; i > 0; i--) { const j = randomInt(i + 1); [questions[i], questions[j]] = [questions[j], questions[i]]; }
-  return NextResponse.json({ restarted: data[0].restarted, questions: questions.map(q => ({ id: q.id, sourceTitle: q.sourceTitle, originalNumber: q.originalNumber, page: q.page })) }, { headers: { 'Cache-Control': 'private, no-store' } });
+  return NextResponse.json({ available: bank.questions.length, examCount: bank.examCount, restarted: data[0].restarted, questions: questions.map(q => ({ id: q.id, sourceTitle: q.sourceTitle, originalNumber: q.originalNumber, page: q.page })) }, { headers: { 'Cache-Control': 'private, no-store' } });
 }

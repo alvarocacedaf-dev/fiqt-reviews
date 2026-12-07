@@ -17,9 +17,34 @@ before(async () => {
     create policy existing_admin_policy on storage.objects for all to authenticated using(true) with check(true);
     insert into auth.users values('${user}');
     create table public.admin_worksheets(id uuid primary key,course_id uuid,title text,exam_type text,preview_file_path text);`);
-  for (const migration of ['065_unique_practice_exam_combinations','066_live_question_banks','067_exam_bank_history','068_seed_exam_history_pools']) {
+  for (const migration of ['065_unique_practice_exam_combinations','066_live_question_banks','067_exam_bank_history','068_seed_exam_history_pools','071_topics_physics_final_bank']) {
     await db.exec(await readFile(`supabase/migrations/${migration}.sql`, 'utf8'));
   }
+});
+
+test('BFI04 finals queue once, exclude other assessments and preserve independent history', async () => {
+  const migration = await readFile('supabase/migrations/071_topics_physics_final_bank.sql', 'utf8');
+  await db.exec(migration);
+  const id = '20000000-0000-0000-0000-000000000001';
+  await db.query("insert into admin_worksheets values($1,'57b81a2c-a120-4e0e-895d-703069f116ac','Examen final 2026-2','final',null)", [id]);
+  await db.query("insert into admin_worksheets values('20000000-0000-0000-0000-000000000002','57b81a2c-a120-4e0e-895d-703069f116ac','Examen parcial','midterm',null)");
+  await db.query("update admin_worksheets set preview_file_path='preview.pdf' where id=$1", [id]);
+  assert.equal((await db.query("select * from exam_bank_jobs where bank_key='bfi04-final'")).rows.length, 1);
+  const keys = ['a','b','c'];
+  const reserveTopics = async pool => (await db.query('select * from reserve_live_exam_combination($1,$2,$3,$4,2,0,1)', [user,'bfi04-final',fingerprint(pool),pool])).rows[0];
+  const used = new Set();
+  for(let i=0;i<3;i++) {
+    const result=await reserveTopics(keys);
+    assert.equal(result.restarted,false); used.add(atRank(keys,2,result.combination_rank));
+  }
+  assert.equal(used.size,3);
+  for(let i=0;i<3;i++) {
+    const pool=[...keys,'d']; const result=await reserveTopics(pool);
+    const combo=atRank(pool,2,result.combination_rank);
+    assert.equal(result.restarted,false); assert(!used.has(combo)); used.add(combo);
+  }
+  assert.equal((await reserveTopics([...keys,'d'])).restarted,true);
+  await db.query('delete from exam_bank_jobs where worksheet_id=$1',[id]);
 });
 after(() => db.close());
 async function reserve(keys, count, offset = 0, step = 1) {

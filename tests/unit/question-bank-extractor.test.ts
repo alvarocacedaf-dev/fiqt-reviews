@@ -4,6 +4,18 @@ import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { createCanvas } from '@napi-rs/canvas';
 import { openExamDocument } from '@/lib/questionBankExtractor';
 import { suggestQuestions } from '@/lib/questionBankReview';
+it('ordena el número y el título por posición aunque el PDF los almacene al revés', async () => {
+  const pdf = await PDFDocument.create(); const page = pdf.addPage([595,842]);
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  page.drawText('(2,5 puntos) Alquinos: proponga la sintesis con los reactivos indicados.', {x:65,y:720.5,size:12,font});
+  page.drawText('4.', {x:40,y:720,size:12,font});
+  page.drawText('5. Describa las reacciones y justifique los productos obtenidos.', {x:40,y:400,size:12,font});
+  const doc = await openExamDocument(await pdf.save(), true);
+  try {
+    const rendered = await doc.page(1);
+    expect(suggestQuestions([{...rendered,path:'test.jpg'}]).map(q=>q.number)).toEqual([4,5]);
+  } finally { await doc.close(); }
+},30000);
 it('renderiza un PDF conservando sus figuras y extrae sus números', async () => {
   const pdf = await PDFDocument.create(); const page = pdf.addPage([595,842]);
   const font = await pdf.embedFont(StandardFonts.Helvetica);

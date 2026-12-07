@@ -112,6 +112,7 @@ async function readApiResponse(response: Response) {
     error?: string;
     key?: string;
     uploadUrl?: string;
+    bankNotice?: string;
   };
   if (!response.ok) throw new Error(result.error || 'La operación no pudo completarse.');
   return result;
@@ -159,7 +160,7 @@ async function uploadLibraryFile({
   }
 
   try {
-    await readApiResponse(await fetch(`${apiBase}/confirm`, {
+    return await readApiResponse(await fetch(`${apiBase}/confirm`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -206,6 +207,7 @@ export function AdminWorksheetUploadForm({
   const isDonationForm = apiBaseOverride === '/api/worksheet-donations';
   const formRef = useRef<HTMLFormElement>(null);
   const [pending, setPending] = useState(false);
+  const [bankNotices, setBankNotices] = useState<string[]>([]);
   const [message, setMessage] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const [selectedCourseId, setSelectedCourseId] = useState('');
   const [selectedExamType, setSelectedExamType] = useState<ExamType>(isDonationForm ? 'practice' : 'other');
@@ -251,6 +253,7 @@ export function AdminWorksheetUploadForm({
     try {
       setPending(true);
       setMessage(null);
+      setBankNotices([]);
 
       if (libraryType === 'materials' && selectedExamType === 'videos' && videoSource === 'youtube') {
         if (!title) throw new Error('Escribe un título para el video de YouTube.');
@@ -293,7 +296,7 @@ export function AdminWorksheetUploadForm({
         if (namingResult.error) throw new Error(namingResult.error);
 
         const displayTitle = namingResult.title || title || file.name.replace(/\.[^.]+$/, '');
-        await uploadLibraryFile({
+        const uploaded = await uploadLibraryFile({
           file,
           courseId,
           title: displayTitle,
@@ -302,6 +305,7 @@ export function AdminWorksheetUploadForm({
           libraryType,
           apiBaseOverride,
         });
+        if (uploaded.bankNotice) setBankNotices(current => [...new Set([...current, uploaded.bankNotice!])]);
       }
 
       formRef.current?.reset();
@@ -431,6 +435,7 @@ export function AdminWorksheetUploadForm({
       </label>
       )}
 
+      {bankNotices.map(note => <p key={note} role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{note}</p>)}
       {message && (
         <p className={`rounded-xl p-3 text-sm font-bold ${
           message.type === 'success'
@@ -486,6 +491,7 @@ export function AdminWorksheetLibraryTree({
   const [selectedFolder, setSelectedFolder] = useState<{ courseId: string; examType: ExamType } | null>(null);
   const [uploadDraft, setUploadDraft] = useState<UploadDraft | null>(null);
   const [pending, setPending] = useState(false);
+  const [bankNotices, setBankNotices] = useState<string[]>([]);
   const [message, setMessage] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const [pageFiles, setPageFiles] = useState<WorksheetFile[]>([]);
   const [folderTotal, setFolderTotal] = useState(0);
@@ -626,6 +632,7 @@ export function AdminWorksheetLibraryTree({
     try {
       setPending(true);
       setMessage(null);
+      setBankNotices([]);
 
       for (const file of uploadDraft.files) {
         const extension = file.name.includes('.') ? `.${file.name.split('.').pop()!.toLowerCase()}` : '';
@@ -653,7 +660,7 @@ export function AdminWorksheetLibraryTree({
         if (namingResult.error) throw new Error(namingResult.error);
 
         const displayTitle = namingResult.title || uploadDraft.title.trim() || file.name.replace(/\.[^.]+$/, '');
-        await uploadLibraryFile({
+        const uploaded = await uploadLibraryFile({
           file,
           courseId: uploadDraft.courseId,
           title: displayTitle,
@@ -661,6 +668,7 @@ export function AdminWorksheetLibraryTree({
           academicTerm: namingResult.academicTerm ?? uploadDraft.academicTerm,
           libraryType,
         });
+        if (uploaded.bankNotice) setBankNotices(current => [...new Set([...current, uploaded.bankNotice!])]);
       }
 
       const savedCount = uploadDraft.files.length;
@@ -896,12 +904,12 @@ export function AdminWorksheetLibraryTree({
               />
             )}
 
-            {readOnly && libraryType === 'worksheets' && selectedCourse.code === 'QU328'
+            {readOnly && libraryType === 'worksheets' && ['QU328', 'BFI04'].includes(selectedCourse.code ?? '')
               && selectedFolder.examType === 'final' && selectedFiles.length > 0
               && (unlockAllCourses || unlockedCourses.has(selectedFolder.courseId)) && (
               <div className="mt-4 rounded-2xl border border-slate-200 p-3">
-                <a className="btn-primary inline-flex text-sm" href="/planchas-administracion/generar-examen?bank=qu328-final">Generar examen final para practicar</a>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">Genera un examen con preguntas al azar de los finales pasados de Química Orgánica I, recopiladas y revisadas con apoyo de IA.</p>
+                <a className="btn-primary inline-flex text-sm" href={`/planchas-administracion/generar-examen?bank=${selectedCourse.code === 'BFI04' ? 'bfi04-final' : 'qu328-final'}`}>Generar examen final para practicar</a>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">Genera un examen con preguntas al azar de los finales pasados de {selectedCourse.name}, recopiladas y revisadas con apoyo de IA.</p>
               </div>
             )}
 
@@ -959,6 +967,7 @@ export function AdminWorksheetLibraryTree({
                     onClick={() => {
                       setUploadDraft(null);
                       setMessage(null);
+                      setBankNotices([]);
                     }}
                     type="button"
                   >
@@ -968,6 +977,7 @@ export function AdminWorksheetLibraryTree({
               </section>
             )}
 
+            {!readOnly && bankNotices.map(note => <p key={note} role="status" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{note}</p>)}
             {!readOnly && message && (
               <p className={`mt-4 rounded-xl p-3 text-sm font-bold ${
                 message.type === 'success'

@@ -8,7 +8,7 @@ export type BundledCourseMaterial = {
   fileName: string;
   mimeType: string;
   fileSize: number;
-  fileType: 'PDF' | 'DOCX' | 'XLSX' | 'ZIP';
+  fileType: 'PDF' | 'DOCX' | 'XLSX' | 'IMAGE' | 'ZIP';
   contents: string;
   downloadLabel: string;
   professorIds?: string[];
@@ -255,6 +255,34 @@ export const bundledCourseMaterials: BundledCourseMaterial[] = [
     fileType: 'XLSX',
     contents: '1 libro de Excel',
     downloadLabel: 'Abrir archivo',
+  },
+  {
+    id: 'qu428-papel-triangular',
+    courseCodes: ['QU428'],
+    title: 'Papel triangular',
+    description: 'Material complementario de Fisicoquímica II.',
+    materialType: 'other',
+    fileUrl: '/materiales/qu428-papel-triangular.pdf',
+    fileName: 'QU428-Papel-triangular.pdf',
+    mimeType: 'application/pdf',
+    fileSize: 463_713,
+    fileType: 'PDF',
+    contents: '1 documento PDF',
+    downloadLabel: 'Abrir archivo',
+  },
+  {
+    id: 'qu428-curva-enfriamiento-diagrama-fases',
+    courseCodes: ['QU428'],
+    title: 'Curva de enfriamiento y diagrama de fases',
+    description: 'Imagen complementaria de Fisicoquímica II.',
+    materialType: 'other',
+    fileUrl: '/materiales/qu428-curva-enfriamiento-diagrama-fases.jpeg',
+    fileName: 'QU428-Curva-enfriamiento-diagrama-fases.jpeg',
+    mimeType: 'image/jpeg',
+    fileSize: 100_305,
+    fileType: 'IMAGE',
+    contents: '1 imagen JPEG',
+    downloadLabel: 'Abrir imagen',
   },
   {
     id: 'qu428-clases-2025-2',

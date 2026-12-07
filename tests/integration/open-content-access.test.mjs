@@ -32,12 +32,22 @@ test('preserves moderation blocks and owner exception', async () => {
   await db.exec("set test.owner = 'false'; set test.blocked = 'false'");
 });
 test('closing the switch restores thresholds and preserves campaign beneficiaries', async () => {
-  await db.exec(`create or replace function public.has_open_content_access() returns boolean language sql stable security invoker set search_path=public as $$ select false $$`);
+  const closingMigration = await readFile('supabase/migrations/070_end_temporary_open_content_access.sql','utf8');
+  await db.exec(closingMigration);
+  await db.exec(closingMigration); // Safe if the owner runs the migration twice.
   assert.deepEqual(await access(),{open:false,community:false});
   await db.query("insert into reviews values($1,'approved'),($1,'approved');",[user]);
   await db.query("insert into worksheet_donations values($1,'approved');",[user]);
   assert.equal((await access()).community,true);
+  assert.equal((await db.query('select count(*)::int as n from reviews')).rows[0].n,2);
+  assert.equal((await db.query('select count(*)::int as n from worksheet_donations')).rows[0].n,1);
   await db.exec('delete from reviews; delete from worksheet_donations;');
   await db.exec("set test.campaign = 'true'");
   assert.equal((await access()).community,true);
+  assert.equal((await access()).open,false);
+  await db.exec("set test.blocked = 'true'");
+  assert.equal((await access()).community,false);
+  await db.exec("set test.owner = 'true'");
+  assert.equal((await access()).community,true);
+  assert.equal((await db.query("select has_function_privilege('anon','has_open_content_access()','execute') as allowed")).rows[0].allowed,false);
 });

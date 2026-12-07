@@ -1,0 +1,2791 @@
+{
+  "version": 1,
+  "courseId": "57b81a2c-a120-4e0e-895d-703069f116ac",
+  "courseCode": "BFI04",
+  "courseName": "Tópicos Especiales en Física",
+  "examType": "final",
+  "examCount": 13,
+  "questions": [
+    {
+      "id": "bfi04-final-2018-3-s0-q1",
+      "duplicateKey": "bfi04-final-2018-3-s0-q1",
+      "originalNumber": 1,
+      "sourceId": "436506a1-75c2-40b7-8112-68e0b03b9133",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2018-3",
+      "term": "2018-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "436506a1-75c2-40b7-8112-68e0b03b9133"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2018-3-s0-q1.jpg",
+      "status": "reviewed",
+      "sha256": "26ffed25563ed935f40335d8205fccc13dc0ff8b3f2fae12bf83616525c134c8",
+      "width": 654,
+      "height": 228,
+      "printWidth": 265.32,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2018-3.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          0,
+          1,
+          30,
+          394,
+          342,
+          495
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2018-3-s0-q2",
+      "duplicateKey": "bfi04-final-2018-3-s0-q2",
+      "originalNumber": 2,
+      "sourceId": "436506a1-75c2-40b7-8112-68e0b03b9133",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2018-3",
+      "term": "2018-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "436506a1-75c2-40b7-8112-68e0b03b9133"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2018-3-s0-q2.jpg",
+      "status": "reviewed",
+      "sha256": "d9622363759383f6e7037a617b0fc9c1ee3b9757ee2032c6a79af3c5b0d193ef",
+      "width": 1280,
+      "height": 405,
+      "printWidth": 528.95,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2018-3.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          0,
+          1,
+          38,
+          235,
+          660,
+          312
+        ],
+        [
+          0,
+          1,
+          20,
+          501,
+          345,
+          607
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2018-3-s0-q3",
+      "duplicateKey": "bfi04-final-2018-3-s0-q3",
+      "originalNumber": 3,
+      "sourceId": "436506a1-75c2-40b7-8112-68e0b03b9133",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2018-3",
+      "term": "2018-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "436506a1-75c2-40b7-8112-68e0b03b9133"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2018-3-s0-q3.jpg",
+      "status": "reviewed",
+      "sha256": "ea67affaddbb09a957b90f433ccdf56d1417f92a0ec7da0b6c8c2b2133ca4754",
+      "width": 1280,
+      "height": 570,
+      "printWidth": 528.95,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2018-3.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          0,
+          1,
+          38,
+          235,
+          660,
+          312
+        ],
+        [
+          0,
+          1,
+          15,
+          612,
+          344,
+          724
+        ],
+        [
+          0,
+          1,
+          362,
+          393,
+          660,
+          463
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2018-3-s0-q4",
+      "duplicateKey": "bfi04-final-2018-3-s0-q4",
+      "originalNumber": 4,
+      "sourceId": "436506a1-75c2-40b7-8112-68e0b03b9133",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2018-3",
+      "term": "2018-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "436506a1-75c2-40b7-8112-68e0b03b9133"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2018-3-s0-q4.jpg",
+      "status": "reviewed",
+      "sha256": "2cdd9fb7cd81a5ed487cf7c0080b67f57026d14045b054da6c5d168bd7003d6a",
+      "width": 1294,
+      "height": 378,
+      "printWidth": 534.9,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2018-3.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          0,
+          1,
+          37,
+          322,
+          666,
+          387
+        ],
+        [
+          0,
+          1,
+          345,
+          479,
+          650,
+          583
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2018-3-s0-q5",
+      "duplicateKey": "bfi04-final-2018-3-s0-q5",
+      "originalNumber": 5,
+      "sourceId": "436506a1-75c2-40b7-8112-68e0b03b9133",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2018-3",
+      "term": "2018-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "436506a1-75c2-40b7-8112-68e0b03b9133"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2018-3-s0-q5.jpg",
+      "status": "reviewed",
+      "sha256": "99d6af9d5bf0146882ad502944737168c67f9f859e8df5b16e47fa478cc86a37",
+      "width": 1280,
+      "height": 449,
+      "printWidth": 528.95,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2018-3.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          0,
+          1,
+          38,
+          235,
+          660,
+          312
+        ],
+        [
+          0,
+          1,
+          347,
+          596,
+          650,
+          724
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2018-3-s0-q6",
+      "duplicateKey": "bfi04-final-2018-3-s0-q6",
+      "originalNumber": 6,
+      "sourceId": "436506a1-75c2-40b7-8112-68e0b03b9133",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2018-3",
+      "term": "2018-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "436506a1-75c2-40b7-8112-68e0b03b9133"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2018-3-s0-q6.jpg",
+      "status": "reviewed",
+      "sha256": "cc96f9300721117c658b4f41cde317facb93b3655645f6ab299dc793a7a1e754",
+      "width": 1280,
+      "height": 496,
+      "printWidth": 528.95,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2018-3.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          0,
+          1,
+          38,
+          235,
+          660,
+          312
+        ],
+        [
+          0,
+          1,
+          14,
+          731,
+          494,
+          787
+        ],
+        [
+          0,
+          1,
+          22,
+          789,
+          534,
+          878
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-1-s1-q1",
+      "duplicateKey": "bfi04-final-2019-1-s1-q1",
+      "originalNumber": 1,
+      "sourceId": "a8ecb09f-c242-4754-863f-bda900733702",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-1",
+      "term": "2019-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "a8ecb09f-c242-4754-863f-bda900733702"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-1-s1-q1.jpg",
+      "status": "reviewed",
+      "sha256": "95502d23397bc6e72daa7b77a1e92854512b7434440959b40273862d8739dca4",
+      "width": 1357,
+      "height": 325,
+      "printWidth": 454.96,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          1,
+          1,
+          76,
+          261,
+          575,
+          313
+        ],
+        [
+          1,
+          1,
+          76,
+          323,
+          611,
+          387
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-1-s1-q2",
+      "duplicateKey": "bfi04-final-2019-1-s1-q2",
+      "originalNumber": 2,
+      "sourceId": "a8ecb09f-c242-4754-863f-bda900733702",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-1",
+      "term": "2019-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "a8ecb09f-c242-4754-863f-bda900733702"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-1-s1-q2.jpg",
+      "status": "reviewed",
+      "sha256": "6e2c2723d118e381890e4c319c43c125eeece2cff313b367eb82c229e5f710b3",
+      "width": 1350,
+      "height": 412,
+      "printWidth": 452.41,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          1,
+          1,
+          76,
+          261,
+          575,
+          313
+        ],
+        [
+          1,
+          1,
+          76,
+          400,
+          608,
+          499
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-1-s1-q3",
+      "duplicateKey": "bfi04-final-2019-1-s1-q3",
+      "originalNumber": 3,
+      "sourceId": "a8ecb09f-c242-4754-863f-bda900733702",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-1",
+      "term": "2019-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "a8ecb09f-c242-4754-863f-bda900733702"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-1-s1-q3.jpg",
+      "status": "reviewed",
+      "sha256": "3856d325edd1e8d536c9cd85b7c2753043e5b02e1725efa7ec91da4aefd0d35b",
+      "width": 1357,
+      "height": 380,
+      "printWidth": 454.96,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          1,
+          1,
+          76,
+          261,
+          575,
+          313
+        ],
+        [
+          1,
+          1,
+          76,
+          509,
+          611,
+          559
+        ],
+        [
+          1,
+          1,
+          77,
+          557,
+          366,
+          588
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-1-s1-q4",
+      "duplicateKey": "bfi04-final-2019-1-s1-q4",
+      "originalNumber": 4,
+      "sourceId": "a8ecb09f-c242-4754-863f-bda900733702",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-1",
+      "term": "2019-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "a8ecb09f-c242-4754-863f-bda900733702"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-1-s1-q4.jpg",
+      "status": "reviewed",
+      "sha256": "0a4accd8ec6456a4cd2e445db6164bea3e38879b79afc057adbf7214975b3488",
+      "width": 832,
+      "height": 584,
+      "printWidth": 275.53,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          1,
+          1,
+          78,
+          598,
+          402,
+          678
+        ],
+        [
+          1,
+          1,
+          402,
+          562,
+          543,
+          702
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-1-s1-q5",
+      "duplicateKey": "bfi04-final-2019-1-s1-q5",
+      "originalNumber": 5,
+      "sourceId": "a8ecb09f-c242-4754-863f-bda900733702",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-1",
+      "term": "2019-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "a8ecb09f-c242-4754-863f-bda900733702"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-1-s1-q5.jpg",
+      "status": "reviewed",
+      "sha256": "b585da6f4fa5e09c2692d1483678353b5514233ffdc81af8a5ce3cae7490d96a",
+      "width": 1367,
+      "height": 216,
+      "printWidth": 458.37,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          1,
+          1,
+          78,
+          704,
+          617,
+          781
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-2-s6-q1",
+      "duplicateKey": "bfi04-final-2019-2-s6-q1",
+      "originalNumber": 1,
+      "sourceId": "69fd1b8e-0318-4428-9811-1a49f282308f",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-2 — PARTE 1",
+      "term": "2019-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "69fd1b8e-0318-4428-9811-1a49f282308f"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-2-s6-q1.jpg",
+      "status": "reviewed",
+      "sha256": "f8db37246af952acea9550067b051dd496ef2de188a166a31e4158a281398e4a",
+      "width": 534,
+      "height": 234,
+      "printWidth": 435.4,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-2 PARTE 1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          6,
+          1,
+          101,
+          258,
+          588,
+          313
+        ],
+        [
+          6,
+          1,
+          96,
+          320,
+          608,
+          463
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-2-s6-q2",
+      "duplicateKey": "bfi04-final-2019-2-s6-q2",
+      "originalNumber": 2,
+      "sourceId": "69fd1b8e-0318-4428-9811-1a49f282308f",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-2 — PARTE 1",
+      "term": "2019-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "69fd1b8e-0318-4428-9811-1a49f282308f"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-2-s6-q2.jpg",
+      "status": "reviewed",
+      "sha256": "cfbd232935bd75fec5cb53e29743da5bb4bc3992b0112414160fa7b7d502f93d",
+      "width": 534,
+      "height": 238,
+      "printWidth": 435.4,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-2 PARTE 1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          6,
+          1,
+          94,
+          488,
+          606,
+          703
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-2-s6-q3",
+      "duplicateKey": "bfi04-final-2019-2-s6-q3",
+      "originalNumber": 3,
+      "sourceId": "69fd1b8e-0318-4428-9811-1a49f282308f",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-2 — PARTE 1",
+      "term": "2019-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "69fd1b8e-0318-4428-9811-1a49f282308f"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-2-s6-q3.jpg",
+      "status": "reviewed",
+      "sha256": "4c59935b9f775d16896f183a3e98bed610570dfe682b2f43a88c96900e46c06f",
+      "width": 550,
+      "height": 176,
+      "printWidth": 449.01,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-2 PARTE 1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          6,
+          1,
+          101,
+          258,
+          588,
+          313
+        ],
+        [
+          6,
+          1,
+          91,
+          726,
+          619,
+          811
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-2-s6-q4",
+      "duplicateKey": "bfi04-final-2019-2-s6-q4",
+      "originalNumber": 4,
+      "sourceId": "69fd1b8e-0318-4428-9811-1a49f282308f",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-2 — PARTE 1 + Examen final de Tópicos Especiales en Física 2019-2 — PARTE 2",
+      "term": "2019-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "69fd1b8e-0318-4428-9811-1a49f282308f",
+        "f2fd4f77-8975-4bac-940a-1f2f21d78714"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-2-s6-q4.jpg",
+      "status": "reviewed",
+      "sha256": "1575c7ddca0cd95840749b363d6934ff0101e1514311aabb1fdc916e014d92ff",
+      "width": 539,
+      "height": 169,
+      "printWidth": 439.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-2 PARTE 1.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          6,
+          1,
+          90,
+          832,
+          607,
+          901
+        ],
+        [
+          7,
+          1,
+          90,
+          84,
+          601,
+          149
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2019-2-s7-q5",
+      "duplicateKey": "bfi04-final-2019-2-s7-q5",
+      "originalNumber": 5,
+      "sourceId": "f2fd4f77-8975-4bac-940a-1f2f21d78714",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2019-2 — PARTE 2",
+      "term": "2019-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "f2fd4f77-8975-4bac-940a-1f2f21d78714"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2019-2-s7-q5.jpg",
+      "status": "reviewed",
+      "sha256": "b85f5a5b60bac7816600db6913436fdf304dd7246c4e2f03fa9023fbf74309dd",
+      "width": 259,
+      "height": 121,
+      "printWidth": 200.69,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2019-2 PARTE 2.jpg",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          7,
+          1,
+          90,
+          174,
+          326,
+          272
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2022-2-s9-q1",
+      "duplicateKey": "bfi04-final-2022-2-s9-q1",
+      "originalNumber": 1,
+      "sourceId": "d3e314a9-8abf-43bc-902a-23d026fdf2a2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2022-2",
+      "term": "2022-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "d3e314a9-8abf-43bc-902a-23d026fdf2a2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2022-2-s9-q1.jpg",
+      "status": "reviewed",
+      "sha256": "8e431fe3f1613e2f2d4913b1fae5f3ab59032053b1fc8267c3c4a5de2c43903e",
+      "width": 1077,
+      "height": 834,
+      "printWidth": 443.06,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2022-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          9,
+          1,
+          73,
+          498,
+          594,
+          899
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2022-2-s9-q2",
+      "duplicateKey": "bfi04-final-2022-2-s9-q2",
+      "originalNumber": 2,
+      "sourceId": "d3e314a9-8abf-43bc-902a-23d026fdf2a2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2022-2",
+      "term": "2022-2",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "d3e314a9-8abf-43bc-902a-23d026fdf2a2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2022-2-s9-q2.jpg",
+      "status": "reviewed",
+      "sha256": "bdb1e5a6e94bc2e2dd3bbabd2cf1f271992531e1a4d3e53700a031b1aef8cfee",
+      "width": 1068,
+      "height": 196,
+      "printWidth": 439.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2022-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          9,
+          2,
+          77,
+          108,
+          594,
+          193
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2022-2-s9-q3",
+      "duplicateKey": "bfi04-final-2022-2-s9-q3",
+      "originalNumber": 3,
+      "sourceId": "d3e314a9-8abf-43bc-902a-23d026fdf2a2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2022-2",
+      "term": "2022-2",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "d3e314a9-8abf-43bc-902a-23d026fdf2a2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2022-2-s9-q3.jpg",
+      "status": "reviewed",
+      "sha256": "500851a7bd13b83a87ddc51400f97cde6c85187401055185428cdfa5780d0bd8",
+      "width": 1068,
+      "height": 198,
+      "printWidth": 439.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2022-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          9,
+          2,
+          77,
+          207,
+          594,
+          293
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2022-2-s9-q4",
+      "duplicateKey": "bfi04-final-2022-2-s9-q4",
+      "originalNumber": 4,
+      "sourceId": "d3e314a9-8abf-43bc-902a-23d026fdf2a2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2022-2",
+      "term": "2022-2",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "d3e314a9-8abf-43bc-902a-23d026fdf2a2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2022-2-s9-q4.jpg",
+      "status": "reviewed",
+      "sha256": "47b1636b9c2b91686d15d489f8b5924601ca42307440bee8dc6e363510f3b94a",
+      "width": 1068,
+      "height": 234,
+      "printWidth": 439.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2022-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          9,
+          2,
+          77,
+          307,
+          594,
+          411
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2022-2-s9-q5",
+      "duplicateKey": "bfi04-final-2022-2-s9-q5",
+      "originalNumber": 5,
+      "sourceId": "d3e314a9-8abf-43bc-902a-23d026fdf2a2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2022-2",
+      "term": "2022-2",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "d3e314a9-8abf-43bc-902a-23d026fdf2a2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2022-2-s9-q5.jpg",
+      "status": "reviewed",
+      "sha256": "9ab9cf7f426211966706bba17eae3c3fe5653c1a14a80b6cd1f43994b93fb1b5",
+      "width": 1068,
+      "height": 101,
+      "printWidth": 439.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2022-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          9,
+          2,
+          77,
+          423,
+          594,
+          461
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2022-2-s9-q6",
+      "duplicateKey": "bfi04-final-2022-2-s9-q6",
+      "originalNumber": 6,
+      "sourceId": "d3e314a9-8abf-43bc-902a-23d026fdf2a2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2022-2",
+      "term": "2022-2",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "d3e314a9-8abf-43bc-902a-23d026fdf2a2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2022-2-s9-q6.jpg",
+      "status": "reviewed",
+      "sha256": "16c3f72b49a189b5309f1025ae79dae796ab46d76dec6d955149c628c59f905f",
+      "width": 1068,
+      "height": 206,
+      "printWidth": 439.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2022-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          9,
+          2,
+          77,
+          473,
+          594,
+          563
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-1-s11-q1",
+      "duplicateKey": "bfi04-final-2023-1-s11-q1",
+      "originalNumber": 1,
+      "sourceId": "bb92b7a6-2563-4c72-bfba-dca2d073f9eb",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-1",
+      "term": "2023-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bb92b7a6-2563-4c72-bfba-dca2d073f9eb"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-1-s11-q1.jpg",
+      "status": "reviewed",
+      "sha256": "b9ffade107d13ce88d8690c82a02fd7098e26513322721b4703e92d799f3d245",
+      "width": 1113,
+      "height": 360,
+      "printWidth": 458.37,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-1.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          11,
+          1,
+          70,
+          377,
+          602,
+          412
+        ],
+        [
+          11,
+          1,
+          68,
+          432,
+          607,
+          558
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-1-s11-q2",
+      "duplicateKey": "bfi04-final-2023-1-s11-q2",
+      "originalNumber": 2,
+      "sourceId": "bb92b7a6-2563-4c72-bfba-dca2d073f9eb",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-1",
+      "term": "2023-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bb92b7a6-2563-4c72-bfba-dca2d073f9eb"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-1-s11-q2.jpg",
+      "status": "reviewed",
+      "sha256": "f4b9bb3e286d54b929c1c9b418f1217489cff0b050e7d36a16d8eaf43d937125",
+      "width": 1109,
+      "height": 199,
+      "printWidth": 456.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-1.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          11,
+          1,
+          70,
+          377,
+          602,
+          412
+        ],
+        [
+          11,
+          1,
+          68,
+          566,
+          605,
+          612
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-1-s11-q3",
+      "duplicateKey": "bfi04-final-2023-1-s11-q3",
+      "originalNumber": 3,
+      "sourceId": "bb92b7a6-2563-4c72-bfba-dca2d073f9eb",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-1",
+      "term": "2023-1",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "sourceIds": [
+        "bb92b7a6-2563-4c72-bfba-dca2d073f9eb"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-1-s11-q3.jpg",
+      "status": "reviewed",
+      "sha256": "10883c18d4139e27418b8731183c7f411f50dc884f463a2fe68899b489b8f37a",
+      "width": 1109,
+      "height": 1080,
+      "printWidth": 456.66,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-1.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          11,
+          1,
+          68,
+          619,
+          605,
+          773
+        ],
+        [
+          11,
+          2,
+          90,
+          90,
+          548,
+          453
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-1-s11-q4",
+      "duplicateKey": "bfi04-final-2023-1-s11-q4",
+      "originalNumber": 4,
+      "sourceId": "bb92b7a6-2563-4c72-bfba-dca2d073f9eb",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-1",
+      "term": "2023-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "bb92b7a6-2563-4c72-bfba-dca2d073f9eb"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-1-s11-q4.jpg",
+      "status": "reviewed",
+      "sha256": "f61d82842105b94ec7e5b5fe324029e5c8fb28b7166fc7d0db3ec896529b0b19",
+      "width": 1123,
+      "height": 214,
+      "printWidth": 462.62,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-1.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          11,
+          2,
+          66,
+          460,
+          610,
+          554
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-1-s11-q5",
+      "duplicateKey": "bfi04-final-2023-1-s11-q5",
+      "originalNumber": 5,
+      "sourceId": "bb92b7a6-2563-4c72-bfba-dca2d073f9eb",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-1",
+      "term": "2023-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "bb92b7a6-2563-4c72-bfba-dca2d073f9eb"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-1-s11-q5.jpg",
+      "status": "reviewed",
+      "sha256": "06322289712eee262cab7fa4ab8049dafe1ede692619e7eb3a836c3795de9a47",
+      "width": 1089,
+      "height": 317,
+      "printWidth": 448.16,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-1.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          11,
+          2,
+          65,
+          559,
+          592,
+          704
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-1-s11-q6",
+      "duplicateKey": "bfi04-final-2023-1-s11-q6",
+      "originalNumber": 6,
+      "sourceId": "bb92b7a6-2563-4c72-bfba-dca2d073f9eb",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-1",
+      "term": "2023-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "bb92b7a6-2563-4c72-bfba-dca2d073f9eb"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-1-s11-q6.jpg",
+      "status": "reviewed",
+      "sha256": "b759e766abd8dbb53c26fea6b6c21c35bc9b2ff333a3c130392b5bec6edc5c60",
+      "width": 1091,
+      "height": 455,
+      "printWidth": 449.01,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-1.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          11,
+          2,
+          65,
+          717,
+          593,
+          930
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-2-s13-q1",
+      "duplicateKey": "bfi04-final-2023-2-s13-q1",
+      "originalNumber": 1,
+      "sourceId": "db48016c-53af-48bb-bed5-1d385985d372",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-2",
+      "term": "2023-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "db48016c-53af-48bb-bed5-1d385985d372"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-2-s13-q1.jpg",
+      "status": "reviewed",
+      "sha256": "8657559a72d677f44658b6b1039d5c8ccd777d55021e6a852f419ef20d3fec4b",
+      "width": 509,
+      "height": 335,
+      "printWidth": 204.1,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-2.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          13,
+          1,
+          107,
+          319,
+          347,
+          473
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-2-s13-q2",
+      "duplicateKey": "bfi04-final-2023-2-s13-q2",
+      "originalNumber": 2,
+      "sourceId": "db48016c-53af-48bb-bed5-1d385985d372",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-2",
+      "term": "2023-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "db48016c-53af-48bb-bed5-1d385985d372"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-2-s13-q2.jpg",
+      "status": "reviewed",
+      "sha256": "1b362dc8927d2914753168ef7a05e8301050a610d3123ea46e8fbaefc0fecf4e",
+      "width": 515,
+      "height": 599,
+      "printWidth": 206.65,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-2.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          13,
+          1,
+          106,
+          478,
+          349,
+          763
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-2-s13-q3",
+      "duplicateKey": "bfi04-final-2023-2-s13-q3",
+      "originalNumber": 3,
+      "sourceId": "db48016c-53af-48bb-bed5-1d385985d372",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-2",
+      "term": "2023-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "db48016c-53af-48bb-bed5-1d385985d372"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-2-s13-q3.jpg",
+      "status": "reviewed",
+      "sha256": "cfd247bb393ecbde3188d343048b7dca938efcd36bdaf5a3190b17443dfc3cc7",
+      "width": 513,
+      "height": 348,
+      "printWidth": 205.8,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-2.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          13,
+          1,
+          359,
+          318,
+          601,
+          478
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-2-s13-q4",
+      "duplicateKey": "bfi04-final-2023-2-s13-q4",
+      "originalNumber": 4,
+      "sourceId": "db48016c-53af-48bb-bed5-1d385985d372",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-2",
+      "term": "2023-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "db48016c-53af-48bb-bed5-1d385985d372"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-2-s13-q4.jpg",
+      "status": "reviewed",
+      "sha256": "4acd84c994e790e2daa849f3b191f22464abaff1fdbbcab87f27f5556cbe5e9a",
+      "width": 509,
+      "height": 175,
+      "printWidth": 204.1,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-2.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          13,
+          1,
+          363,
+          484,
+          603,
+          559
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-3-s15-q1",
+      "duplicateKey": "bfi04-final-2023-3-s15-q1",
+      "originalNumber": 1,
+      "sourceId": "30529fd1-5012-4549-9301-b0f8cd9220d2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-3",
+      "term": "2023-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "30529fd1-5012-4549-9301-b0f8cd9220d2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-3-s15-q1.jpg",
+      "status": "reviewed",
+      "sha256": "bd22a58c5f0bb1e99645c3e4a9b2f4fa70e019649c4a328585e46e8ac8be2726",
+      "width": 744,
+      "height": 409,
+      "printWidth": 248.32,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-3.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          15,
+          1,
+          36,
+          219,
+          328,
+          375
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-3-s15-q2",
+      "duplicateKey": "bfi04-final-2023-3-s15-q2",
+      "originalNumber": 2,
+      "sourceId": "30529fd1-5012-4549-9301-b0f8cd9220d2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-3",
+      "term": "2023-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "30529fd1-5012-4549-9301-b0f8cd9220d2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-3-s15-q2.jpg",
+      "status": "reviewed",
+      "sha256": "c636c074e758152f6962980ba4aebe45a4618f9c715bd47103ab91c2abafeb4e",
+      "width": 767,
+      "height": 598,
+      "printWidth": 255.97,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-3.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          15,
+          1,
+          31,
+          380,
+          332,
+          613
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-3-s15-q3",
+      "duplicateKey": "bfi04-final-2023-3-s15-q3",
+      "originalNumber": 3,
+      "sourceId": "30529fd1-5012-4549-9301-b0f8cd9220d2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-3",
+      "term": "2023-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "30529fd1-5012-4549-9301-b0f8cd9220d2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-3-s15-q3.jpg",
+      "status": "reviewed",
+      "sha256": "205acbe71b44729c0148cea598b6fa8380cbf1c17b3803bee3ea95f7db2315a7",
+      "width": 811,
+      "height": 197,
+      "printWidth": 271.28,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-3.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          15,
+          1,
+          343,
+          217,
+          662,
+          287
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-3-s15-q4",
+      "duplicateKey": "bfi04-final-2023-3-s15-q4",
+      "originalNumber": 4,
+      "sourceId": "30529fd1-5012-4549-9301-b0f8cd9220d2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-3",
+      "term": "2023-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "30529fd1-5012-4549-9301-b0f8cd9220d2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-3-s15-q4.jpg",
+      "status": "reviewed",
+      "sha256": "1b3d6dfc9f78eb0ab60bf3630253421bebe7d308ae910b331aa9a34eab7567a6",
+      "width": 829,
+      "height": 323,
+      "printWidth": 277.23,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-3.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          15,
+          1,
+          341,
+          302,
+          667,
+          423
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2023-3-s15-q5",
+      "duplicateKey": "bfi04-final-2023-3-s15-q5",
+      "originalNumber": 5,
+      "sourceId": "30529fd1-5012-4549-9301-b0f8cd9220d2",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2023-3",
+      "term": "2023-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "30529fd1-5012-4549-9301-b0f8cd9220d2"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2023-3-s15-q5.jpg",
+      "status": "reviewed",
+      "sha256": "0ecd0785601b3acdcde01f6bef1c6948e0df28daa812ac5efed46ffa91123eb4",
+      "width": 819,
+      "height": 307,
+      "printWidth": 273.83,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2023-3.jpg",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          15,
+          1,
+          341,
+          438,
+          663,
+          553
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2024-1-s16-q1",
+      "duplicateKey": "bfi04-final-2024-1-s16-q1",
+      "originalNumber": 1,
+      "sourceId": "4694d208-3ada-4a80-98fb-7e709a0b8f60",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2024-1",
+      "term": "2024-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "4694d208-3ada-4a80-98fb-7e709a0b8f60"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2024-1-s16-q1.jpg",
+      "status": "reviewed",
+      "sha256": "c0c6d63644cf2b47c7ca110b22c6b6b9be5a53eaa14571a0d9fe89944567f742",
+      "width": 753,
+      "height": 590,
+      "printWidth": 306.99,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2024-1.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          16,
+          1,
+          74,
+          5,
+          435,
+          38
+        ],
+        [
+          16,
+          1,
+          79,
+          57,
+          343,
+          298
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2024-1-s16-q2",
+      "duplicateKey": "bfi04-final-2024-1-s16-q2",
+      "originalNumber": 2,
+      "sourceId": "4694d208-3ada-4a80-98fb-7e709a0b8f60",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2024-1",
+      "term": "2024-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "4694d208-3ada-4a80-98fb-7e709a0b8f60"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2024-1-s16-q2.jpg",
+      "status": "reviewed",
+      "sha256": "1261a758f8648b5d26a6a89cfb5c814e804580a74d6c931e7d7b86857a46b173",
+      "width": 616,
+      "height": 227,
+      "printWidth": 249.17,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2024-1.pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          16,
+          1,
+          52,
+          301,
+          345,
+          401
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2024-2-s19-q1",
+      "duplicateKey": "bfi04-final-2024-2-s19-q1",
+      "originalNumber": 1,
+      "sourceId": "ee327d81-ff85-4824-b2d6-b9c6c18a2653",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2024-2 — PARTE 1",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "ee327d81-ff85-4824-b2d6-b9c6c18a2653"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2024-2-s19-q1.jpg",
+      "status": "reviewed",
+      "sha256": "4b4ea1095806faf22bb99c82ed9de82773266e2164ba9569fdabef6ed205eacb",
+      "width": 338,
+      "height": 176,
+      "printWidth": 239.81,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2024-2 PARTE 1.jpg",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          19,
+          1,
+          103,
+          325,
+          385,
+          461
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2024-2-s19-q2",
+      "duplicateKey": "bfi04-final-2024-2-s19-q2",
+      "originalNumber": 2,
+      "sourceId": "ee327d81-ff85-4824-b2d6-b9c6c18a2653",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2024-2 — PARTE 1",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "ee327d81-ff85-4824-b2d6-b9c6c18a2653"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2024-2-s19-q2.jpg",
+      "status": "reviewed",
+      "sha256": "b931d76d5827746bb696070ac780e17805cbe5b7c7defc613ca6476e388eb47c",
+      "width": 337,
+      "height": 168,
+      "printWidth": 238.96,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2024-2 PARTE 1.jpg",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          19,
+          1,
+          107,
+          469,
+          388,
+          599
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2024-2-s19-q3",
+      "duplicateKey": "bfi04-final-2024-2-s19-q3",
+      "originalNumber": 3,
+      "sourceId": "ee327d81-ff85-4824-b2d6-b9c6c18a2653",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2024-2 — PARTE 1",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "ee327d81-ff85-4824-b2d6-b9c6c18a2653"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2024-2-s19-q3.jpg",
+      "status": "reviewed",
+      "sha256": "58bc37043af281ca5ac4ca1359052673af57a992c3aa6954c2fa3263f0802b28",
+      "width": 340,
+      "height": 289,
+      "printWidth": 240.66,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2024-2 PARTE 1.jpg",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          19,
+          1,
+          107,
+          610,
+          390,
+          848
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2024-2-s19-q4",
+      "duplicateKey": "bfi04-final-2024-2-s19-q4",
+      "originalNumber": 4,
+      "sourceId": "ee327d81-ff85-4824-b2d6-b9c6c18a2653",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2024-2 — PARTE 1",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "ee327d81-ff85-4824-b2d6-b9c6c18a2653"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2024-2-s19-q4.jpg",
+      "status": "reviewed",
+      "sha256": "93fbe867400b6cce53ee28cd18b71ceb4659b0939e500ad1786c4351d1b4c1ed",
+      "width": 339,
+      "height": 527,
+      "printWidth": 240.66,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2024-2 PARTE 1.jpg",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          19,
+          1,
+          393,
+          322,
+          676,
+          774
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2024-2-s20-q6",
+      "duplicateKey": "bfi04-final-2024-2-s20-q6",
+      "originalNumber": 6,
+      "sourceId": "0db99550-6e66-47d3-a04e-85db615964f4",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2024-2 — PARTE 2",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "0db99550-6e66-47d3-a04e-85db615964f4"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2024-2-s20-q6.jpg",
+      "status": "reviewed",
+      "sha256": "0c15d55c03e4bef967444212638093cdfa6182a3e72f782e0664d048e8bbc019",
+      "width": 684,
+      "height": 320,
+      "printWidth": 503.44,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2024-2 PARTE 2.jpg",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          20,
+          1,
+          46,
+          218,
+          638,
+          484
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-1-s23-q1",
+      "duplicateKey": "bfi04-final-2025-1-s23-q1",
+      "originalNumber": 1,
+      "sourceId": "cab893eb-accb-4195-b2d0-11d2fbb12a38",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-1 — PDF",
+      "term": "2025-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "cab893eb-accb-4195-b2d0-11d2fbb12a38"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-1-s23-q1.jpg",
+      "status": "reviewed",
+      "sha256": "3b2720ba7930adbad190ca6f83c484ec724eddaf591f7729058e2cb9ab7d2892",
+      "width": 1269,
+      "height": 1491,
+      "printWidth": 523.85,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-1 PDF.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          23,
+          1,
+          45,
+          326,
+          661,
+          591
+        ],
+        [
+          23,
+          1,
+          76,
+          633,
+          356,
+          929
+        ],
+        [
+          23,
+          1,
+          388,
+          633,
+          662,
+          786
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-1-s23-q2",
+      "duplicateKey": "bfi04-final-2025-1-s23-q2",
+      "originalNumber": 2,
+      "sourceId": "cab893eb-accb-4195-b2d0-11d2fbb12a38",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-1 — PDF",
+      "term": "2025-1",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "sourceIds": [
+        "cab893eb-accb-4195-b2d0-11d2fbb12a38"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-1-s23-q2.jpg",
+      "status": "reviewed",
+      "sha256": "f5f84d42a34eee1878356c154c985af1df06b82f8688d2575fa4baa544f1dcef",
+      "width": 642,
+      "height": 677,
+      "printWidth": 260.22,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-1 PDF.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          23,
+          1,
+          362,
+          831,
+          668,
+          921
+        ],
+        [
+          23,
+          2,
+          62,
+          66,
+          351,
+          293
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-1-s23-q3",
+      "duplicateKey": "bfi04-final-2025-1-s23-q3",
+      "originalNumber": 3,
+      "sourceId": "cab893eb-accb-4195-b2d0-11d2fbb12a38",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-1 — PDF",
+      "term": "2025-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "cab893eb-accb-4195-b2d0-11d2fbb12a38"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-1-s23-q3.jpg",
+      "status": "reviewed",
+      "sha256": "1f4daf71e6ce541a8475a57f6f526c70fc11b1769f80fa00a0b0962c1ad40231",
+      "width": 643,
+      "height": 391,
+      "printWidth": 260.22,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-1 PDF.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          23,
+          2,
+          44,
+          304,
+          350,
+          486
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-1-s23-q4",
+      "duplicateKey": "bfi04-final-2025-1-s23-q4",
+      "originalNumber": 4,
+      "sourceId": "cab893eb-accb-4195-b2d0-11d2fbb12a38",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-1 — PDF",
+      "term": "2025-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "cab893eb-accb-4195-b2d0-11d2fbb12a38"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-1-s23-q4.jpg",
+      "status": "reviewed",
+      "sha256": "e4c2a3def8e1d91fe37bcffeec91c8bc6127d0c8bd7fab82f2a19ee3a224095d",
+      "width": 649,
+      "height": 577,
+      "printWidth": 262.77,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-1 PDF.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          23,
+          2,
+          43,
+          498,
+          352,
+          719
+        ],
+        [
+          23,
+          2,
+          391,
+          66,
+          670,
+          113
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-1-s23-q5",
+      "duplicateKey": "bfi04-final-2025-1-s23-q5",
+      "originalNumber": 5,
+      "sourceId": "cab893eb-accb-4195-b2d0-11d2fbb12a38",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-1 — PDF",
+      "term": "2025-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "cab893eb-accb-4195-b2d0-11d2fbb12a38"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-1-s23-q5.jpg",
+      "status": "reviewed",
+      "sha256": "cb8df25ae3867c1d07cef931876a5e4b2ea9e87165db5ea474ec404fbb211dc8",
+      "width": 650,
+      "height": 608,
+      "printWidth": 263.62,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-1 PDF.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          23,
+          2,
+          364,
+          126,
+          674,
+          415
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-1-s23-q6",
+      "duplicateKey": "bfi04-final-2025-1-s23-q6",
+      "originalNumber": 6,
+      "sourceId": "cab893eb-accb-4195-b2d0-11d2fbb12a38",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-1 — PDF",
+      "term": "2025-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "cab893eb-accb-4195-b2d0-11d2fbb12a38"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-1-s23-q6.jpg",
+      "status": "reviewed",
+      "sha256": "02f34409f070cab20b899bdf80caab5bd5dbceeb58a43ed0b9cf406f48daaf3b",
+      "width": 650,
+      "height": 606,
+      "printWidth": 263.62,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-1 PDF.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          23,
+          2,
+          364,
+          431,
+          674,
+          719
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-2-s25-q1",
+      "duplicateKey": "bfi04-final-2025-2-s25-q1",
+      "originalNumber": 1,
+      "sourceId": "9017623e-c299-4ad6-9110-7c5c4c9a0b0a",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-2",
+      "term": "2025-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "9017623e-c299-4ad6-9110-7c5c4c9a0b0a"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-2-s25-q1.jpg",
+      "status": "reviewed",
+      "sha256": "163b75cd1536ab2f5f538d14eccfb9ebe6f360fac9df376e8ae0c09ea8720ee7",
+      "width": 1194,
+      "height": 463,
+      "printWidth": 492.38,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          25,
+          1,
+          80,
+          291,
+          640,
+          363
+        ],
+        [
+          25,
+          1,
+          80,
+          388,
+          659,
+          527
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-2-s25-q2",
+      "duplicateKey": "bfi04-final-2025-2-s25-q2",
+      "originalNumber": 2,
+      "sourceId": "9017623e-c299-4ad6-9110-7c5c4c9a0b0a",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-2",
+      "term": "2025-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "9017623e-c299-4ad6-9110-7c5c4c9a0b0a"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-2-s25-q2.jpg",
+      "status": "reviewed",
+      "sha256": "04a3bb4f7e047c9b0edd934a2988b3b2c6d7cfba002fdc81fd773cae20ea95b7",
+      "width": 1194,
+      "height": 407,
+      "printWidth": 492.38,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          25,
+          1,
+          80,
+          291,
+          640,
+          363
+        ],
+        [
+          25,
+          1,
+          80,
+          535,
+          659,
+          646
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-2-s25-q3",
+      "duplicateKey": "bfi04-final-2025-2-s25-q3",
+      "originalNumber": 3,
+      "sourceId": "9017623e-c299-4ad6-9110-7c5c4c9a0b0a",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-2",
+      "term": "2025-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "9017623e-c299-4ad6-9110-7c5c4c9a0b0a"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-2-s25-q3.jpg",
+      "status": "reviewed",
+      "sha256": "cb59cfbed82d6a8ac5064f0676de842d7f80f28a5ee3d0ce98f5ec833ca837bb",
+      "width": 1190,
+      "height": 437,
+      "printWidth": 490.68,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          25,
+          1,
+          80,
+          291,
+          640,
+          363
+        ],
+        [
+          25,
+          1,
+          80,
+          651,
+          657,
+          777
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-2-s25-q4",
+      "duplicateKey": "bfi04-final-2025-2-s25-q4",
+      "originalNumber": 4,
+      "sourceId": "9017623e-c299-4ad6-9110-7c5c4c9a0b0a",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-2",
+      "term": "2025-2",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "sourceIds": [
+        "9017623e-c299-4ad6-9110-7c5c4c9a0b0a"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-2-s25-q4.jpg",
+      "status": "reviewed",
+      "sha256": "3a717e7b7a6bb3c7fcd8e8a82dc47dbf2d3aac641a8d61bd219a47d5a33cf812",
+      "width": 1200,
+      "height": 368,
+      "printWidth": 494.93,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          25,
+          1,
+          80,
+          791,
+          662,
+          871
+        ],
+        [
+          25,
+          2,
+          80,
+          80,
+          661,
+          164
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-2-s25-q5",
+      "duplicateKey": "bfi04-final-2025-2-s25-q5",
+      "originalNumber": 5,
+      "sourceId": "9017623e-c299-4ad6-9110-7c5c4c9a0b0a",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-2",
+      "term": "2025-2",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "sourceIds": [
+        "9017623e-c299-4ad6-9110-7c5c4c9a0b0a"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-2-s25-q5.jpg",
+      "status": "reviewed",
+      "sha256": "5b51b6195d8a74e68f11291f2171a5f2f61d1e45137e46c51f2ec894971b22b5",
+      "width": 1198,
+      "height": 493,
+      "printWidth": 494.08,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          25,
+          1,
+          80,
+          291,
+          640,
+          363
+        ],
+        [
+          25,
+          2,
+          80,
+          170,
+          661,
+          324
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-2-s25-q6",
+      "duplicateKey": "bfi04-final-2025-2-s25-q6",
+      "originalNumber": 6,
+      "sourceId": "9017623e-c299-4ad6-9110-7c5c4c9a0b0a",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-2",
+      "term": "2025-2",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "sourceIds": [
+        "9017623e-c299-4ad6-9110-7c5c4c9a0b0a"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-2-s25-q6.jpg",
+      "status": "reviewed",
+      "sha256": "2546422490d89ad99819ca1e21c0f596230981ad502d5bda561a54768afab484",
+      "width": 1198,
+      "height": 463,
+      "printWidth": 494.08,
+      "localSource": "EXAMEN FINAL DE TOPICOS 2025-2.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          25,
+          1,
+          80,
+          291,
+          640,
+          363
+        ],
+        [
+          25,
+          2,
+          80,
+          331,
+          661,
+          470
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-3-s27-q1",
+      "duplicateKey": "bfi04-final-2025-3-s27-q1",
+      "originalNumber": 1,
+      "sourceId": "5bc19db2-6030-4388-b623-73da5e7b92dc",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-3",
+      "term": "2025-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "5bc19db2-6030-4388-b623-73da5e7b92dc"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-3-s27-q1.jpg",
+      "status": "reviewed",
+      "sha256": "ab99b2705844c63d60dfc78a71f4dc8823c35e5ead5fa5bde90661fb0734b15a",
+      "width": 616,
+      "height": 969,
+      "printWidth": 242.36,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2025-3.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          27,
+          1,
+          105,
+          302,
+          390,
+          757
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-3-s27-q2",
+      "duplicateKey": "bfi04-final-2025-3-s27-q2",
+      "originalNumber": 2,
+      "sourceId": "5bc19db2-6030-4388-b623-73da5e7b92dc",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-3",
+      "term": "2025-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "5bc19db2-6030-4388-b623-73da5e7b92dc"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-3-s27-q2.jpg",
+      "status": "reviewed",
+      "sha256": "9d40590a60f8b04dea55590b81756e3ca1a04635139ed41b151e31d710ad5d2f",
+      "width": 624,
+      "height": 788,
+      "printWidth": 245.77,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2025-3.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          27,
+          1,
+          101,
+          770,
+          390,
+          835
+        ],
+        [
+          27,
+          1,
+          409,
+          302,
+          685,
+          599
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-3-s27-q4",
+      "duplicateKey": "bfi04-final-2025-3-s27-q4",
+      "originalNumber": 4,
+      "sourceId": "5bc19db2-6030-4388-b623-73da5e7b92dc",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-3",
+      "term": "2025-3",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "5bc19db2-6030-4388-b623-73da5e7b92dc"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-3-s27-q4.jpg",
+      "status": "reviewed",
+      "sha256": "dd5a32cccbc4a0cf8ef3eeb80945a3e839941c47c0f6c25188eb14f634c6df11",
+      "width": 628,
+      "height": 895,
+      "printWidth": 247.47,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2025-3.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          27,
+          2,
+          88,
+          349,
+          379,
+          601
+        ],
+        [
+          27,
+          2,
+          409,
+          63,
+          679,
+          225
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-3-s27-q5",
+      "duplicateKey": "bfi04-final-2025-3-s27-q5",
+      "originalNumber": 5,
+      "sourceId": "5bc19db2-6030-4388-b623-73da5e7b92dc",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-3",
+      "term": "2025-3",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "5bc19db2-6030-4388-b623-73da5e7b92dc"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-3-s27-q5.jpg",
+      "status": "reviewed",
+      "sha256": "ebcd27da33caea9bed1294df25578a658c8fbc7ce7775f1d5717167bc95537b6",
+      "width": 636,
+      "height": 146,
+      "printWidth": 250.87,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2025-3.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          27,
+          2,
+          384,
+          245,
+          679,
+          304
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2025-3-s27-q6",
+      "duplicateKey": "bfi04-final-2025-3-s27-q6",
+      "originalNumber": 6,
+      "sourceId": "5bc19db2-6030-4388-b623-73da5e7b92dc",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2025-3",
+      "term": "2025-3",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "5bc19db2-6030-4388-b623-73da5e7b92dc"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2025-3-s27-q6.jpg",
+      "status": "reviewed",
+      "sha256": "b857de85b6b86088489e0d5fdb81a450f56be6f7d0922dfb6a0a7c010211eb7a",
+      "width": 643,
+      "height": 616,
+      "printWidth": 253.42,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2025-3.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          27,
+          2,
+          379,
+          318,
+          677,
+          603
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s28-q1",
+      "duplicateKey": "bfi04-final-2026-1-s28-q1",
+      "originalNumber": 1,
+      "sourceId": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bf354192-64f3-49b2-b2a9-a06688cedc3d"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s28-q1.jpg",
+      "status": "reviewed",
+      "sha256": "f5676c7bf87c129e532c047ca3a2052cbb62972d6262da89255e7e0fd969daf0",
+      "width": 620,
+      "height": 417,
+      "printWidth": 244.06,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          28,
+          1,
+          75,
+          324,
+          362,
+          513
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s28-q2",
+      "duplicateKey": "bfi04-final-2026-1-s28-q2",
+      "originalNumber": 2,
+      "sourceId": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bf354192-64f3-49b2-b2a9-a06688cedc3d"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s28-q2.jpg",
+      "status": "reviewed",
+      "sha256": "145c865b627141bd11e50e8054658a0420e589f3c928e10292111592b8790b6c",
+      "width": 620,
+      "height": 423,
+      "printWidth": 244.06,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          28,
+          1,
+          76,
+          523,
+          363,
+          715
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s28-q3",
+      "duplicateKey": "bfi04-final-2026-1-s28-q3",
+      "originalNumber": 3,
+      "sourceId": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bf354192-64f3-49b2-b2a9-a06688cedc3d"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s28-q3.jpg",
+      "status": "reviewed",
+      "sha256": "896161396f4872ffd8edc09d50c9dcaf7a642518549b24ce09a9db87fa078982",
+      "width": 620,
+      "height": 265,
+      "printWidth": 244.06,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          28,
+          1,
+          75,
+          719,
+          362,
+          835
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s28-q4",
+      "duplicateKey": "bfi04-final-2026-1-s28-q4",
+      "originalNumber": 4,
+      "sourceId": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bf354192-64f3-49b2-b2a9-a06688cedc3d"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s28-q4.jpg",
+      "status": "reviewed",
+      "sha256": "ba2fffd3c5503bf983081d5014427014b5f07b0cfb88c7eb68998ab6db0cc520",
+      "width": 634,
+      "height": 252,
+      "printWidth": 250.02,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          28,
+          1,
+          371,
+          323,
+          665,
+          433
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s28-q5",
+      "duplicateKey": "bfi04-final-2026-1-s28-q5",
+      "originalNumber": 5,
+      "sourceId": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bf354192-64f3-49b2-b2a9-a06688cedc3d"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s28-q5.jpg",
+      "status": "reviewed",
+      "sha256": "52e051766b3169769c8828a3a3b2c1b11d8d2e58a81cf6a8c244e26cb5f9b7b6",
+      "width": 629,
+      "height": 406,
+      "printWidth": 247.47,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          28,
+          1,
+          369,
+          443,
+          660,
+          627
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s28-q6",
+      "duplicateKey": "bfi04-final-2026-1-s28-q6",
+      "originalNumber": 6,
+      "sourceId": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bf354192-64f3-49b2-b2a9-a06688cedc3d"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s28-q6.jpg",
+      "status": "reviewed",
+      "sha256": "96fb73916acb7af3febd316699d39160fca280fe846a9191c33d995675e54290",
+      "width": 620,
+      "height": 134,
+      "printWidth": 244.06,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          28,
+          1,
+          371,
+          639,
+          658,
+          692
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s28-q7",
+      "duplicateKey": "bfi04-final-2026-1-s28-q7",
+      "originalNumber": 7,
+      "sourceId": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "sourceIds": [
+        "bf354192-64f3-49b2-b2a9-a06688cedc3d"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s28-q7.jpg",
+      "status": "reviewed",
+      "sha256": "6a07ee1830bcbd149f1258975ecfbb8bc71ba0d426494c5159341371639a5b64",
+      "width": 624,
+      "height": 200,
+      "printWidth": 245.77,
+      "localSource": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          28,
+          1,
+          371,
+          697,
+          660,
+          782
+        ]
+      ]
+    },
+    {
+      "id": "bfi04-final-2026-1-s29-q4",
+      "duplicateKey": "bfi04-final-2026-1-s29-q4",
+      "originalNumber": 4,
+      "sourceId": "491d469f-9439-4465-8014-585d50c92e3f",
+      "sourceTitle": "Examen final de Tópicos Especiales en Física 2026-1 — especiales de la fisica SECCIONES A Y B",
+      "term": "2026-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "sourceIds": [
+        "491d469f-9439-4465-8014-585d50c92e3f"
+      ],
+      "assetPath": "question-bank/bfi04-final/v1/bfi04-final-2026-1-s29-q4.jpg",
+      "status": "reviewed",
+      "sha256": "b336e4a47b1b3d9003df92400a34473bf79c82524fbcd98daac0d5d3b09ec320",
+      "width": 672,
+      "height": 846,
+      "printWidth": 272.98,
+      "localSource": "EXAMEN FINAL DE TÓPICOS ESPECIALES DE LA FÍSICA 2026-1 - SECCIONES A Y B.pdf",
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          29,
+          2,
+          38,
+          415,
+          349,
+          503
+        ],
+        [
+          29,
+          2,
+          348,
+          140,
+          669,
+          453
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "436506a1-75c2-40b7-8112-68e0b03b9133",
+      "title": "Examen final de Tópicos Especiales en Física 2018-3",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2018-3.pdf",
+      "sha256": "c9e7067e616ae4cae6cab029adeee9f45a61fd8a7e897ff39adb98cd870978b1",
+      "questionCount": 6,
+      "notes": ""
+    },
+    {
+      "id": "a8ecb09f-c242-4754-863f-bda900733702",
+      "title": "Examen final de Tópicos Especiales en Física 2019-1",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-1.jpg",
+      "sha256": "6018b53fcf565f8af89e2449d04542f344c8bb7ff5a30d4311630f7f996465b7",
+      "questionCount": 5,
+      "notes": ""
+    },
+    {
+      "id": "c320db23-724c-4fb0-b525-6ea1cd8dde7d",
+      "title": "Examen final de Tópicos Especiales en Física 2019-1 — SOLU 1",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-1 SOLU 1.jpg",
+      "sha256": "b348337374bd9142f2b63f2a95f9fc945474c15bce3f1d42b34d35593e3e77c6",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "6789ffdc-5a2b-4df7-ab4b-751edf65a738",
+      "title": "Examen final de Tópicos Especiales en Física 2019-1 — SOLU 2",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-1 SOLU 2.jpg",
+      "sha256": "167fe203a9a912ea18e40489f51d57cd3b51b6f6153dc9427fb1dfc9661e4838",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "15929b99-8b41-467f-8d7f-5d61d9333747",
+      "title": "Examen final de Tópicos Especiales en Física 2019-1 — SOLU 3",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-1 SOLU 3.jpg",
+      "sha256": "0d2cde9b22f012879f109115b2950d3fa73c3647f2bb3827845974f2e377f685",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "ea78bf0b-ce6a-4d1b-ae5b-3c07642f7461",
+      "title": "Examen final de Tópicos Especiales en Física 2019-1 — SOLU 4",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-1 SOLU 4.jpg",
+      "sha256": "b68fa957717225947a09f29bb6f0e3860c076b18602a877d4f6124d1c0d66da2",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "69fd1b8e-0318-4428-9811-1a49f282308f",
+      "title": "Examen final de Tópicos Especiales en Física 2019-2 — PARTE 1",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-2 PARTE 1.jpg",
+      "sha256": "541d88d063fd10920fbfd97bc8c5eed1e6dcb94fdd535445a1ffcd0597cd5a30",
+      "questionCount": 4,
+      "notes": ""
+    },
+    {
+      "id": "f2fd4f77-8975-4bac-940a-1f2f21d78714",
+      "title": "Examen final de Tópicos Especiales en Física 2019-2 — PARTE 2",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-2 PARTE 2.jpg",
+      "sha256": "7084f58ecd6fb5ef1c8a8cb2f1b5b69d5213f3fb88959beb688aa780b0666fe1",
+      "questionCount": 1,
+      "notes": ""
+    },
+    {
+      "id": "a9ea3f22-9563-4cd6-9699-1383cf25429c",
+      "title": "Examen final de Tópicos Especiales en Física 2019-2 — SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2019-2 SOLUCIONARIO.pdf",
+      "sha256": "fb390e5f644e4a0627067059002d0246e0800e0dbbb192b8da05c830fb835618",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "d3e314a9-8abf-43bc-902a-23d026fdf2a2",
+      "title": "Examen final de Tópicos Especiales en Física 2022-2",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2022-2.pdf",
+      "sha256": "083e6254bb3135b66859c0238cd9e22e5e0237199f4df3c1f6926dbd422087ab",
+      "questionCount": 6,
+      "notes": ""
+    },
+    {
+      "id": "31e11aa8-e67e-40aa-bf13-8a17c829f544",
+      "title": "Examen final de Tópicos Especiales en Física 2022-2 — SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2022-2 SOLUCIONARIO.pdf",
+      "sha256": "4f2dd36c663aef9cd71378b6daa9d1a33d99ce542ca204aab9f27e91753035f1",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "bb92b7a6-2563-4c72-bfba-dca2d073f9eb",
+      "title": "Examen final de Tópicos Especiales en Física 2023-1",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2023-1.pdf",
+      "sha256": "702578560bbfc0a1da6996175224f4f615bd3b36fa999109ab8b3b53110ddd1a",
+      "questionCount": 6,
+      "notes": ""
+    },
+    {
+      "id": "da85aa7f-f7f9-4bad-8b4c-246c0a1af89f",
+      "title": "Examen final de Tópicos Especiales en Física 2023-1 — CON SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2023-1 CON SOLUCIONARIO.pdf",
+      "sha256": "1fbef945ff823542c32d89d430cf51960983db1663cfe4024f9eb11f0b3d7487",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "db48016c-53af-48bb-bed5-1d385985d372",
+      "title": "Examen final de Tópicos Especiales en Física 2023-2",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2023-2.pdf",
+      "sha256": "1d464d3194681b1c5bbe54414a8611f0f66ba0abb7c254188210eac9e5717d69",
+      "questionCount": 4,
+      "notes": "P5/P6 repetidas de 2022-2 P5/P6."
+    },
+    {
+      "id": "12bb9f47-435b-4ea1-bb8d-5f3c418a9a84",
+      "title": "Examen final de Tópicos Especiales en Física 2023-2 — CON SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2023-2 CON SOLUCIONARIO.pdf",
+      "sha256": "4c3b49c305353255a548f4ef886e8338a6c3e70e331f1bbbc2dabc28009fb2eb",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "30529fd1-5012-4549-9301-b0f8cd9220d2",
+      "title": "Examen final de Tópicos Especiales en Física 2023-3",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2023-3.jpg",
+      "sha256": "874d7d6cba08cb39fad7f57c7f807ac432fee1dd09ccb578d53e3cdc4d73bcd4",
+      "questionCount": 5,
+      "notes": ""
+    },
+    {
+      "id": "4694d208-3ada-4a80-98fb-7e709a0b8f60",
+      "title": "Examen final de Tópicos Especiales en Física 2024-1",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2024-1.pdf",
+      "sha256": "19a335644a149e655a830377df3f7fb9c216334cf1b968bcb9bb50f4f6b4dab8",
+      "questionCount": 2,
+      "notes": "P3/P5 repetidas de 2022-2; P4/P6 se usan sin anotaciones de 2024-2. La página 2 corresponde al examen 2024-2 ya incorporado. P1 omite solo una anotación entre título e inciso a."
+    },
+    {
+      "id": "ea69ecac-2ee6-4636-af3a-2e4d863a8a6c",
+      "title": "Examen final de Tópicos Especiales en Física 2024-1 — SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2024-1 SOLUCIONARIO.pdf",
+      "sha256": "4364d759e599747a8f118fb60be7ebe46f1a21592b1444169d4b179291576ec4",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "23089f0a-de4f-4631-909a-c2e3cc4c6678",
+      "title": "Examen final de Tópicos Especiales en Física 2024-2 — CON SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2024-2 CON SOLUCIONARIO .pdf",
+      "sha256": "fc304f25c04c17380cbd093d97156b912bab085dc848ebbed9369c77a1fa8000",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "ee327d81-ff85-4824-b2d6-b9c6c18a2653",
+      "title": "Examen final de Tópicos Especiales en Física 2024-2 — PARTE 1",
+      "fileName": "EXAMEN FINAL DE TÓPICOS 2024-2 PARTE 1.jpg",
+      "sha256": "fa244b37e0b2dae20bf0e0c4dd1eaa9fc5ffacc2dfd31eb735528f71cab261e3",
+      "questionCount": 4,
+      "notes": "P5 y continuación en parte 2: repetida de 2022-2 P6."
+    },
+    {
+      "id": "0db99550-6e66-47d3-a04e-85db615964f4",
+      "title": "Examen final de Tópicos Especiales en Física 2024-2 — PARTE 2",
+      "fileName": "EXAMEN FINAL DE TÓPICOS 2024-2 PARTE 2.jpg",
+      "sha256": "4049ec4ec3e5cb41134da7941f2713e89ca2ba3200c936604ea8b490ead48d5c",
+      "questionCount": 1,
+      "notes": "P6 incluida; continuación P5 ya representada."
+    },
+    {
+      "id": "e36c6e8d-6c1e-4198-abde-f07e51a3c16c",
+      "title": "Examen final de Tópicos Especiales en Física 2025-1 — PARTE 1",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2025-1 PARTE 1.jpeg",
+      "sha256": "10bcc6b141979d2b12eb4bf95e33a60ede8fde3075c6ae5db1cfe974813eda21",
+      "questionCount": 0,
+      "notes": "Fotografía del mismo examen 2025-1 incorporado desde PDF."
+    },
+    {
+      "id": "e21d7c71-5849-4d9c-b236-e2621984ec96",
+      "title": "Examen final de Tópicos Especiales en Física 2025-1 — PARTE 2",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2025-1 PARTE 2.jpg",
+      "sha256": "f2bdf63881844904ab44a7da278a1a1f55600f211f7c42f66ef5be75be3ecda7",
+      "questionCount": 0,
+      "notes": "Fotografía del mismo examen 2025-1 incorporado desde PDF."
+    },
+    {
+      "id": "cab893eb-accb-4195-b2d0-11d2fbb12a38",
+      "title": "Examen final de Tópicos Especiales en Física 2025-1 — PDF",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2025-1 PDF.pdf",
+      "sha256": "ea8d2bb67d92251678fa0313b784c60de32861206aed2e56a8b32c10d0d6ba9d",
+      "questionCount": 6,
+      "notes": ""
+    },
+    {
+      "id": "169f24d1-b345-41e3-a04a-6851c3669f90",
+      "title": "Examen final de Tópicos Especiales en Física 2025-1 — SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2025-1 SOLUCIONARIO.pdf",
+      "sha256": "44a08e5b19ffa49a4b7ea592009441ce24ffcddbc8b4490e8ad4d014b41dcfba",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "9017623e-c299-4ad6-9110-7c5c4c9a0b0a",
+      "title": "Examen final de Tópicos Especiales en Física 2025-2",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2025-2.pdf",
+      "sha256": "7eae4c9eb2ecc3a7efd278074321cd835feac617fb74f6474e25eff765b85f62",
+      "questionCount": 6,
+      "notes": ""
+    },
+    {
+      "id": "25a92f95-70c5-4839-8879-5db18e2c5b5b",
+      "title": "Examen final de Tópicos Especiales en Física 2025-2 — SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE TOPICOS 2025-2  SOLUCIONARIO.pdf",
+      "sha256": "44bb987472abc04c8dcd2f192573e9299c6f741522c305eceaa5ae4939ce2f0f",
+      "questionCount": 0,
+      "notes": "Solucionario del examen ya representado; no añade preguntas ni respuestas."
+    },
+    {
+      "id": "5bc19db2-6030-4388-b623-73da5e7b92dc",
+      "title": "Examen final de Tópicos Especiales en Física 2025-3",
+      "fileName": "EXAMEN FINAL DE TÓPICOS 2025-3.pdf",
+      "sha256": "e163ed3f6c9b940b2e462d003056116984ee406727cc9662ef197ac304def148",
+      "questionCount": 5,
+      "notes": "P3 repite 2024-2 P4, se usa su figura impresa original."
+    },
+    {
+      "id": "bf354192-64f3-49b2-b2a9-a06688cedc3d",
+      "title": "Examen final de Tópicos Especiales en Física 2026-1",
+      "fileName": "EXAMEN FINAL DE TÓPICOS 2026-1 .pdf",
+      "sha256": "598684a5b9fa6ff323d08cc033c9cca0ce81f4b9d0ae50dea88b0c8f277ff085",
+      "questionCount": 7,
+      "notes": ""
+    },
+    {
+      "id": "491d469f-9439-4465-8014-585d50c92e3f",
+      "title": "Examen final de Tópicos Especiales en Física 2026-1 — especiales de la fisica SECCIONES A Y B",
+      "fileName": "EXAMEN FINAL DE TÓPICOS ESPECIALES DE LA FÍSICA 2026-1 - SECCIONES A Y B.pdf",
+      "sha256": "2211add6d8c15ace85b2a757233519f920827355c73241644a017d095d1f5bf4",
+      "questionCount": 1,
+      "notes": "Página 1: copia de 2026-1. Página 2: otro examen fechado 20/07/2026; solo P4 tiene enunciado completo. Fragmento anterior excluido."
+    }
+  ]
+}

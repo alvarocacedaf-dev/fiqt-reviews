@@ -16,6 +16,26 @@ async function picture(height: number) {
   return canvas.encode('jpeg');
 }
 describe('PDF de examen generado', () => {
+  it('no amplía los recortes de una columna y permite compartir página', async () => {
+    const image = await picture(650);
+    const topics = getExamBank('bfi04-final');
+    const questions = topics.questions.slice(0, 2).map(q => ({ ...q, printWidth: 245 }));
+    const bytes = await buildPracticeExamPdf(questions, async () => image, topics);
+    expect((await PDFDocument.load(bytes)).getPageCount()).toBe(1);
+  });
+  it('usa el código BFI04 y el título del final, no BFI01 ni Química', async () => {
+    const image = await picture(90);
+    const topics = getExamBank('bfi04-final');
+    const bytes = await buildPracticeExamPdf(topics.questions.slice(0, 2), async () => image, topics);
+    const document = await openExamDocument(bytes, true);
+    try {
+      const text = (await document.page(1)).lines.map(l => l.text).join(' ');
+      expect(text).toContain('Tópicos Especiales en Física (BFI04)');
+      expect(text).toContain('EXAMEN FINAL');
+      expect(text).not.toContain('BFI01');
+      expect(text).not.toContain('QU328');
+    } finally { await document.close(); }
+  }, 30000);
   it('usa la fecha de Lima incluso antes de la medianoche local', () => {
     expect(practiceExamDate(new Date('2026-11-24T03:00:00Z'))).toBe('23 de noviembre de 2026');
     expect(practiceExamDate(new Date('2026-11-24T05:00:00Z'))).toBe('24 de noviembre de 2026');

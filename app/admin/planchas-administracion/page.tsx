@@ -5,6 +5,7 @@ import {
 import { requireAdmin } from '@/lib/admin';
 import { resolveBundledAdminWorksheets } from '@/lib/bundledAdminWorksheets';
 import { isR2Configured } from '@/lib/r2';
+import { QuestionBankUploadStatus } from '@/components/QuestionBankUploadStatus';
 
 type Cycle = {
   id: number;
@@ -114,6 +115,7 @@ export default async function AdminWorksheetsPage() {
             </div>
           </section>
 
+          {isOwner && <QuestionBankUploadStatus />}
           <section className="space-y-4">
             <div className="px-1">
               <h2 className="text-2xl font-black text-white">Carpetas de cursos</h2>

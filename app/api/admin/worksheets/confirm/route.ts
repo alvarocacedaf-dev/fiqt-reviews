@@ -1,5 +1,6 @@
 import { after, NextResponse } from 'next/server';
 import { processUploadedExam } from '@/lib/questionBankWorker';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { getAdminApiContext } from '@/lib/adminApi';
 import { createR2PresignedUrl, deleteR2Object } from '@/lib/r2';
 import { isWorksheetExamTypeAllowed } from '@/lib/worksheetCategoryRules';
@@ -97,7 +98,17 @@ export async function POST(request: Request) {
     if (error) throw new Error(error.message);
     key = ''; // Registration succeeded: a later background failure must not delete it.
     after(() => processUploadedExam(registered.id));
-    return NextResponse.json({ ok: true });
+    // Registration is not publication in the question bank. Report that distinction
+    // without making a successful upload fail if this secondary lookup is unavailable.
+    let bankNotice: string | undefined;
+    try {
+      const job = await createAdminClient().from('exam_bank_jobs').select('id').eq('worksheet_id', registered.id).maybeSingle();
+      if (job.error) bankNotice = 'Archivo guardado. No se pudo comprobar su incorporación al banco de preguntas; revisa el panel.';
+      else if (job.data) bankNotice = /\.docx?$/i.test(body.fileName!)
+        ? 'Este Word necesita un PDF asociado para preparar sus preguntas. Después, el propietario debe revisar y aprobar los recortes en Banco de preguntas.'
+        : 'Examen enviado al procesamiento del banco. Sus preguntas entrarán al generador después de que el propietario revise y apruebe los recortes en Banco de preguntas.';
+    } catch { bankNotice = 'Archivo guardado. Consulta el estado de incorporación en Banco de preguntas.'; }
+    return NextResponse.json({ ok: true, bankNotice });
   } catch (error) {
     if (key) await deleteR2Object(key).catch(() => undefined);
     const message = error instanceof Error ? error.message : 'No se pudo registrar el archivo.';

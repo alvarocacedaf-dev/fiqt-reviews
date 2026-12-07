@@ -5,6 +5,11 @@ const pages: QuestionPage[] = [
   { page: 2, path: 'private/2.jpg', width: 1000, height: 1500, lines: [{ text: 'continúa el inciso', x: .1, y: .1 }, { text: '2) Halle la energía', x: .05, y: .6 }] },
 ];
 describe('borradores de preguntas', () => {
+  it('detecta P1 y P 2 sin confundir fórmulas ni incisos', () => {
+    const lines = ['P1) Halogenuros de alquilo', 'P 2 ) Alquenos', 'PBr3', 'a) inciso', '2024-2', 'P3) Alcoholes']
+      .map((text, i) => ({ text, x: .08, y: .1 + i * .1 }));
+    expect(suggestQuestions([{ ...pages[0], lines }]).map(q => q.number)).toEqual([1, 2, 3]);
+  });
   it('conserva la continuación en otra página sin convertir incisos en preguntas', () => {
     const result = suggestQuestions(pages);
     expect(result).toHaveLength(2);

@@ -45,7 +45,7 @@ export async function buildPracticeExamPdf(
   headerLine('UNIVERSIDAD NACIONAL DE INGENIERÍA', true, 11);
   headerLine('FACULTAD DE INGENIERÍA QUÍMICA Y TEXTIL', true, 10);
   headerLine('DEPARTAMENTO ACADÉMICO DE CIENCIAS BÁSICAS', true, 10);
-  headerLine(`${config.courseName} (${config.physics ? 'BFI01' : 'QU328'})`, true, 11);
+  headerLine(`${config.courseName} (${config.courseCode})`, true, 11);
   headerLine('Ciclo: 2026-2 (examen generado con IA de examenes pasados)');
   headerLine('Fecha: ' + practiceExamDate(generatedAt));
   headerLine('Tipo de prueba: ' + config.assessmentName.toUpperCase(), true);
@@ -74,7 +74,10 @@ export async function buildPracticeExamPdf(
     if (question.containsAnnotations) notes.push('El documento original contiene anotaciones manuscritas.');
     const noteHeight = notes.length * 12;
     // Keep a question intact; only very tall crops need scaling to fit a full page.
-    let scale = WIDTH / image.width;
+    // Column-sized originals should retain their readable print size instead
+    // of being enlarged to a full page width.
+    const printWidth = question.printWidth && question.printWidth > 0 ? Math.min(WIDTH, question.printWidth) : WIDTH;
+    let scale = printWidth / image.width;
     const overhead = 20 + noteHeight;
     if (image.height * scale + overhead > y - BOTTOM && pageHasQuestion) newPage();
     scale = Math.min(scale, (y - BOTTOM - overhead) / image.height);

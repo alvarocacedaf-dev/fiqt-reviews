@@ -1,10 +1,14 @@
 # Incorporación de nuevos exámenes
 
-Alcance: Física I PC1/PC2 y Química Orgánica I finales. El banco inicial de
+Alcance: Física I PC1/PC2, Química Orgánica I finales y Tópicos Especiales en Física finales. El banco inicial de
 archivos JSON sigue disponible y es inmutable. Las nuevas preguntas aprobadas
 se guardan en Supabase y se combinan con él en cada consulta, sin despliegues.
 
 ## Activación (una vez)
+
+La ampliación BFI04 requiere además **071_topics_physics_final_bank.sql** antes
+del despliegue. Ya se aplicó y verificó en producción el 07/12/2026.
+Véase [TOPICS-FINAL.md](TOPICS-FINAL.md) para el banco inicial.
 
 Estado del proyecto `ylverxylmvtbqrqtcjds`, 23/11/2026: las migraciones 066–068
 ya se aplicaron en producción mediante SQL Editor. No volver a ejecutarlas en
@@ -29,6 +33,14 @@ Queda publicar el código y comprobar la configuración del cron en Vercel.
 
 ## Uso
 
+Guardar un archivo en la biblioteca no equivale a publicarlo en el generador.
+La confirmación de subida informa si necesita PDF o revisión. El propietario
+ve también el estado de los últimos trabajos en Administrar planchas; se
+actualiza cada diez segundos. Banco de preguntas permite ver errores y
+reintentar conservando las páginas procesadas. El contador del generador se
+actualiza con el banco consultado en cada generación, incluso en pestañas
+que se abrieron antes de aprobar preguntas nuevas.
+
 - Subir el examen normalmente en **Administrar planchas**, con su curso y
   evaluación. Para Física, el título normalizado debe identificar PC1 o PC2.
 - Un trigger crea la tarea en la misma transacción de la subida. La función
@@ -40,10 +52,41 @@ Queda publicar el código y comprobar la configuración del cron en Vercel.
 - Guardar muestra la imagen final. Confirmar que incluye enunciado, figuras e
   incisos, que no revela soluciones y no repite otra pregunta; después aprobar.
 - Solo lo aprobado aparece en el generador y en las rutas de descarga.
+
 - Los archivos idénticos se señalan por hash; imágenes publicadas idénticas se
   bloquean con un índice único. Esto no identifica todos los duplicados visuales
   de escaneos diferentes: esa comprobación sigue formando parte de la revisión.
 - Descartar un borrador no rechaza la plancha original ni notifica al alumno.
+
+### Recuperación del 24/11/2026 (Química Orgánica I)
+
+Se comprobaron las cinco subidas con sus originales locales: tres PDF y dos
+Word. El detector no reconocía `P1)`/`P 2 )`; además, el orden interno de algunos
+fragmentos PDF situaba el número detrás del título. Ambos casos tienen pruebas
+de regresión. El PDF de ocho páginas que había fallado con `Invalid page
+request` se procesó completo localmente; no se determinó la causa del fallo
+original de Vercel. Ahora los errores identifican la página y conservan progreso.
+
+Se recuperaron los cinco trabajos en Supabase y se asociaron los PDF de los
+Word. Revisión visual asistida solicitada por el propietario:
+
+- 2024-1 sección A: publicadas P1, P6 y P7. P2/P3/P4/P5 ya estaban representadas
+  por P8/P5/P3/P1 del banco inicial de 2024-1.
+- 2024-1 sección B: el Word coincide por SHA256 con el original usado en el
+  banco inicial; sus ocho preguntas ya estaban incorporadas.
+- 2024-2: publicadas preguntas 1–5. La 6 se excluyó por un rótulo cortado en la
+  figura del inciso c del PDF convertido; necesita una copia legible. La 7
+  repite el ejercicio de espectroscopia 2023-2 P5.
+- Los solucionarios se revisaron como material complementario. No se publicaron
+  respuestas ni duplicados; sus borradores quedaron descartados, sin eliminar
+  las planchas originales.
+
+Resultado comprobado: 46 preguntas iniciales + 8 aprobadas en línea = **54**.
+Los cinco trabajos quedaron finalizados con la explicación en `warning`.
+Se descargaron las ocho imágenes publicadas y se verificaron sus SHA256; se
+generó un PDF de prueba con seis de ellas. No se alteró el historial de usuarios
+ni se modificaron los JSON iniciales. La recuperación de datos ya está aplicada;
+las mejoras de interfaz/extractor necesitan el despliegue del código.
 
 ## Operación y límites
 

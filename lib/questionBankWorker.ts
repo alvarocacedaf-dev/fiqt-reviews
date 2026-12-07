@@ -50,11 +50,13 @@ export async function processExamBankQueue(id?: string) {
     if (duplicate.data?.length) warning += ' Este archivo coincide exactamente con otro examen procesado. Revisa los duplicados antes de aprobar.';
     document = await openExamDocument(bytes, isWord || bytes[0] === 37 && bytes[1] === 80 && bytes[2] === 68 && bytes[3] === 70);
     const pages: QuestionPage[] = job.pages;
-    await update({ source_hash: hash, page_count: document.pageCount, warning });
+    await update({ source_hash: hash, page_count: document.pageCount, warning, error: null });
     const deadline = Date.now() + 180000;
     for (let number = pages.length + 1; number <= document.pageCount; number++) {
       if (Date.now() > deadline) { await update({ status: 'queued', lease_until: null }); return; }
-      const page = await document.page(number);
+      const page = await document.page(number).catch(error => {
+        throw new Error(`No se pudo procesar la página ${number} de ${document!.pageCount}. Las páginas anteriores se conservaron; reintenta el procesamiento. Detalle: ${error instanceof Error ? error.message : 'Error de lectura.'}`);
+      });
       const path = `question-bank/review/${job.id}/${hash}/page-${number}.jpg`;
       const upload = await db.storage.from('admin-worksheets').upload(path, page.bytes, { contentType: 'image/jpeg', upsert: true });
       if (upload.error) throw new Error('No se pudo guardar una página procesada.');
@@ -68,7 +70,7 @@ export async function processExamBankQueue(id?: string) {
       })), { onConflict: 'job_id,ordinal', ignoreDuplicates: true });
       if (result.error) throw new Error('No se pudieron guardar los borradores.');
     } else warning += ' No se detectaron números de pregunta. Puedes crear los recortes manualmente usando las páginas procesadas.';
-    await update({ status: 'review', warning, lease_until: null });
+    await update({ status: 'review', warning, error: null, lease_until: null });
   } catch (error) {
     await update({ status: 'failed', error: error instanceof Error ? error.message : 'No se pudo procesar el documento.', lease_until: null }).catch(() => undefined);
   } finally { await document?.close(); }

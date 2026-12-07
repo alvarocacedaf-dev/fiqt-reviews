@@ -30,10 +30,10 @@ export function QuestionBankManager() {
   }, [selected]);
   useEffect(() => { setError(''); void refresh(); }, [refresh]);
   useEffect(() => {
-    if (!job || !['queued','processing'].includes(job.status)) return;
+    if (selected ? !job || !['queued','processing'].includes(job.status) : false) return;
     const timer = setInterval(() => void refresh(), 8000);
     return () => clearInterval(timer);
-  }, [job, refresh]);
+  }, [job, selected, refresh]);
   async function action(action: string) {
     if (lock.current || !job) return;
     lock.current = true; setBusy(true); setError('');
@@ -50,6 +50,8 @@ export function QuestionBankManager() {
       {!jobs.length && <p>Aún no hay nuevos exámenes en procesamiento. El banco existente sigue disponible.</p>}
       {jobs.map(j => <button key={j.id} className="block w-full rounded-xl border p-4 text-left hover:bg-slate-50" onClick={() => setSelected(j.id)}>
         <strong>{j.admin_worksheets?.title || EXAM_GENERATORS[j.bank_key].assessmentName}</strong><span className="mt-1 block text-sm text-royal">{labels[j.status]}</span>
+        {j.warning && <span className="mt-1 block text-sm text-amber-900">{j.warning}</span>}
+        {j.error && <span className="mt-1 block text-sm text-red-800">{j.error}</span>}
       </button>)}
     </div>}
     {job && <>

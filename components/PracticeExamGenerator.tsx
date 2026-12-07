@@ -3,7 +3,9 @@ import { useRef, useState } from 'react';
 import type { ExamGeneratorConfig } from '@/lib/examGeneratorConfig';
 import { InlineSpinner } from '@/components/ui/InlineSpinner';
 type Question = { id: string; sourceTitle: string; originalNumber: number; page: number };
-export function PracticeExamGenerator({ available, examCount, config }: { available: number; examCount: number; config: ExamGeneratorConfig }) {
+export function PracticeExamGenerator({ available: initialAvailable, examCount: initialExamCount, config }: { available: number; examCount: number; config: ExamGeneratorConfig }) {
+  const [available, setAvailable] = useState(initialAvailable);
+  const [examCount, setExamCount] = useState(initialExamCount);
   const [count, setCount] = useState(5);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [busy, setBusy] = useState<'generate' | 'pdf' | null>(null);
@@ -24,7 +26,11 @@ export function PracticeExamGenerator({ available, examCount, config }: { availa
       for (let attempt = 0; response.status === 202 && attempt < 30; attempt++) response = await send();
       if (response.status === 202) throw new Error('Seguimos comprobando tu historial. Pulsa Generar de nuevo para continuar sin repetir exámenes.');
       if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'No se pudo completar la solicitud.'); }
-      if (kind === 'generate') { const result = await response.json(); setQuestions(result.questions); setRestarted(result.restarted); }
+      if (kind === 'generate') {
+        const result = await response.json(); setQuestions(result.questions); setRestarted(result.restarted);
+        if (Number.isInteger(result.available)) setAvailable(result.available);
+        if (Number.isInteger(result.examCount)) setExamCount(result.examCount);
+      }
       else {
         const url = URL.createObjectURL(await response.blob());
         const link = document.createElement('a'); link.href = url; link.download = config.filename;

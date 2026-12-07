@@ -41,11 +41,18 @@ export async function openExamDocument(bytes: Uint8Array, pdf: boolean) {
           const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
           return [{ text: item.str, x: x / width, y: Math.max(0, (y - item.height * viewport.scale) / height) }];
         }).sort((a, b) => a.y - b.y || a.x - b.x);
+        // A PDF can store the question number after its title or with a slightly
+        // different baseline. Group by row, then read from left to right.
+        const rows: (typeof fragments)[] = [];
         for (const fragment of fragments) {
-          const line = lines.find(l => Math.abs(l.y - fragment.y) < .004);
-          if (line) { line.text += ' ' + fragment.text; line.x = Math.min(line.x, fragment.x); }
-          else lines.push(fragment);
+          const row = rows.find(r => Math.abs(r[0].y - fragment.y) < .004);
+          if (row) row.push(fragment);
+          else rows.push([fragment]);
         }
+        lines = rows.map(row => {
+          row.sort((a, b) => a.x - b.x);
+          return { text: row.map(f => f.text).join(' '), x: row[0].x, y: Math.min(...row.map(f => f.y)) };
+        });
         page.cleanup();
       } else {
         const result = await sharp(bytes, { limitInputPixels: 40_000_000 }).rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true })

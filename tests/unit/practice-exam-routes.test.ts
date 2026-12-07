@@ -12,8 +12,33 @@ import { POST as pdf } from '@/app/api/practice-exams/physics-pc1/pdf/route';
 import { GET as image } from '@/app/api/practice-exams/physics-pc1/question/route';
 import { physicsPC1Bank } from '@/lib/examQuestionBank';
 import organicFinal from '@/data/question-banks/qu328-final.json';
+import topicsFinal from '@/data/question-banks/bfi04-final.json';
 const request = (body: unknown) => new Request('https://example.test/api', { method: 'POST', body: JSON.stringify(body) });
 beforeEach(() => { vi.clearAllMocks(); mocks.access.mockResolvedValue(200); mocks.rpc.mockResolvedValue({ data: [{ combination_rank: 0, restarted: false }], error: null }); });
+
+describe('finales de Tópicos Especiales en Física', () => {
+  const topicsRequest = (body: unknown) => new Request('https://example.test/api?bank=bfi04-final', { method: 'POST', body: JSON.stringify(body) });
+  it('genera con el permiso BFI04 y registra un historial propio de hasta seis preguntas', async () => {
+    const response = await generate(topicsRequest({ count: 6 }));
+    expect(response.status).toBe(200);
+    const data = await response.json();
+    expect(data.questions).toHaveLength(6);
+    expect(data.available).toBe(topicsFinal.questions.length);
+    expect(data.questions.every((q: {id: string}) => q.id.startsWith('bfi04-final-'))).toBe(true);
+    expect(mocks.access).toHaveBeenCalledWith(topicsFinal.courseId);
+    expect(mocks.rpc).toHaveBeenCalledWith('reserve_live_exam_combination', expect.objectContaining({ p_bank_key: 'bfi04-final', p_count: 6 }));
+    expect((await generate(topicsRequest({ count: 7 }))).status).toBe(400);
+    expect((await pdf(topicsRequest({ ids: [organicFinal.questions[0].id] }))).status).toBe(400);
+    expect((await pdf(request({ ids: [topicsFinal.questions[0].id] }))).status).toBe(400);
+  });
+  it.each([401,403])('protege preguntas, PDF y generación: %s', async status => {
+    mocks.access.mockResolvedValue(status);
+    expect((await generate(topicsRequest({ count: 5 }))).status).toBe(status);
+    expect((await pdf(topicsRequest({ ids: [topicsFinal.questions[0].id] }))).status).toBe(status);
+    expect((await image(new Request('https://example.test/?bank=bfi04-final&id='+topicsFinal.questions[0].id))).status).toBe(status);
+    expect(mocks.download).not.toHaveBeenCalled(); expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+});
 describe('generador privado', () => {
   it.each([401, 403])('bloquea todas las salidas sin permiso: %s', async status => {
     mocks.access.mockResolvedValue(status);
