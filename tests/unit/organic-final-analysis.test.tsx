@@ -10,14 +10,14 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-it('muestra carga inmediatamente, espera 30 segundos y evita el doble envío', async () => {
+it('muestra carga inmediatamente, espera 25 segundos y evita el doble envío', async () => {
   render(<OrganicFinalAnalysis />);
   const button = screen.getByRole('button', { name: /Generar un análisis/ });
   fireEvent.click(button); fireEvent.click(button);
   expect(button).toBeDisabled();
   expect(button).toHaveAttribute('aria-busy', 'true');
   expect(screen.getByRole('status')).toHaveTextContent('Por favor espere un momento mientras que hagamos el analisis');
-  await act(() => vi.advanceTimersByTimeAsync(29999));
+  await act(() => vi.advanceTimersByTimeAsync(24999));
   expect(fetch).not.toHaveBeenCalled();
   await act(() => vi.advanceTimersByTimeAsync(1));
   expect(fetch).toHaveBeenCalledTimes(1);
@@ -30,7 +30,7 @@ it('cancela la espera si se cambia de carpeta', async () => {
   const { unmount } = render(<OrganicFinalAnalysis />);
   fireEvent.click(screen.getByRole('button'));
   unmount();
-  await act(() => vi.advanceTimersByTimeAsync(30000));
+  await act(() => vi.advanceTimersByTimeAsync(25000));
   expect(fetch).not.toHaveBeenCalled();
 });
 
@@ -38,7 +38,7 @@ it('muestra el error de permisos y permite reintentar sin descargar un error com
   vi.mocked(fetch).mockResolvedValue(new Response('', { status: 403 }));
   render(<OrganicFinalAnalysis />);
   fireEvent.click(screen.getByRole('button'));
-  await act(() => vi.advanceTimersByTimeAsync(30000));
+  await act(() => vi.advanceTimersByTimeAsync(25000));
   expect(screen.getByRole('alert')).toHaveTextContent('Necesitas acceso');
   expect(screen.getByRole('button')).toBeEnabled();
   expect(HTMLAnchorElement.prototype.click).not.toHaveBeenCalled();

@@ -31,7 +31,7 @@ export function OrganicFinalAnalysis() {
     const request = new AbortController();
     controller.current = request;
     // The report is supplied by the owner. The requested wait happens in the
-    // browser, without keeping a Vercel function running for 30 seconds.
+    // browser, without keeping a Vercel function running for 25 seconds.
     timer.current = setTimeout(async () => {
       try {
         const response = await fetch('/api/exam-analysis/organic-final', { signal: request.signal, cache: 'no-store' });
@@ -60,7 +60,7 @@ export function OrganicFinalAnalysis() {
           setLoading(false);
         }
       }
-    }, 30_000);
+    }, 25_000);
   }
 
   return (
