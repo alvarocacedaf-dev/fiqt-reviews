@@ -9,6 +9,7 @@ import { isWorksheetExamTypeAllowed, worksheetPracticeReplacementLabel } from '@
 import { toggleAdminWorksheetCourse } from '@/app/planchas-administracion/actions';
 import { REWARD_THRESHOLDS } from '@/lib/rewardThresholds';
 import { FolderDownloadButton } from '@/components/FolderDownloadButton';
+import { OrganicFinalAnalysis } from '@/components/OrganicFinalAnalysis';
 import { canonicalizeWorksheetFileName, worksheetFileFormat } from '@/lib/worksheetFileNaming';
 import { formatFileType } from '@/lib/filePresentation';
 import { worksheetUploadErrorMessage } from '@/lib/worksheetUploadError';
@@ -907,9 +908,12 @@ export function AdminWorksheetLibraryTree({
             {readOnly && libraryType === 'worksheets' && ['QU328', 'BFI04'].includes(selectedCourse.code ?? '')
               && selectedFolder.examType === 'final' && selectedFiles.length > 0
               && (unlockAllCourses || unlockedCourses.has(selectedFolder.courseId)) && (
-              <div className="mt-4 rounded-2xl border border-slate-200 p-3">
-                <a className="btn-primary inline-flex text-sm" href={`/planchas-administracion/generar-examen?bank=${selectedCourse.code === 'BFI04' ? 'bfi04-final' : 'qu328-final'}`}>Generar examen final para practicar</a>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">Genera un examen con preguntas al azar de los finales pasados de {selectedCourse.name}, recopiladas y revisadas con apoyo de IA.</p>
+              <div className="mt-4 space-y-4">
+                {selectedCourse.code === 'QU328' && <OrganicFinalAnalysis />}
+                <div className="rounded-2xl border border-slate-200 p-3">
+                  <a className="btn-primary inline-flex text-sm" href={`/planchas-administracion/generar-examen?bank=${selectedCourse.code === 'BFI04' ? 'bfi04-final' : 'qu328-final'}`}>Generar examen final para practicar</a>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">Genera un examen con preguntas al azar de los finales pasados de {selectedCourse.name}, recopiladas y revisadas con apoyo de IA.</p>
+                </div>
               </div>
             )}
 
