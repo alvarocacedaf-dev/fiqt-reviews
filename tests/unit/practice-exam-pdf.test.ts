@@ -23,18 +23,23 @@ describe('PDF de examen generado', () => {
     const bytes = await buildPracticeExamPdf(questions, async () => image, topics);
     expect((await PDFDocument.load(bytes)).getPageCount()).toBe(1);
   });
-  it('conserva la cabecera original de BFI04 2025-2 y numera las preguntas seleccionadas', async () => {
+  it.each([
+    ['2026-12-15T04:59:59Z', '14/12/2026'],
+    ['2026-12-15T05:00:00Z', '15/12/2026'],
+  ])('usa el ciclo 2026-1 y la fecha de Lima en BFI04 para %s', async (instant, expectedDate) => {
     const image = await picture(90);
     const topics = getExamBank('bfi04-final');
-    const bytes = await buildPracticeExamPdf(topics.questions.slice(0, 2), async () => image, topics);
+    const bytes = await buildPracticeExamPdf(topics.questions.slice(0, 2), async () => image, topics, new Date(instant));
     const document = await openExamDocument(bytes, true);
     try {
       const text = (await document.page(1)).lines.map(l => l.text).join(' ');
       expect(text).toContain('TOPICOS ESPECIALES DE LA FISICA (BFI04)');
       // The original PDF splits some numbers across separate text runs.
       const compact = text.replace(/\s+/g, '');
-      expect(compact).toContain('CICLO:2025-2');
-      expect(compact).toContain('15/12/2025');
+      expect(compact).toContain('CICLO:2026-1');
+      expect(compact).toContain(expectedDate);
+      expect(compact).not.toContain('CICLO:2025-2');
+      expect(compact).not.toContain('15/12/2025');
       expect(text).toContain('EXAMEN FINAL');
       expect(compact).toContain('Tiempo110minutos');
       expect(text).toContain('calculadora');

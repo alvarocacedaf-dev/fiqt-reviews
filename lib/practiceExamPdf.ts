@@ -21,14 +21,22 @@ function lines(text: string, font: PDFFont, size: number, width = WIDTH) {
   return result;
 }
 
-async function drawExamHeader(pdf: PDFDocument, page: PDFPage, config: ExamGeneratorConfig, generatedAt: Date) {
+async function drawExamHeader(page: PDFPage, font: PDFFont, config: ExamGeneratorConfig, generatedAt: Date) {
+  const pdf = page.doc;
   const top = PAGE_HEIGHT - MARGIN;
   if (config.key === 'bfi04-final') {
-    // Preserve the original 2025-2 typesetting, including the equations and constants.
     const template = await readFile(join(process.cwd(), 'data/question-banks/bfi04-final-header.pdf'));
     const [header] = await pdf.embedPdf(template, [0]);
     const bottom = top - header.height;
-    page.drawPage(header, { x: (PAGE_WIDTH - header.width) / 2, y: bottom });
+    const left = (PAGE_WIDTH - header.width) / 2;
+    page.drawPage(header, { x: left, y: bottom });
+    // The template leaves the cycle and date row blank. Coordinates are relative to its origin.
+    const row = { y: bottom + 195.62, size: 9.96, font };
+    const date = new Intl.DateTimeFormat('es-PE', {
+      timeZone: 'America/Lima', day: '2-digit', month: '2-digit', year: 'numeric',
+    }).format(generatedAt);
+    page.drawText('CICLO: 2026-1', { ...row, x: left + 108.25 });
+    page.drawText(date, { ...row, x: left + 320.7 });
     return bottom;
   }
 
@@ -75,7 +83,7 @@ export async function buildPracticeExamPdf(
   pdf.setCreationDate(generatedAt);
   let page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   const top = PAGE_HEIGHT - MARGIN;
-  let y = (await drawExamHeader(pdf, page, config, generatedAt)) - 24;
+  let y = (await drawExamHeader(page, font, config, generatedAt)) - 24;
   let pageHasQuestion = false;
   const newPage = () => {
     page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
