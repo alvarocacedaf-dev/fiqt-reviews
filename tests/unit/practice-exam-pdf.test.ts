@@ -32,7 +32,8 @@ describe('PDF de examen generado', () => {
     const bytes = await buildPracticeExamPdf(topics.questions.slice(0, 2), async () => image, topics, new Date(instant));
     const document = await openExamDocument(bytes, true);
     try {
-      const text = (await document.page(1)).lines.map(l => l.text).join(' ');
+      const lines = (await document.page(1)).lines.map(l => l.text);
+      const text = lines.join(' ');
       expect(text).toContain('TOPICOS ESPECIALES DE LA FISICA (BFI04)');
       // The original PDF splits some numbers across separate text runs.
       const compact = text.replace(/\s+/g, '');
@@ -43,7 +44,7 @@ describe('PDF de examen generado', () => {
       expect(text).toContain('EXAMEN FINAL');
       expect(compact).toContain('Tiempo110minutos');
       expect(text).toContain('calculadora');
-      expect(text).toContain('Pregunta 1 de 2');
+      expect(lines.filter(line => line.startsWith('Pregunta '))).toEqual(['Pregunta 1', 'Pregunta 2']);
       expect(text).not.toContain('Tiempo: libre');
       expect(text).not.toContain('BFI01');
       expect(text).not.toContain('QU328');
@@ -64,7 +65,7 @@ describe('PDF de examen generado', () => {
       const text = rendered.lines.map(l => l.text).join(' ');
       expect(text).toContain('23 de noviembre de 2026');
       expect(text).toContain('2026-2 (examen generado con IA de examenes pasados)');
-      expect(text).toContain('Pregunta 3 de 3');
+      expect(rendered.lines.map(l => l.text)).toContain('Pregunta 3');
       expect(text).toContain('Procedencia de las preguntas');
       expect(text).toContain('no es un examen oficial');
     } finally { await document.close(); }
@@ -79,7 +80,7 @@ describe('PDF de examen generado', () => {
     try {
       const rendered = await document.page(2);
       const text = rendered.lines.map(l => l.text).join(' ');
-      expect(text).toContain('Pregunta 2 de 2');
+      expect(rendered.lines.map(l => l.text)).toContain('Pregunta 2');
       expect(text).toContain('9,8 m/s²');
       expect(text).toContain('anotaciones manuscritas');
     } finally { await document.close(); }

@@ -106,7 +106,7 @@ export async function buildPracticeExamPdf(
     if (image.height * scale + overhead > y - BOTTOM && pageHasQuestion) newPage();
     scale = Math.min(scale, (y - BOTTOM - overhead) / image.height);
     const height = image.height * scale, width = image.width * scale;
-    page.drawText(`Pregunta ${index + 1} de ${questions.length}`, { x: MARGIN, y, size: 9, font: bold, color: ink });
+    page.drawText(`Pregunta ${index + 1}`, { x: MARGIN, y, size: 9, font: bold, color: ink });
     y -= 16;
     page.drawImage(image, { x: MARGIN, y: y - height, width, height });
     y -= height + 4;
