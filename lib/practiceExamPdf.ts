@@ -1,4 +1,6 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont } from 'pdf-lib';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import type { BankQuestion } from '@/lib/examQuestionBank';
 import { EXAM_GENERATORS, type ExamGeneratorConfig } from '@/lib/examGeneratorConfig';
 import crest from '@/data/question-banks/uni-crest.json';
@@ -19,21 +21,20 @@ function lines(text: string, font: PDFFont, size: number, width = WIDTH) {
   return result;
 }
 
-export async function buildPracticeExamPdf(
-  questions: BankQuestion[], loadImage: (question: BankQuestion) => Promise<Uint8Array>,
-  config: ExamGeneratorConfig = EXAM_GENERATORS['bfi01-pc1'], generatedAt = new Date(),
-) {
-  const pdf = await PDFDocument.create();
-  const font = await pdf.embedFont(StandardFonts.Helvetica);
-  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+async function drawExamHeader(pdf: PDFDocument, page: PDFPage, config: ExamGeneratorConfig, generatedAt: Date) {
+  const top = PAGE_HEIGHT - MARGIN;
+  if (config.key === 'bfi04-final') {
+    // Preserve the original 2025-2 typesetting, including the equations and constants.
+    const template = await readFile(join(process.cwd(), 'data/question-banks/bfi04-final-header.pdf'));
+    const [header] = await pdf.embedPdf(template, [0]);
+    const bottom = top - header.height;
+    page.drawPage(header, { x: (PAGE_WIDTH - header.width) / 2, y: bottom });
+    return bottom;
+  }
+
   const serif = await pdf.embedFont(StandardFonts.TimesRoman);
   const serifBold = await pdf.embedFont(StandardFonts.TimesRomanBold);
   const logo = await pdf.embedPng(crest.pngBase64);
-  const ink = rgb(0.05, 0.15, 0.35);
-  pdf.setTitle(config.pdfLabel + ' - Examen de práctica');
-  pdf.setCreationDate(generatedAt);
-  let page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  const top = PAGE_HEIGHT - MARGIN;
   const textX = MARGIN + 80, textWidth = WIDTH - 90;
   let headerY = top - 16;
   const headerLine = (text: string, strong = false, size = 10) => {
@@ -59,7 +60,22 @@ export async function buildPracticeExamPdf(
   page.drawRectangle({ x: MARGIN, y: headerBottom, width: WIDTH, height: top - headerBottom, borderWidth: 0.7, borderColor: rgb(0, 0, 0) });
   page.drawLine({ start: { x: textX - 7, y: headerBottom }, end: { x: textX - 7, y: top }, thickness: 0.6 });
   page.drawImage(logo, { x: MARGIN + 8, y: headerBottom + (top - headerBottom - 75) / 2, width: 61, height: 75 });
-  let y = headerBottom - 24;
+  return headerBottom;
+}
+
+export async function buildPracticeExamPdf(
+  questions: BankQuestion[], loadImage: (question: BankQuestion) => Promise<Uint8Array>,
+  config: ExamGeneratorConfig = EXAM_GENERATORS['bfi01-pc1'], generatedAt = new Date(),
+) {
+  const pdf = await PDFDocument.create();
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  const ink = rgb(0.05, 0.15, 0.35);
+  pdf.setTitle(config.pdfLabel + ' - Examen de práctica');
+  pdf.setCreationDate(generatedAt);
+  let page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+  const top = PAGE_HEIGHT - MARGIN;
+  let y = (await drawExamHeader(pdf, page, config, generatedAt)) - 24;
   let pageHasQuestion = false;
   const newPage = () => {
     page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);

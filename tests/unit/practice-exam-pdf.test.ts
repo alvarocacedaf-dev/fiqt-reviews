@@ -23,15 +23,23 @@ describe('PDF de examen generado', () => {
     const bytes = await buildPracticeExamPdf(questions, async () => image, topics);
     expect((await PDFDocument.load(bytes)).getPageCount()).toBe(1);
   });
-  it('usa el código BFI04 y el título del final, no BFI01 ni Química', async () => {
+  it('conserva la cabecera original de BFI04 2025-2 y numera las preguntas seleccionadas', async () => {
     const image = await picture(90);
     const topics = getExamBank('bfi04-final');
     const bytes = await buildPracticeExamPdf(topics.questions.slice(0, 2), async () => image, topics);
     const document = await openExamDocument(bytes, true);
     try {
       const text = (await document.page(1)).lines.map(l => l.text).join(' ');
-      expect(text).toContain('Tópicos Especiales en Física (BFI04)');
+      expect(text).toContain('TOPICOS ESPECIALES DE LA FISICA (BFI04)');
+      // The original PDF splits some numbers across separate text runs.
+      const compact = text.replace(/\s+/g, '');
+      expect(compact).toContain('CICLO:2025-2');
+      expect(compact).toContain('15/12/2025');
       expect(text).toContain('EXAMEN FINAL');
+      expect(compact).toContain('Tiempo110minutos');
+      expect(text).toContain('calculadora');
+      expect(text).toContain('Pregunta 1 de 2');
+      expect(text).not.toContain('Tiempo: libre');
       expect(text).not.toContain('BFI01');
       expect(text).not.toContain('QU328');
     } finally { await document.close(); }

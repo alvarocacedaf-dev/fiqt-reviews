@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
   // separate so externalizing the Node implementation does not break that URL.
   serverExternalPackages: ['pdfjs-server', '@napi-rs/canvas', 'sharp', 'tesseract.js', 'tesseract.js-core'],
   outputFileTracingIncludes: {
+    '/api/practice-exams/physics-pc1/pdf': ['./data/question-banks/bfi04-final-header.pdf'],
     '/api/admin/worksheets/*': ['./node_modules/pdfjs-server/**/*', './node_modules/@tesseract.js-data/spa/**/*', './node_modules/tesseract.js/**/*', './node_modules/tesseract.js-core/**/*'],
     '/api/admin/question-bank': ['./node_modules/pdfjs-server/**/*', './node_modules/@tesseract.js-data/spa/**/*', './node_modules/tesseract.js/**/*', './node_modules/tesseract.js-core/**/*'],
     '/api/cron/question-bank': ['./node_modules/pdfjs-server/**/*', './node_modules/@tesseract.js-data/spa/**/*', './node_modules/tesseract.js/**/*', './node_modules/tesseract.js-core/**/*'],
