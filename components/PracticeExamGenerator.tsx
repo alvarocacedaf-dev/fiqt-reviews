@@ -64,7 +64,7 @@ export function PracticeExamGenerator({ available: initialAvailable, examCount: 
         </button>
       </article>
       <p className="mt-3 text-sm leading-relaxed text-slate-600">Este examen se generó seleccionando al azar {questions.length} {questions.length === 1 ? 'pregunta' : 'preguntas'} de un banco de {available} ejercicios de {config.assessmentName.toLowerCase()} de {config.courseName}, según la cantidad que elegiste. El banco fue preparado con apoyo de IA y revisión de los documentos originales de {examCount} exámenes recopilados. Los solucionarios no se cuentan como exámenes adicionales. Se excluyen los fragmentos sin enunciado completo o con respuestas inseparables.</p>
-      {config.physics && <p className="mt-2 text-xs text-slate-500">Algunos recortes conservan anotaciones manuscritas de los documentos originales.</p>}
+      {(config.physics || config.key === 'pi524-final') && <p className="mt-2 text-xs text-slate-500">Algunos recortes conservan anotaciones manuscritas de los documentos originales.</p>}
       <p className="mt-2 text-xs text-slate-500">El PDF incluye la procedencia de las preguntas. Es material de práctica, no un examen oficial.</p>
     </section>}
   </main>;

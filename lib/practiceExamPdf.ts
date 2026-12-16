@@ -53,9 +53,10 @@ async function drawExamHeader(page: PDFPage, font: PDFFont, config: ExamGenerato
   };
   headerLine('UNIVERSIDAD NACIONAL DE INGENIERÍA', true, 11);
   headerLine('FACULTAD DE INGENIERÍA QUÍMICA Y TEXTIL', true, 10);
-  headerLine('DEPARTAMENTO ACADÉMICO DE CIENCIAS BÁSICAS', true, 10);
+  const numerical = config.key === 'pi524-final';
+  headerLine(numerical ? 'DEPARTAMENTO ACADÉMICO DE INGENIERÍA QUÍMICA' : 'DEPARTAMENTO ACADÉMICO DE CIENCIAS BÁSICAS', true, 10);
   headerLine(`${config.courseName} (${config.courseCode})`, true, 11);
-  headerLine('Ciclo: 2026-2 (examen generado con IA de examenes pasados)');
+  headerLine(numerical ? 'Ciclo: 2026-1' : 'Ciclo: 2026-2 (examen generado con IA de examenes pasados)');
   headerLine('Fecha: ' + practiceExamDate(generatedAt));
   headerLine('Tipo de prueba: ' + config.assessmentName.toUpperCase(), true);
   headerLine('Temas: selección de problemas de exámenes pasados del curso.');

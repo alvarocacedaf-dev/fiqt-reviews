@@ -1,5 +1,6 @@
 'use client';
 import { groupPracticeFiles } from '@/lib/worksheetPracticeFolders';
+import { EXAM_GENERATORS } from '@/lib/examGeneratorConfig';
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -693,6 +694,9 @@ export function AdminWorksheetLibraryTree({
   const selectedCourse = selectedFolder
     ? courses.find(course => course.id === selectedFolder.courseId) ?? null
     : null;
+  const finalGenerator = Object.values(EXAM_GENERATORS).find(
+    generator => generator.key.endsWith('-final') && generator.courseCode === selectedCourse?.code
+  );
   const folderCategories = libraryType === 'materials' ? MATERIAL_CATEGORIES : FOLDER_CATEGORIES;
   const selectedCategoryLabel = selectedFolder
     ? worksheetPracticeReplacementLabel(selectedCourse?.code) && selectedFolder.examType === 'quiz'
@@ -905,13 +909,13 @@ export function AdminWorksheetLibraryTree({
               />
             )}
 
-            {readOnly && libraryType === 'worksheets' && ['QU328', 'BFI04'].includes(selectedCourse.code ?? '')
+            {readOnly && libraryType === 'worksheets' && finalGenerator
               && selectedFolder.examType === 'final' && selectedFiles.length > 0
               && (unlockAllCourses || unlockedCourses.has(selectedFolder.courseId)) && (
               <div className="mt-4 space-y-4">
                 {selectedCourse.code === 'QU328' && <OrganicFinalAnalysis />}
                 <div className="rounded-2xl border border-slate-200 p-3">
-                  <a className="btn-primary inline-flex text-sm" href={`/planchas-administracion/generar-examen?bank=${selectedCourse.code === 'BFI04' ? 'bfi04-final' : 'qu328-final'}`}>Generar examen final para practicar</a>
+                  <a className="btn-primary inline-flex text-sm" href={`/planchas-administracion/generar-examen?bank=${finalGenerator.key}`}>Generar examen final para practicar</a>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600">Genera un examen con preguntas al azar de los finales pasados de {selectedCourse.name}, recopiladas y revisadas con apoyo de IA.</p>
                 </div>
               </div>

@@ -17,13 +17,13 @@ before(async () => {
     create policy existing_admin_policy on storage.objects for all to authenticated using(true) with check(true);
     insert into auth.users values('${user}');
     create table public.admin_worksheets(id uuid primary key,course_id uuid,title text,exam_type text,preview_file_path text);`);
-  for (const migration of ['065_unique_practice_exam_combinations','066_live_question_banks','067_exam_bank_history','068_seed_exam_history_pools','071_topics_physics_final_bank']) {
+  for (const migration of ['065_unique_practice_exam_combinations','066_live_question_banks','067_exam_bank_history','068_seed_exam_history_pools','071_topics_physics_final_bank','072_numerical_methods_final_bank']) {
     await db.exec(await readFile(`supabase/migrations/${migration}.sql`, 'utf8'));
   }
 });
 
 test('BFI04 finals queue once, exclude other assessments and preserve independent history', async () => {
-  const migration = await readFile('supabase/migrations/071_topics_physics_final_bank.sql', 'utf8');
+  const migration = await readFile('supabase/migrations/072_numerical_methods_final_bank.sql', 'utf8');
   await db.exec(migration);
   const id = '20000000-0000-0000-0000-000000000001';
   await db.query("insert into admin_worksheets values($1,'57b81a2c-a120-4e0e-895d-703069f116ac','Examen final 2026-2','final',null)", [id]);
@@ -44,6 +44,26 @@ test('BFI04 finals queue once, exclude other assessments and preserve independen
     assert.equal(result.restarted,false); assert(!used.has(combo)); used.add(combo);
   }
   assert.equal((await reserveTopics([...keys,'d'])).restarted,true);
+  await db.query('delete from exam_bank_jobs where worksheet_id=$1',[id]);
+});
+test('PI524 queues only finals and preserves history when new questions are approved', async () => {
+  const course = '9124306b-6d79-4de2-b66b-fd35b325bb62';
+  const id = '30000000-0000-0000-0000-000000000001';
+  await db.query("insert into admin_worksheets values($1,$2,'Examen final','final',null),('30000000-0000-0000-0000-000000000002',$2,'Parcial','midterm',null)", [id,course]);
+  await db.query("update admin_worksheets set preview_file_path='preview.pdf' where id=$1", [id]);
+  const jobs = await db.query("select worksheet_id from exam_bank_jobs where bank_key='pi524-final'");
+  assert.deepEqual(jobs.rows, [{ worksheet_id: id }]);
+  const next = async keys => (await db.query('select * from reserve_live_exam_combination($1,$2,$3,$4,2,0,1)',
+    [user,'pi524-final',fingerprint(keys),keys])).rows[0];
+  const keys = ['a','b','c'];
+  const seen = new Set();
+  for (const pool of [keys,keys,keys,...Array(3).fill([...keys,'d'])]) {
+    const current = await next(pool);
+    assert.equal(current.restarted,false);
+    seen.add(atRank(pool,2,current.combination_rank));
+  }
+  assert.equal(seen.size,6);
+  assert.equal((await next([...keys,'d'])).restarted,true);
   await db.query('delete from exam_bank_jobs where worksheet_id=$1',[id]);
 });
 after(() => db.close());

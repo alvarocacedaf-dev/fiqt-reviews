@@ -1,0 +1,1008 @@
+{
+  "version": 1,
+  "courseId": "9124306b-6d79-4de2-b66b-fd35b325bb62",
+  "courseCode": "PI524",
+  "courseName": "Métodos Numéricos para Ingeniería Química",
+  "examType": "final",
+  "examCount": 10,
+  "questions": [
+    {
+      "id": "pi524-final-2021-1-q1",
+      "duplicateKey": "pi524-final-2021-1-q1",
+      "originalNumber": 1,
+      "sourceId": "53883e3d-d6a5-41d2-ab10-3b14ec1bbb55",
+      "sourceIds": [
+        "53883e3d-d6a5-41d2-ab10-3b14ec1bbb55"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2021-1 — CON SOLUCIONARIO",
+      "term": "2021-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2021-1 CON SOLUCIONARIO.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2021-1-q1.jpg",
+      "sha256": "bf1a33246f9b1fbffc36822cd655cd32fbf9b4d7c0f208b2b69c81a8c7f4a370",
+      "width": 1396,
+      "height": 1028,
+      "printWidth": 481,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          0,
+          1,
+          76,
+          311,
+          642,
+          725
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2021-1-q2",
+      "duplicateKey": "pi524-final-2021-1-q2",
+      "originalNumber": 2,
+      "sourceId": "53883e3d-d6a5-41d2-ab10-3b14ec1bbb55",
+      "sourceIds": [
+        "53883e3d-d6a5-41d2-ab10-3b14ec1bbb55"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2021-1 — CON SOLUCIONARIO",
+      "term": "2021-1",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2021-1 CON SOLUCIONARIO.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2021-1-q2.jpg",
+      "sha256": "22fad58b7fd7a14d2ea944f36e000dd6dfa67e8acc748951e74c93cf0b5b7881",
+      "width": 1445,
+      "height": 904,
+      "printWidth": 498,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          0,
+          1,
+          76,
+          748,
+          662,
+          889
+        ],
+        [
+          0,
+          2,
+          77,
+          109,
+          626,
+          326
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2021-1-q3",
+      "duplicateKey": "pi524-final-2021-1-q3",
+      "originalNumber": 3,
+      "sourceId": "53883e3d-d6a5-41d2-ab10-3b14ec1bbb55",
+      "sourceIds": [
+        "53883e3d-d6a5-41d2-ab10-3b14ec1bbb55"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2021-1 — CON SOLUCIONARIO",
+      "term": "2021-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2021-1 CON SOLUCIONARIO.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2021-1-q3.jpg",
+      "sha256": "d1e034caf9255e729e20d34ae754bb4552f5b7b39bebf7b62b716c1f01d810ea",
+      "width": 1396,
+      "height": 853,
+      "printWidth": 481,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          0,
+          2,
+          76,
+          362,
+          642,
+          704
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2022-1-q1",
+      "duplicateKey": "pi524-final-2022-1-q1",
+      "originalNumber": 1,
+      "sourceId": "35d62389-54c2-48ce-be64-45a117983ccd",
+      "sourceIds": [
+        "35d62389-54c2-48ce-be64-45a117983ccd"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2022-1 — SECCIÓN B",
+      "term": "2022-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2022-1 SECCIÓN B.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2022-1-q1.jpg",
+      "sha256": "a4e47dc76269882d1c96ffec4ba75e455fe5779a9ea0d8d177bbd311ec396f0c",
+      "width": 1540,
+      "height": 1187,
+      "printWidth": 486,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          1,
+          1,
+          68,
+          283,
+          640,
+          722
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2022-1-q2",
+      "duplicateKey": "pi524-final-2022-1-q2",
+      "originalNumber": 2,
+      "sourceId": "35d62389-54c2-48ce-be64-45a117983ccd",
+      "sourceIds": [
+        "35d62389-54c2-48ce-be64-45a117983ccd"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2022-1 — SECCIÓN B",
+      "term": "2022-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2022-1 SECCIÓN B.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2022-1-q2.jpg",
+      "sha256": "43d6c3151bc6ad2a94ac1791ea526c746720952447282ce22f32b4a6924d2b1f",
+      "width": 1548,
+      "height": 1121,
+      "printWidth": 489,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          1,
+          2,
+          68,
+          47,
+          643,
+          461
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2023-1-q1",
+      "duplicateKey": "pi524-final-2023-1-q1",
+      "originalNumber": 1,
+      "sourceId": "2cdea660-248d-4b2a-b26a-908d345c32f1",
+      "sourceIds": [
+        "2cdea660-248d-4b2a-b26a-908d345c32f1"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2023-1 — SECCIÓN B",
+      "term": "2023-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2023-1 SECCIÓN B.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2023-1-q1.jpg",
+      "sha256": "7fcece66cb2d967a37622c12c3c88b318ac19dbec212526e15748cd428c7def1",
+      "width": 1459,
+      "height": 1462,
+      "printWidth": 490,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          2,
+          1,
+          62,
+          261,
+          638,
+          838
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2023-2-q1",
+      "duplicateKey": "pi524-final-2023-2-q1",
+      "originalNumber": 1,
+      "sourceId": "b82449c6-7824-41ec-8e5e-e628b2732342",
+      "sourceIds": [
+        "b82449c6-7824-41ec-8e5e-e628b2732342"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2023-2 — numericos",
+      "term": "2023-2",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "Examen final de métodos numéricos 2023-2.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2023-2-q1.jpg",
+      "sha256": "9cfe54243e7c0680e9cd3f7ec4894429972bb5068f0b0f6d333a2a6f263bf28b",
+      "width": 1415,
+      "height": 2108,
+      "printWidth": 475,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          3,
+          1,
+          76,
+          232,
+          634,
+          813
+        ],
+        [
+          3,
+          2,
+          76,
+          83,
+          634,
+          333
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-1-q1",
+      "duplicateKey": "pi524-final-2024-1-q1",
+      "originalNumber": 1,
+      "sourceId": "986d23f7-581b-480b-a768-dc08dc64fd3b",
+      "sourceIds": [
+        "986d23f7-581b-480b-a768-dc08dc64fd3b"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-1 — CON SOLUCIONARIO",
+      "term": "2024-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-1 CON SOLUCIONARIO.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-1-q1.jpg",
+      "sha256": "bb9048fe4b905623db36a5b9c6e54654c8b8292d5b65122c1d29a8b0259be51f",
+      "width": 1497,
+      "height": 1365,
+      "printWidth": 503,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          5,
+          1,
+          71,
+          201,
+          662,
+          739
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-1-q2",
+      "duplicateKey": "pi524-final-2024-1-q2",
+      "originalNumber": 2,
+      "sourceId": "986d23f7-581b-480b-a768-dc08dc64fd3b",
+      "sourceIds": [
+        "986d23f7-581b-480b-a768-dc08dc64fd3b"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-1 — CON SOLUCIONARIO",
+      "term": "2024-1",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-1 CON SOLUCIONARIO.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-1-q2.jpg",
+      "sha256": "4470db9fee8702f7eea26549c28ba4a2eade5e653ab24332c10bf0735bc3b477",
+      "width": 1508,
+      "height": 2369,
+      "printWidth": 506,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          5,
+          1,
+          72,
+          364,
+          667,
+          473
+        ],
+        [
+          5,
+          1,
+          72,
+          501,
+          667,
+          739
+        ],
+        [
+          5,
+          2,
+          72,
+          51,
+          667,
+          635
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-2-q1",
+      "duplicateKey": "pi524-final-2024-2-q1",
+      "originalNumber": 1,
+      "sourceId": "23a26756-71dd-4e04-ab09-8874f9f20ebc",
+      "sourceIds": [
+        "23a26756-71dd-4e04-ab09-8874f9f20ebc"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-2 — SECCIÓN A",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-2 SECCIÓN A.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-2-q1.jpg",
+      "sha256": "70fa3e3533a8e391d49ba46abd0fe8132e3fccca42797343d2cf6ee96dc1929a",
+      "width": 1445,
+      "height": 453,
+      "printWidth": 485,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          6,
+          1,
+          80,
+          221,
+          650,
+          393
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-2-q2",
+      "duplicateKey": "pi524-final-2024-2-q2",
+      "originalNumber": 2,
+      "sourceId": "23a26756-71dd-4e04-ab09-8874f9f20ebc",
+      "sourceIds": [
+        "23a26756-71dd-4e04-ab09-8874f9f20ebc"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-2 — SECCIÓN A",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-2 SECCIÓN A.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-2-q2.jpg",
+      "sha256": "f235f2784a92186be91726ccb098487d01a7183005075dfecce00bc17d57909d",
+      "width": 1445,
+      "height": 325,
+      "printWidth": 485,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          6,
+          1,
+          80,
+          397,
+          650,
+          518
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-2-q3",
+      "duplicateKey": "pi524-final-2024-2-q3",
+      "originalNumber": 3,
+      "sourceId": "23a26756-71dd-4e04-ab09-8874f9f20ebc",
+      "sourceIds": [
+        "23a26756-71dd-4e04-ab09-8874f9f20ebc"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-2 — SECCIÓN A",
+      "term": "2024-2",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-2 SECCIÓN A.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-2-q3.jpg",
+      "sha256": "f1d01a45c32133c740d5bb8ab132d15e6b7622861d0a988749faf2c2bd6932b9",
+      "width": 1445,
+      "height": 617,
+      "printWidth": 485,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          6,
+          1,
+          80,
+          523,
+          650,
+          761
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-2-q4",
+      "duplicateKey": "pi524-final-2024-2-q4",
+      "originalNumber": 4,
+      "sourceId": "23a26756-71dd-4e04-ab09-8874f9f20ebc",
+      "sourceIds": [
+        "23a26756-71dd-4e04-ab09-8874f9f20ebc"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-2 — SECCIÓN A",
+      "term": "2024-2",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-2 SECCIÓN A.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-2-q4.jpg",
+      "sha256": "5e87eb1170eed357dffee788fcc9fe94bcab684f78b499911f77427c6ed99fb6",
+      "width": 1438,
+      "height": 1291,
+      "printWidth": 482,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          6,
+          2,
+          72,
+          47,
+          639,
+          555
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-3-q1",
+      "duplicateKey": "pi524-final-2024-3-q1",
+      "originalNumber": 1,
+      "sourceId": "d7631865-6628-4a7b-896a-2fb769ceaf97",
+      "sourceIds": [
+        "d7631865-6628-4a7b-896a-2fb769ceaf97"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-3 — VERSIÓN 1",
+      "term": "2024-3",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-3 VERSIÓN 1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-3-q1.jpg",
+      "sha256": "c986db1144b2861a9b12ec40d53124e3159911fd998fa0a28ddda459aedb7a35",
+      "width": 1472,
+      "height": 1405,
+      "printWidth": 494,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          7,
+          1,
+          65,
+          213,
+          646,
+          767
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2024-3-q2",
+      "duplicateKey": "pi524-final-2024-3-q2",
+      "originalNumber": 2,
+      "sourceId": "d7631865-6628-4a7b-896a-2fb769ceaf97",
+      "sourceIds": [
+        "d7631865-6628-4a7b-896a-2fb769ceaf97"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2024-3 — VERSIÓN 1",
+      "term": "2024-3",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-3 VERSIÓN 1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2024-3-q2.jpg",
+      "sha256": "237b9cd40f5f580ebffc96df16d327aa8db81f18c85898ef79c2b3cea22bd2eb",
+      "width": 1432,
+      "height": 1313,
+      "printWidth": 494,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          7,
+          2,
+          64,
+          49,
+          645,
+          581
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2025-1-q1",
+      "duplicateKey": "pi524-final-2025-1-q1",
+      "originalNumber": 1,
+      "sourceId": "f07c973e-8d5f-492f-832d-a7ced162700b",
+      "sourceIds": [
+        "f07c973e-8d5f-492f-832d-a7ced162700b"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2025-1",
+      "term": "2025-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2025-1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2025-1-q1.jpg",
+      "sha256": "6c3618a38ac39fa857a4ffce3d86d5ad7df69bd0006b13ec6cbc89044882b87b",
+      "width": 1355,
+      "height": 429,
+      "printWidth": 456,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          8,
+          1,
+          78,
+          247,
+          614,
+          410
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2025-1-q2",
+      "duplicateKey": "pi524-final-2025-1-q2",
+      "originalNumber": 2,
+      "sourceId": "f07c973e-8d5f-492f-832d-a7ced162700b",
+      "sourceIds": [
+        "f07c973e-8d5f-492f-832d-a7ced162700b"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2025-1",
+      "term": "2025-1",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2025-1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2025-1-q2.jpg",
+      "sha256": "bdaeba62f9c737b38a585564afb83aa6ba90bab092ea499c6ebdc02c5269e8c1",
+      "width": 1368,
+      "height": 1596,
+      "printWidth": 460,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          8,
+          1,
+          79,
+          416,
+          620,
+          736
+        ],
+        [
+          8,
+          2,
+          106,
+          38,
+          390,
+          345
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2025-1-q3",
+      "duplicateKey": "pi524-final-2025-1-q3",
+      "originalNumber": 3,
+      "sourceId": "f07c973e-8d5f-492f-832d-a7ced162700b",
+      "sourceIds": [
+        "f07c973e-8d5f-492f-832d-a7ced162700b"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2025-1",
+      "term": "2025-1",
+      "page": 3,
+      "sourcePages": [
+        3
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2025-1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2025-1-q3.jpg",
+      "sha256": "bd36c3870175b1d6b5fd06e963391752a8ddefcd2d8b1446fd5eb80b2445dc47",
+      "width": 1316,
+      "height": 814,
+      "printWidth": 441,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          8,
+          3,
+          94,
+          103,
+          612,
+          420
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2025-1-q4",
+      "duplicateKey": "pi524-final-2025-1-q4",
+      "originalNumber": 4,
+      "sourceId": "f07c973e-8d5f-492f-832d-a7ced162700b",
+      "sourceIds": [
+        "f07c973e-8d5f-492f-832d-a7ced162700b"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2025-1",
+      "term": "2025-1",
+      "page": 3,
+      "sourcePages": [
+        3
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2025-1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2025-1-q4.jpg",
+      "sha256": "117c521f8d2133dbda7f5100efb6ec73b99abd010a0e2b287f703443150d0098",
+      "width": 1316,
+      "height": 827,
+      "printWidth": 441,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          8,
+          3,
+          94,
+          428,
+          612,
+          750
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2025-2-q1",
+      "duplicateKey": "pi524-final-2025-2-q1",
+      "originalNumber": 1,
+      "sourceId": "bd8afa0f-4de6-4ac4-a463-60a3ba1d277b",
+      "sourceIds": [
+        "bd8afa0f-4de6-4ac4-a463-60a3ba1d277b"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2025-2 (problemas 1 y 2 vinculados)",
+      "term": "2025-2",
+      "page": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2025-2.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2025-2-q1.jpg",
+      "sha256": "e3c7b528f5fc760f548e163edb3cd8a4a8c91010108513624c5806c263fa6290",
+      "width": 1268,
+      "height": 1702,
+      "printWidth": 424,
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          9,
+          1,
+          99,
+          214,
+          598,
+          692
+        ],
+        [
+          9,
+          2,
+          113,
+          118,
+          483,
+          396
+        ],
+        [
+          9,
+          2,
+          98,
+          400,
+          513,
+          716
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2026-1-q1",
+      "duplicateKey": "pi524-final-2026-1-q1",
+      "originalNumber": 1,
+      "sourceId": "5ab11941-7a89-45bd-97e1-66ae4178658a",
+      "sourceIds": [
+        "5ab11941-7a89-45bd-97e1-66ae4178658a"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2026-1",
+      "term": "2026-1",
+      "page": 1,
+      "sourcePages": [
+        1
+      ],
+      "status": "reviewed",
+      "localSource": "Examen final de métodos 2026-1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2026-1-q1.jpg",
+      "sha256": "2642c15869da7e88e93309e67bba917a70557d2ae63f3a7161ffbfd164c99cde",
+      "width": 1218,
+      "height": 814,
+      "printWidth": 407,
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          10,
+          1,
+          71,
+          193,
+          327,
+          225
+        ],
+        [
+          10,
+          1,
+          71,
+          232,
+          550,
+          255
+        ],
+        [
+          10,
+          1,
+          71,
+          256,
+          458,
+          302
+        ],
+        [
+          10,
+          1,
+          71,
+          306,
+          513,
+          331
+        ],
+        [
+          10,
+          1,
+          71,
+          336,
+          439,
+          452
+        ],
+        [
+          10,
+          1,
+          71,
+          454,
+          341,
+          476
+        ],
+        [
+          10,
+          1,
+          71,
+          482,
+          330,
+          506
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2026-1-q3",
+      "duplicateKey": "pi524-final-2026-1-q3",
+      "originalNumber": 3,
+      "sourceId": "5ab11941-7a89-45bd-97e1-66ae4178658a",
+      "sourceIds": [
+        "5ab11941-7a89-45bd-97e1-66ae4178658a"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2026-1",
+      "term": "2026-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "Examen final de métodos 2026-1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2026-1-q3.jpg",
+      "sha256": "5e9edc5d2e45c6f6b4a5841c8b48f9a43c10ceb319e12dcd6f3eba2e5b3fed4f",
+      "width": 1423,
+      "height": 770,
+      "printWidth": 477,
+      "containsAnnotations": true,
+      "rectangles": [
+        [
+          10,
+          2,
+          74,
+          77,
+          635,
+          121
+        ],
+        [
+          10,
+          2,
+          74,
+          121,
+          411,
+          193
+        ],
+        [
+          10,
+          2,
+          74,
+          195,
+          309,
+          212
+        ],
+        [
+          10,
+          2,
+          74,
+          228,
+          499,
+          267
+        ],
+        [
+          10,
+          2,
+          74,
+          295,
+          633,
+          329
+        ],
+        [
+          10,
+          2,
+          230,
+          333,
+          531,
+          402
+        ]
+      ]
+    },
+    {
+      "id": "pi524-final-2026-1-q4",
+      "duplicateKey": "pi524-final-2026-1-q4",
+      "originalNumber": 4,
+      "sourceId": "5ab11941-7a89-45bd-97e1-66ae4178658a",
+      "sourceIds": [
+        "5ab11941-7a89-45bd-97e1-66ae4178658a"
+      ],
+      "sourceTitle": "Examen final de Métodos Numéricos para Ingeniería Química 2026-1",
+      "term": "2026-1",
+      "page": 2,
+      "sourcePages": [
+        2
+      ],
+      "status": "reviewed",
+      "localSource": "Examen final de métodos 2026-1.pdf",
+      "assetPath": "question-bank/pi524-final/v1/pi524-final-2026-1-q4.jpg",
+      "sha256": "b98e65f546b0d68b7087e82f3f5c26974c59636fdd4f72325844532038db276c",
+      "width": 1411,
+      "height": 976,
+      "printWidth": 473,
+      "containsAnnotations": false,
+      "rectangles": [
+        [
+          10,
+          2,
+          74,
+          414,
+          630,
+          796
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "53883e3d-d6a5-41d2-ab10-3b14ec1bbb55",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2021-1 — CON SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2021-1 CON SOLUCIONARIO.pdf",
+      "sha256": "d79e5eeb74d74003cdc2728e57f1c6f4c6361fabe314bd7acc7cd05f4c73d914",
+      "questionCount": 3,
+      "notes": "Se excluyen los datos personales, firmas, pies de página y las soluciones de las páginas 3 a 13."
+    },
+    {
+      "id": "35d62389-54c2-48ce-be64-45a117983ccd",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2022-1 — SECCIÓN B",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2022-1 SECCIÓN B.pdf",
+      "sha256": "63603387335e335ec5dbd3bc490546f5d127a441e86e6a7bbd8e96d192837a1b",
+      "questionCount": 2,
+      "notes": "Solo hay dos enunciados completos en el PDF entregado."
+    },
+    {
+      "id": "2cdea660-248d-4b2a-b26a-908d345c32f1",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2023-1 — SECCIÓN B",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2023-1 SECCIÓN B.pdf",
+      "sha256": "14befaecfc64e54dcc24dcada522b2216d0ef31c47d8394f1a34981ec39856a5",
+      "questionCount": 1,
+      "notes": ""
+    },
+    {
+      "id": "b82449c6-7824-41ec-8e5e-e628b2732342",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2023-2 — numericos",
+      "fileName": "Examen final de métodos numéricos 2023-2.pdf",
+      "sha256": "8b1f076efd5d473885dd2bd28ef40a63509ade12d2ae386727d1a70dbf745887",
+      "questionCount": 1,
+      "notes": ""
+    },
+    {
+      "id": "8c9a1a93-b40b-4ed6-b772-4ffb8d0a97b7",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2023-2 — SOLUCIONARIO — JOSÉ DÁVILA TAPIA",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2023-2 SOLUCIONARIO (JOSÉ DÁVILA TAPIA).pdf",
+      "sha256": "9a976bc881538e1d0658eb53bb3b70750047954bc183f34b06f979dc9dbaa59f",
+      "questionCount": 0,
+      "notes": "Solucionario sin enunciados completos. No se agrega como examen independiente."
+    },
+    {
+      "id": "986d23f7-581b-480b-a768-dc08dc64fd3b",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2024-1 — CON SOLUCIONARIO",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-1 CON SOLUCIONARIO.pdf",
+      "sha256": "79ce334b4893a01d5eeab153d6a6f5270350a72900e878d3a7f890a930643fd9",
+      "questionCount": 2,
+      "notes": "La segunda pregunta incluye los datos necesarios de la primera página. Se excluye el desarrollo."
+    },
+    {
+      "id": "23a26756-71dd-4e04-ab09-8874f9f20ebc",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2024-2 — SECCIÓN A",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-2 SECCIÓN A.pdf",
+      "sha256": "7bed444e5eecc1b14e36b341ccdfb93de0d0ae6781314cd5c91cf4aedff727a7",
+      "questionCount": 4,
+      "notes": ""
+    },
+    {
+      "id": "d7631865-6628-4a7b-896a-2fb769ceaf97",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2024-3 — VERSIÓN 1",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2024-3 VERSIÓN 1.pdf",
+      "sha256": "cd508229eaff1248daf3a81f264704ea33fca8f95d0df7c4a717887b696e8852",
+      "questionCount": 2,
+      "notes": ""
+    },
+    {
+      "id": "f07c973e-8d5f-492f-832d-a7ced162700b",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2025-1",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2025-1.pdf",
+      "sha256": "0acba8f4f60dbe4a45cc0c2c1f5fb2d57895b6efde6168ac027293e7802f57ff",
+      "questionCount": 4,
+      "notes": ""
+    },
+    {
+      "id": "bd8afa0f-4de6-4ac4-a463-60a3ba1d277b",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2025-2",
+      "fileName": "EXAMEN FINAL DE MÉTODOS NUMÉRICOS PARA INGENIERÍA QUÍMICA 2025-2.pdf",
+      "sha256": "0cc5e968e3a009282385bf9e65480c4dd14ae844b0e49aa75091f4d81e9b631d",
+      "questionCount": 1,
+      "notes": "Los problemas 1 y 2 se resuelven juntos por la comparación solicitada en 2(c)."
+    },
+    {
+      "id": "5ab11941-7a89-45bd-97e1-66ae4178658a",
+      "title": "Examen final de Métodos Numéricos para Ingeniería Química 2026-1",
+      "fileName": "Examen final de métodos 2026-1.pdf",
+      "sha256": "ab5e6c296587403d7e6205ed21d22e094a37d294802ffe7370ccbe2221052ce7",
+      "questionCount": 3,
+      "notes": "Se excluye P2 por falta de la tabla impresa. Se separaron los cálculos manuscritos de P1 y P3."
+    }
+  ]
+}

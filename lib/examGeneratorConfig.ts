@@ -17,6 +17,12 @@ export const EXAM_GENERATORS = {
     generatedTitle: 'Examen final generado', pdfLabel: 'Química Orgánica I - Final',
     filename: 'Quimica-Organica-I-final-de-practica.pdf', physics: false,
   },
+  'pi524-final': {
+    key: 'pi524-final', courseCode: 'PI524', courseId: '9124306b-6d79-4de2-b66b-fd35b325bb62',
+    courseName: 'Métodos Numéricos para Ingeniería Química', assessmentName: 'Examen final',
+    generatedTitle: 'Examen final generado', pdfLabel: 'Métodos Numéricos para Ingeniería Química - Final',
+    filename: 'Metodos-Numericos-PI524-final-de-practica.pdf', physics: false,
+  },
   'bfi04-final': {
     key: 'bfi04-final', courseCode: 'BFI04', courseId: '57b81a2c-a120-4e0e-895d-703069f116ac',
     courseName: 'Tópicos Especiales en Física', assessmentName: 'Examen final',

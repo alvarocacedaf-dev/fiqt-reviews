@@ -2,9 +2,10 @@ import bank from '@/data/question-banks/bfi01-pc1.json';
 import pc2 from '@/data/question-banks/bfi01-pc2.json';
 import organicFinal from '@/data/question-banks/qu328-final.json';
 import topicsFinal from '@/data/question-banks/bfi04-final.json';
+import numericalFinal from '@/data/question-banks/pi524-final.json';
 import { EXAM_GENERATORS, examGeneratorKey, type ExamGeneratorKey, type ExamGeneratorConfig } from '@/lib/examGeneratorConfig';
 export function getExamBank(key: ExamGeneratorKey): ExamGeneratorConfig & { questions: BankQuestion[]; examCount: number } {
-  const data = { 'qu328-final': organicFinal, 'bfi01-pc2': pc2, 'bfi01-pc1': bank, 'bfi04-final': topicsFinal }[key];
+  const data = { 'qu328-final': organicFinal, 'bfi01-pc2': pc2, 'bfi01-pc1': bank, 'bfi04-final': topicsFinal, 'pi524-final': numericalFinal }[key];
   return { ...EXAM_GENERATORS[key], questions: data.questions, examCount: data.examCount };
 }
 export function requestExamBank(request: Request) {

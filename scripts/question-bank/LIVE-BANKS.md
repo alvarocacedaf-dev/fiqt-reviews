@@ -1,10 +1,30 @@
 # Incorporación de nuevos exámenes
 
-Alcance: Física I PC1/PC2, Química Orgánica I finales y Tópicos Especiales en Física finales. El banco inicial de
+El generador incluye PC1 y PC2 de Física I y los finales de Química Orgánica I,
+Tópicos Especiales en Física y Métodos Numéricos para Ingeniería Química. El banco inicial de
 archivos JSON sigue disponible y es inmutable. Las nuevas preguntas aprobadas
 se guardan en Supabase y se combinan con él en cada consulta, sin despliegues.
 
 ## Activación (una vez)
+
+Los finales de PI524 requieren `072_numerical_methods_final_bank.sql` después
+de la 071 y antes del despliegue. La 072 suma el banco `pi524-final` al historial
+y a la cola de revisión. Solo entran a la cola las nuevas subidas.
+El 15/12/2026 se aplicó la migración en producción y se verificaron el banco,
+el trigger y el historial. El rol authenticated sigue sin acceso directo
+a la función de reserva. Los 23 recortes privados coincidieron por SHA-256.
+
+El banco inicial de PI524 reúne 23 preguntas de 10 ciclos entre 2021-1 y 2026-1.
+Se revisaron los 11 PDF de la carpeta. Los problemas de 2025-2 se presentan
+juntos porque el último inciso compara ambos resultados. Las notas por fuente
+en `data/question-banks/pi524-final.json` explican las exclusiones.
+
+Para reproducir los recortes, extraer los originales en `tmp/pi524/originals`
+y ejecutar `node scripts/question-bank/prepare-numerical-final.mjs` con
+`pdftoppm` en el PATH. Se identifica cada PDF por su SHA-256. El script
+`node scripts/question-bank/upload-numerical-final.mjs` carga los recortes
+en el bucket privado, sin sobrescribir objetos, y comprueba sus hashes.
+La descarga de cada examen requiere el acceso habitual al curso.
 
 La ampliación BFI04 requiere además **071_topics_physics_final_bank.sql** antes
 del despliegue. Ya se aplicó y verificó en producción el 07/12/2026.

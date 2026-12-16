@@ -13,8 +13,35 @@ import { GET as image } from '@/app/api/practice-exams/physics-pc1/question/rout
 import { physicsPC1Bank } from '@/lib/examQuestionBank';
 import organicFinal from '@/data/question-banks/qu328-final.json';
 import topicsFinal from '@/data/question-banks/bfi04-final.json';
+import numericalFinal from '@/data/question-banks/pi524-final.json';
 const request = (body: unknown) => new Request('https://example.test/api', { method: 'POST', body: JSON.stringify(body) });
 beforeEach(() => { vi.clearAllMocks(); mocks.access.mockResolvedValue(200); mocks.rpc.mockResolvedValue({ data: [{ combination_rank: 0, restarted: false }], error: null }); });
+
+describe('finales PI524', () => {
+  const url = 'https://example.test/api?bank=pi524-final';
+  const post = (body: unknown) => new Request(url, { method: 'POST', body: JSON.stringify(body) });
+  it('genera con banco e historial de PI524 y rechaza preguntas ajenas', async () => {
+    const response = await generate(post({ count: 6 }));
+    expect(response.status).toBe(200);
+    const result = await response.json();
+    expect(result).toMatchObject({ available: 23, examCount: 10 });
+    expect(new Set(result.questions.map((q: {id: string}) => q.id)).size).toBe(6);
+    expect(result.questions.every((q: {id: string}) => q.id.startsWith('pi524-final-'))).toBe(true);
+    expect(mocks.access).toHaveBeenCalledWith(numericalFinal.courseId);
+    expect(mocks.rpc).toHaveBeenCalledWith('reserve_live_exam_combination', expect.objectContaining({ p_bank_key: 'pi524-final', p_count: 6 }));
+    expect((await generate(post({ count: 7 }))).status).toBe(400);
+    expect((await pdf(post({ ids: [topicsFinal.questions[0].id] }))).status).toBe(400);
+  });
+  it.each([401,403])('bloquea el acceso a PI524 sin permiso (%s)', async status => {
+    mocks.access.mockResolvedValue(status);
+    const id = numericalFinal.questions[0].id;
+    expect((await generate(post({ count: 1 }))).status).toBe(status);
+    expect((await pdf(post({ ids: [id] }))).status).toBe(status);
+    expect((await image(new Request(url + '&id=' + id))).status).toBe(status);
+    expect(mocks.download).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+});
 
 describe('finales de Tópicos Especiales en Física', () => {
   const topicsRequest = (body: unknown) => new Request('https://example.test/api?bank=bfi04-final', { method: 'POST', body: JSON.stringify(body) });
