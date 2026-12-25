@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 type CookieItem = { name: string; value: string; options?: Record<string, unknown> };
 
-const protectedPrefixes = ['/ciclos', '/cursos', '/profesores', '/verificacion', '/planchas', '/mis-matches', '/armar-horario', '/horario', '/admin'];
+const protectedPrefixes = ['/ciclos', '/mi-ciclo', '/cursos', '/profesores', '/verificacion', '/planchas', '/mis-matches', '/armar-horario', '/horario', '/admin'];
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;

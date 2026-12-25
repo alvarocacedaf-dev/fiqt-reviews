@@ -475,6 +475,7 @@ export function AdminWorksheetLibraryTree({
   selectableCourseLimit,
   selectedCourseIds = [],
   unlockAllCourses = false,
+  singleCourse = false,
 }: {
   canManageFiles?: boolean;
   cycles: CycleOption[];
@@ -487,6 +488,7 @@ export function AdminWorksheetLibraryTree({
   selectableCourseLimit?: number;
   selectedCourseIds?: string[];
   unlockAllCourses?: boolean;
+  singleCourse?: boolean;
 }) {
   const router = useRouter();
   const [openCategories, setOpenCategories] = useState<string[]>([]);
@@ -698,6 +700,23 @@ export function AdminWorksheetLibraryTree({
     generator => generator.key.endsWith('-final') && generator.courseCode === selectedCourse?.code
   );
   const folderCategories = libraryType === 'materials' ? MATERIAL_CATEGORIES : FOLDER_CATEGORIES;
+  function categoriesFor(course: CourseOption) {
+    const practiceReplacementLabel = libraryType === 'worksheets'
+      ? worksheetPracticeReplacementLabel(course.code)
+      : null;
+    const courseFolderCategories = practiceReplacementLabel
+      ? [{ type: 'quiz' as ExamType, label: practiceReplacementLabel }, ...folderCategories]
+      : folderCategories;
+    const legacyCategories = libraryType === 'worksheets' ? (['quiz', 'other'] as ExamType[])
+      .filter(type => !courseFolderCategories.some(category => category.type === type))
+      .filter(type => fileCountFor(course.id, type))
+      .map(type => ({ type, label: LEGACY_CATEGORY_LABELS[type] ?? 'Otros materiales' })) : [];
+    return [...courseFolderCategories, ...legacyCategories].filter(category => (
+      libraryType !== 'worksheets'
+      || isWorksheetExamTypeAllowed(course.code, category.type)
+    ));
+  }
+  const focused = singleCourse && readOnly && courses.length === 1 && cycles.length === 1 ? courses[0] : null;
   const selectedCategoryLabel = selectedFolder
     ? worksheetPracticeReplacementLabel(selectedCourse?.code) && selectedFolder.examType === 'quiz'
       ? worksheetPracticeReplacementLabel(selectedCourse?.code)
@@ -717,7 +736,48 @@ export function AdminWorksheetLibraryTree({
   const fileGroups = practiceFolders ? groupPracticeFiles(selectedFiles) : [{ number: null, label: '', files: selectedFiles }];
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,1.1fr)]">
+    <div className={focused ? 'space-y-4' : 'grid items-start gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,1.1fr)]'}>
+      {focused ? (
+        <section className="surface-card p-4 sm:p-6">
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-royal">
+              <Icon name="folder-open" className="h-6 w-6" />
+            </span>
+            <div>
+              <h3 className="font-black text-ink sm:text-lg">{focused.code} — {focused.name}</h3>
+              <p className="text-sm text-slate-500">{files.length} archivo{files.length === 1 ? '' : 's'} · {worksheetLibraryCycleLabel(cycles[0].number)}</p>
+            </div>
+          </div>
+          {!unlockAllCourses && !unlockedCourses.has(focused.id) && (
+            <p className="mt-3 text-sm text-slate-600">
+              Las descargas de este curso aún no están habilitadas.{' '}
+              <a className="font-bold text-royal underline" href="/planchas-administracion">Ver acceso en la biblioteca</a>
+            </p>
+          )}
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {categoriesFor(focused).map(({ type, label }) => {
+              const count = fileCountFor(focused.id, type);
+              const isOpen = selectedFolder?.examType === type;
+              return (
+                <button
+                  type="button"
+                  key={type}
+                  aria-expanded={isOpen}
+                  onClick={() => toggleCategory(focused.id, type)}
+                  className={`flex items-center gap-3 rounded-xl border p-3 text-left hover:border-blue-300 ${isOpen ? 'border-blue-300 bg-blue-50' : 'border-slate-200'}`}
+                >
+                  <Icon name="folder" className="h-5 w-5 shrink-0 text-royal" />
+                  <span className="flex-1">
+                    <span className="block text-sm font-bold text-ink">{label}</span>
+                    <span className="block text-xs text-slate-500">{count} archivo{count === 1 ? '' : 's'}</span>
+                  </span>
+                  <Icon name="chevron-down" className={`h-4 w-4 text-royal ${isOpen ? 'rotate-180' : ''}`} />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
       <section className="surface-card overflow-hidden">
         <div className="border-b border-slate-200 px-5 py-4">
           <h3 className="text-xl font-black text-ink">Biblioteca por ciclos</h3>
@@ -765,25 +825,13 @@ export function AdminWorksheetLibraryTree({
                 <div className="border-t border-slate-100 bg-slate-50 px-3 py-3 sm:px-5">
                   <div className="space-y-2">
                     {cycleCourses.map(course => {
-                      const practiceReplacementLabel = libraryType === 'worksheets'
-                        ? worksheetPracticeReplacementLabel(course.code)
-                        : null;
                       const courseFileCount = paginated
                         ? Object.entries(folderCounts ?? {}).reduce((sum, [key, count]) => (
                           key.startsWith(`${course.id}:`) ? sum + count : sum
                         ), 0)
                         : files.filter(file => file.course_id === course.id).length;
-                      const courseFolderCategories = practiceReplacementLabel
-                        ? [{ type: 'quiz' as ExamType, label: practiceReplacementLabel }, ...folderCategories]
-                        : folderCategories;
-                      const legacyCategories = libraryType === 'worksheets' ? (['quiz', 'other'] as ExamType[])
-                        .filter(type => !courseFolderCategories.some(category => category.type === type))
-                        .filter(type => fileCountFor(course.id, type))
-                        .map(type => ({ type, label: LEGACY_CATEGORY_LABELS[type] ?? 'Otros materiales' })) : [];
-                      const categories = [...courseFolderCategories, ...legacyCategories].filter(category => (
-                        libraryType !== 'worksheets'
-                        || isWorksheetExamTypeAllowed(course.code, category.type)
-                      ));
+                      const categories = categoriesFor(course);
+                      const practiceReplacementLabel = worksheetPracticeReplacementLabel(course.code);
 
                       return (
                         <details className="surface-card-interactive group/course overflow-hidden" key={course.id}>
@@ -893,7 +941,8 @@ export function AdminWorksheetLibraryTree({
         </div>
       </section>
 
-      <aside className="surface-card scroll-mt-6 p-5 sm:scroll-mt-8 lg:sticky lg:top-4" ref={selectedFolderPanelRef}>
+      )}
+      <aside hidden={Boolean(focused && !selectedFolder)} className="surface-card scroll-mt-6 p-5 sm:scroll-mt-8 lg:sticky lg:top-4" ref={selectedFolderPanelRef}>
         {selectedFolder && selectedCourse ? (
           <>
             <p className="text-xs font-black uppercase tracking-[0.18em] text-royal">Carpeta seleccionada</p>

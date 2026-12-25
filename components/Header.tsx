@@ -5,7 +5,7 @@ import { SignOutButton } from '@/components/SignOutButton';
 import { isSupabaseConfigured } from '@/lib/demo';
 
 function UserIcon() {
-  return <img src="/user-group-logo.png" alt="Usuario" className="h-9 w-11 shrink-0 object-contain" />;
+  return <img src="/user-group-logo.png" alt="" className="hidden h-7 w-7 shrink-0 object-contain min-[375px]:block sm:h-8 sm:w-10" />;
 }
 
 function NavIcon({ type }: { type: 'academic' | 'verification' | 'verified' | 'logout' }) {
@@ -145,23 +145,23 @@ function LoggedInLinks({
 
   return (
     <>
-      <a className="inline-flex translate-x-[39px] items-center gap-2 transition hover:text-gold" href="/ciclos">
+      <a className="inline-flex items-center gap-2 transition hover:text-gold" href="/ciclos">
         <NavIcon type="academic" />
         Ruta académica
       </a>
-      <a className="inline-flex translate-x-[25px] items-center gap-2 transition hover:text-gold" href="/verificacion">
+      <a className="inline-flex items-center gap-2 transition hover:text-gold" href="/verificacion">
         <NavIcon type="verification" />
         Verificación
       </a>
-      <a className="inline-flex translate-x-8 items-center gap-2 transition hover:text-gold" href="/cursos-verificados">
+      <a className="inline-flex items-center gap-2 transition hover:text-gold" href="/cursos-verificados">
         <NavIcon type="verified" />
         Cursos verificados
       </a>
-      <a className="inline-flex translate-x-[5px] items-center gap-2 transition hover:text-gold" href="/armar-horario">
+      <a className="inline-flex items-center gap-2 transition hover:text-gold" href="/armar-horario">
         <Icon className="h-5 w-5" name="calendar" />
         Armar mi horario
       </a>
-      <details className="group relative -ml-5">
+      <details className="group relative">
         <summary className="inline-flex cursor-pointer list-none items-center gap-2 transition hover:text-gold [&::-webkit-details-marker]:hidden">
           Planchas
           <Icon className="h-4 w-4 transition group-open:rotate-180" name="chevron-down" />
@@ -226,12 +226,12 @@ if (email === 'alvaro.caceda.f@uni.pe') {
 
   return (
     <header className="relative z-50 border-b border-white/15 bg-[#071a3d]/70 text-white backdrop-blur">
-      <nav className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+      <nav className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-4 sm:gap-3 sm:px-6 xl:max-w-7xl">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4 xl:shrink-0">
           {isLoggedIn ? (
             <div className="shrink-0 text-center font-black leading-none tracking-tight">
               <span className="block text-base text-white">FIQT</span>
-              <span className="mt-1 block text-sm text-gold">
+              <span className="mt-1 block text-[11px] text-gold sm:text-sm">
                 Reviews<span className="text-white">/</span>Planchas
               </span>
             </div>
@@ -243,20 +243,26 @@ if (email === 'alvaro.caceda.f@uni.pe') {
 
           <img
             alt="AIChE UNI Student Chapter"
-            className="h-8 w-24 shrink-0 rounded-md object-contain sm:h-10 sm:w-28"
+            className="h-8 w-14 shrink-0 rounded-md object-contain min-[375px]:w-16 min-[420px]:w-20 sm:h-10 sm:w-28"
             src="/aiche-uni-student-chapter-transparent.png"
           />
 
           {isLoggedIn && (
-            <div className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2 py-1.5 sm:px-3">
+            <a
+              href="/mi-ciclo"
+              aria-label={`${userName} · Mi ciclo`}
+              title="Mi ciclo"
+              className="flex min-h-11 min-w-0 items-center gap-1 rounded-full border border-gold/70 bg-white/10 px-2 py-1.5 transition hover:bg-white/20 focus-visible:outline-gold sm:gap-2 sm:px-3"
+            >
               <UserIcon />
-              <span className="whitespace-nowrap text-xs font-bold sm:text-sm">{userName}</span>
-            </div>
+              <span className="max-w-24 truncate text-xs font-bold sm:text-sm">{userName}</span>
+              <Icon className="hidden h-3.5 w-3.5 shrink-0 text-gold min-[375px]:block" name="chevron-down" />
+            </a>
           )}
         </div>
 
         {isLoggedIn && (
-          <div className="hidden items-center gap-2 text-sm font-semibold xl:flex">
+          <div className="hidden items-center gap-4 text-sm font-semibold xl:flex">
             <LoggedInLinks signOut={signOut} isAdmin={isAdmin} />
           </div>
         )}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ProfessorCard } from '@/components/ProfessorCard';
+import { MY_TERM } from '@/lib/myCycle';
 import { ContentHeader } from '@/components/ContentHeader';
 import { Icon } from '@/components/ui/Icon';
 import { laboratoryGuideForCourse } from '@/lib/courseLaboratoryGuides';
@@ -188,8 +189,12 @@ const courseSyllabi: Record<string, { label: string; href: string }> = {
   }
 };
 
-export default async function CoursePage({ params }: { params: Promise<{ courseId: string }> }) {
+export default async function CoursePage({ params, searchParams }: {
+  params: Promise<{ courseId: string }>;
+  searchParams: Promise<{ desde?: string; planchas?: string }>;
+}) {
   const { courseId } = await params;
+  const { desde, planchas } = await searchParams;
   const [course, professors, hasGeneralReviewAccess] = await Promise.all([
     getCourse(courseId),
     getCourseProfessors(courseId),
@@ -205,6 +210,14 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
 
   return (
     <section>
+      {desde === 'mi-ciclo' && (
+        <Link
+          href={typeof planchas === 'string' ? `/mi-ciclo?planchas=${encodeURIComponent(planchas)}` : '/mi-ciclo'}
+          className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-blue-100 hover:text-gold"
+        >
+          <Icon name="arrow-left" className="h-4 w-4" /> Volver a Mi ciclo {MY_TERM}
+        </Link>
+      )}
       <ContentHeader
         description={(
           <>

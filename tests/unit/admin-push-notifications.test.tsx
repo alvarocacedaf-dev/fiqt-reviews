@@ -1,11 +1,13 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminPushNotifications } from '@/components/AdminPushNotifications';
 
 const subscribe = vi.fn();
 const getSubscription = vi.fn();
 
 describe('notificaciones push administrativas', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   beforeEach(() => {
     vi.restoreAllMocks();
     subscribe.mockReset();
