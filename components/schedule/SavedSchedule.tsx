@@ -1,33 +1,98 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Icon } from '@/components/ui/Icon';
+import { courseColors } from '@/lib/schedule/presentation';
+import { readSavedSchedule, savedScheduleKey, SCHEDULE_TERM, type ScheduleSnapshot } from '@/lib/schedule/saved';
+import { SCHEDULE_DAYS, type GeneratedSchedule } from '@/lib/schedule/types';
 import { GeneratedScheduleList } from './GeneratedScheduleList';
-import type { GeneratedSchedule } from '@/lib/schedule/types';
-import { SCHEDULE_DAYS } from '@/lib/schedule/types';
 
-export function SavedSchedule() {
-  const [schedule, setSchedule] = useState<GeneratedSchedule | null>(null);
-  const [position, setPosition] = useState<number | null>(null);
-  const [message, setMessage] = useState('Buscando tu horario guardado…');
-  useEffect(() => {
-    try {
-      const value = JSON.parse(localStorage.getItem('fiqt-reviews-saved-schedule') || 'null');
-      if (!value) { setMessage('Todavía no has guardado un horario en este navegador.'); return; }
-      const s = value.schedule;
-      if (value.academicTerm !== '2026-2') { setMessage('El horario guardado pertenece a otro periodo. Genera uno para 2026-2.'); return; }
-      if (!s || typeof s.id !== 'string' || !Array.isArray(s.blocks) || !s.blocks.length || !Array.isArray(s.sections) || !Array.isArray(s.conflicts) || !Array.isArray(s.lockedSectionIds)
-        || !s.blocks.every((b: GeneratedSchedule['blocks'][number]) => b && typeof b.id === 'string' && typeof b.courseId === 'string' && typeof b.courseName === 'string' && SCHEDULE_DAYS.includes(b.day) && /^\d{2}:\d{2}$/.test(b.startTime) && /^\d{2}:\d{2}$/.test(b.endTime))) {
-        setMessage('No se pudo leer el horario guardado. Genera y guarda uno nuevo.'); return;
-      }
-      setSchedule(s);
-      setPosition(Number.isInteger(value.position) && value.position > 0 ? value.position : null);
-    } catch { setMessage('No se pudo acceder al horario guardado. Comprueba que tu navegador permita almacenamiento local.'); }
-  }, []);
-  return <div className="space-y-6">
-    <div className="flex flex-wrap items-center justify-between gap-3 text-white">
-      <p className="text-sm text-blue-100">2026-2 · Guardado solo en este navegador, no sincronizado con tu cuenta.</p>
-      <a href="/armar-horario" className="btn-secondary">Comparar nuevos horarios</a>
+function WeekPreview({ schedule }: { schedule: GeneratedSchedule }) {
+  const colors = courseColors(schedule.blocks);
+  const conflicts = new Set(schedule.conflicts.flatMap(c => c.blocks.map(b => b.id)));
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+      {SCHEDULE_DAYS.map(day => {
+        const blocks = schedule.blocks.filter(b => b.day === day).sort((a, b) => a.startTime.localeCompare(b.startTime));
+        return (
+          <div key={day} className={blocks.length ? '' : 'hidden lg:block'}>
+            <h3 className="mb-2 text-sm font-extrabold text-ink">{day}</h3>
+            {!blocks.length && <p className="rounded-xl bg-slate-50 p-3 text-xs text-slate-500">Sin clases</p>}
+            <ul className="grid gap-2">
+              {blocks.map(block => (
+                <li key={block.id} className="rounded-xl border border-l-4 border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-600"
+                  style={{ borderLeftColor: colors[block.courseId] }}>
+                  <p className="font-bold tabular-nums text-royal">{block.startTime}–{block.endTime}</p>
+                  <p className="my-1 break-words text-sm font-extrabold leading-tight text-ink">{block.courseName}</p>
+                  <p>{block.courseId} · Sec. {block.section}</p>
+                  <p>{block.type}</p>
+                  {conflicts.has(block.id) && <p className="mt-1 font-bold text-red-700">Cruce de horario</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </div>
-    {schedule ? <GeneratedScheduleList schedules={[schedule]} truncated={false} daily savedPosition={position} /> : <section className="panel"><h1 className="text-2xl font-bold">Mi horario</h1><p role="status" className="mt-3 text-slate-600">{message}</p></section>}
-  </div>;
+  );
+}
+
+export function SavedSchedule({ accountId, compact = false }: { accountId?: string; compact?: boolean }) {
+  const [snapshot, setSnapshot] = useState<ScheduleSnapshot>({ message: 'Buscando tu horario guardado…' });
+  useEffect(() => {
+    const refresh = () => setSnapshot(readSavedSchedule(accountId));
+    function onStorage(event: StorageEvent) {
+      if (!event.key || event.key === savedScheduleKey(accountId) || event.key === savedScheduleKey()) refresh();
+    }
+    refresh();
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', refresh);
+    };
+  }, [accountId]);
+
+  const { schedule, position, message } = snapshot;
+  if (compact) {
+    if (!schedule) return (
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-white">
+        <div>
+          <h2 className="flex items-center gap-2 font-bold"><Icon name="calendar" className="h-5 w-5 text-gold" /> Mi horario</h2>
+          <p className="mt-1 text-sm text-blue-100">{message}</p>
+        </div>
+        <a className="btn-secondary text-sm" href="/armar-horario">Armar mi horario</a>
+      </div>
+    );
+    return (
+      <details open className="surface-card group mb-6">
+        <summary className="flex cursor-pointer list-none items-center gap-3 p-4 sm:px-5 [&::-webkit-details-marker]:hidden">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-royal"><Icon name="calendar" className="h-5 w-5" /></span>
+          <span className="flex-1">
+            <span className="block text-lg font-black text-ink">Mi horario{position && ` · Opción ${position}`}</span>
+            <span className="block text-xs text-slate-600">{SCHEDULE_TERM} · Guardado en este navegador</span>
+          </span>
+          <Icon name="chevron-down" className="h-5 w-5 text-royal transition group-open:rotate-180" />
+        </summary>
+        <div className="border-t border-slate-200 p-4 sm:px-5">
+          <WeekPreview schedule={schedule} />
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <a className="btn-primary text-sm" href="/horario">Ver horario completo</a>
+            <a className="btn-secondary text-sm" href="/armar-horario">Cambiar horario</a>
+          </div>
+        </div>
+      </details>
+    );
+  }
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-white">
+        <p className="text-sm text-blue-100">{SCHEDULE_TERM} · Guardado solo en este navegador, no sincronizado con tu cuenta.</p>
+        <a href="/armar-horario" className="btn-secondary">Comparar nuevos horarios</a>
+      </div>
+      {schedule
+        ? <GeneratedScheduleList key={schedule.id} accountId={accountId} schedules={[schedule]} truncated={false} daily savedPosition={position} />
+        : <section className="panel"><h1 className="text-2xl font-bold">Mi horario</h1><p role="status" className="mt-3 text-slate-600">{message}</p></section>}
+    </div>
+  );
 }

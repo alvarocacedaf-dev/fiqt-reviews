@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { savedScheduleKey } from '@/lib/schedule/saved';
 import { ScheduleExplorer } from '@/components/schedule/ScheduleExplorer';
 import { GeneratedScheduleList } from '@/components/schedule/GeneratedScheduleList';
 import { SavedSchedule } from '@/components/schedule/SavedSchedule';
@@ -23,6 +24,37 @@ beforeEach(() => {
 });
 
 describe('experiencia del horario', () => {
+  afterEach(() => {
+    localStorage.clear();
+    vi.unstubAllGlobals();
+  });
+  it('muestra en Mi ciclo la elección anterior, ordenada por hora y con su periodo original', () => {
+    const schedule = { ...first, blocks: [...first.blocks].reverse() };
+    localStorage.setItem('fiqt-reviews-saved-schedule', JSON.stringify({ academicTerm: '2026-2', schedule, position: 2 }));
+    render(<SavedSchedule compact accountId="a" />);
+    expect(screen.getByText('Mi horario · Opción 2')).toBeVisible();
+    expect(screen.getByText(/2026-2 · Guardado/)).toBeVisible();
+    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('08:00–10:00');
+    expect(screen.getByRole('link', { name: 'Ver horario completo' })).toHaveAttribute('href', '/horario');
+    expect(screen.getByRole('link', { name: 'Cambiar horario' })).toHaveAttribute('href', '/armar-horario');
+  });
+  it('separa los nuevos horarios por usuario y actualiza Mi ciclo al guardar desde otra pestaña', () => {
+    const builder = render(<GeneratedScheduleList accountId="a" schedules={[first]} truncated={false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar horario' }));
+    builder.unmount();
+    const { rerender } = render(<SavedSchedule compact accountId="b" />);
+    expect(screen.queryByText('08:00–10:00')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Armar mi horario' })).toHaveAttribute('href', '/armar-horario');
+    rerender(<SavedSchedule compact accountId="a" />);
+    expect(screen.getByText('Mi horario · Opción 1')).toBeVisible();
+    const key = savedScheduleKey('a');
+    localStorage.setItem(key, JSON.stringify({ academicTerm: '2026-2', schedule: second, position: 2 }));
+    fireEvent(window, new StorageEvent('storage', { key }));
+    expect(screen.getByText('Mi horario · Opción 2')).toBeVisible();
+    localStorage.setItem(key, 'incompleto');
+    fireEvent(window, new StorageEvent('storage', { key }));
+    expect(screen.queryByText('08:00–10:00')).not.toBeInTheDocument();
+  });
   it('presenta día completo, huecos y días sin clases', () => {
     render(<ScheduleExplorer schedule={first} />);
     fireEvent.click(screen.getByRole('button', { name: 'Día' }));

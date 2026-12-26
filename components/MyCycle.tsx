@@ -5,6 +5,7 @@ import { useRef, useState, useTransition } from 'react';
 import { saveMyCourses } from '@/app/mi-ciclo/actions';
 import { AdminWorksheetLibraryTree, worksheetLibraryCycleLabel } from '@/components/AdminWorksheetLibraryManager';
 import { Icon } from '@/components/ui/Icon';
+import { SavedSchedule } from '@/components/schedule/SavedSchedule';
 import { courseKey, MY_TERM } from '@/lib/myCycle';
 import type { Course, Cycle } from '@/lib/types';
 import type { WorksheetFile } from '@/lib/worksheetLibrary';
@@ -92,6 +93,8 @@ export function MyCycle({ accountId, courses, cycles, savedIds, initialCourse, l
           <Icon name="chevron-down" className={`h-5 w-5 shrink-0 text-royal ${editing ? 'rotate-180' : ''}`} />
         </button>
       </div>
+
+      <SavedSchedule accountId={accountId} compact />
 
       {editing && <section className="surface-card p-4 sm:p-6" id="my-course-selection">
         <h2 className="text-xl font-black text-ink">Elige tus cursos</h2>

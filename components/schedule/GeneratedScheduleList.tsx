@@ -8,6 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 import type { GeneratedSchedule } from '@/lib/schedule/types';
 import { ScheduleImagePreview } from './ScheduleImagePreview';
 import { courseColors, scheduleTitle } from '@/lib/schedule/presentation';
+import { readSavedSchedule, savedScheduleKey, SCHEDULE_TERM } from '@/lib/schedule/saved';
 
 const IMAGE_DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'] as const;
 
@@ -48,7 +49,7 @@ function createScheduleImage(schedule: GeneratedSchedule, position: number | nul
   context.fillText(scheduleTitle(position), 60, 78);
   context.fillStyle = '#f4c542';
   context.font = 'bold 25px Arial, sans-serif';
-  context.fillText('FIQT REVIEWS · 2026-2', 60, 122);
+  context.fillText(`FIQT REVIEWS · ${SCHEDULE_TERM}`, 60, 122);
   context.fillStyle = '#bfdbfe';
   context.font = '24px Arial, sans-serif';
   const sections = schedule.sections.map((section) => `${section.courseId}-${section.section}`).join(' · ');
@@ -144,7 +145,13 @@ function createScheduleImage(schedule: GeneratedSchedule, position: number | nul
   });
 }
 
-export function GeneratedScheduleList({ schedules, truncated, daily = false, savedPosition = null }: { schedules: GeneratedSchedule[]; truncated: boolean; daily?: boolean; savedPosition?: number | null }) {
+export function GeneratedScheduleList({ schedules, truncated, daily = false, savedPosition = null, accountId }: {
+  schedules: GeneratedSchedule[];
+  truncated: boolean;
+  daily?: boolean;
+  savedPosition?: number | null;
+  accountId?: string;
+}) {
   const [savedId, setSavedId] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [message, setMessage] = useState('');
@@ -152,17 +159,14 @@ export function GeneratedScheduleList({ schedules, truncated, daily = false, sav
   const [downloadingIds, setDownloadingIds] = useState<string[]>([]);
   const [preview, setPreview] = useState<File | null>(null);
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('fiqt-reviews-saved-schedule') || 'null');
-      setSavedId(saved?.schedule?.id || '');
-    } catch { /* Storage can be unavailable. Saving reports the error below. */ }
-  }, []);
+    setSavedId(readSavedSchedule(accountId).schedule?.id ?? '');
+  }, [accountId]);
 
   function saveSchedule(schedule: GeneratedSchedule, position: number | null) {
     try {
-      localStorage.setItem('fiqt-reviews-saved-schedule', JSON.stringify({ academicTerm: '2026-2', schedule, position, savedAt: new Date().toISOString() }));
+      localStorage.setItem(savedScheduleKey(accountId), JSON.stringify({ academicTerm: SCHEDULE_TERM, schedule, position, savedAt: new Date().toISOString() }));
       setSavedId(schedule.id);
-      setMessage('Horario guardado en este navegador. Puedes consultarlo en Mi horario guardado.');
+      setMessage('Horario guardado en este navegador. También puedes consultarlo en Mi ciclo.');
     } catch {
       setMessage('No se pudo guardar en este navegador. Puedes conservar la imagen del horario.');
     }
