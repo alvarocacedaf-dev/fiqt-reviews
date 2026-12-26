@@ -7,15 +7,26 @@ export function savedScheduleKey(accountId?: string) {
   return accountId ? `${legacyKey}:${accountId}` : legacyKey;
 }
 
-export type ScheduleSnapshot = {
+export type SavedChoice = {
   schedule: GeneratedSchedule;
   position: number | null;
   message?: never;
-} | {
+};
+
+export type ScheduleSnapshot = SavedChoice | {
   message: string;
   schedule?: never;
   position?: never;
 };
+
+export function schedulePreference(schedule: GeneratedSchedule, position: number | null) {
+  return {
+    academicTerm: SCHEDULE_TERM,
+    sections: schedule.sections.map(section => section.id),
+    locked: schedule.lockedSectionIds,
+    position,
+  };
+}
 
 function validSchedule(s: GeneratedSchedule | undefined): s is GeneratedSchedule {
   return Boolean(s && typeof s.id === 'string' && Array.isArray(s.blocks) && s.blocks.length

@@ -8,5 +8,8 @@ export default function PrivacyPage() {
     <p>Las señales de presencia se conservan hasta 2 días y el historial de eventos hasta 30 días, con limpieza automática al recibir actividad. La cookie de estadísticas dura 30 días. Los datos se procesan en los servicios de la aplicación, Vercel y Supabase.</p>
     <p>Puedes desactivar las estadísticas opcionales de navegación en este navegador. Las reseñas, verificaciones y aportes que envías siguen generando un registro operativo de envío, necesario para administrar el servicio; el panel conserva ese evento durante el mismo periodo de 30 días.</p>
     <ActivityPreference />
+    <h2 className="text-xl font-bold text-ink">Asistente virtual</h2>
+    <p>El asistente busca respuestas en tu navegador. Solo si eliges enviar una duda a revisión se guarda su texto para que el propietario pueda mejorar las respuestas. Las dudas iguales se agrupan sin vincularlas con tu cuenta y se retiran de la bandeja al atenderlas. Una pregunta revisada puede incorporarse a las preguntas frecuentes. Evita incluir datos personales.</p>
+    <p>Para limitar los envíos repetidos se guarda por separado un contador por cuenta. Se limpia al recibir nuevos envíos una vez transcurridas 24 horas.</p>
   </article>;
 }

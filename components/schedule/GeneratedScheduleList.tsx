@@ -8,7 +8,8 @@ import { Icon } from '@/components/ui/Icon';
 import type { GeneratedSchedule } from '@/lib/schedule/types';
 import { ScheduleImagePreview } from './ScheduleImagePreview';
 import { courseColors, scheduleTitle } from '@/lib/schedule/presentation';
-import { readSavedSchedule, savedScheduleKey, SCHEDULE_TERM } from '@/lib/schedule/saved';
+import { readSavedSchedule, SCHEDULE_TERM } from '@/lib/schedule/saved';
+import { SaveScheduleButton } from './SaveScheduleButton';
 
 const IMAGE_DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'] as const;
 
@@ -145,32 +146,23 @@ function createScheduleImage(schedule: GeneratedSchedule, position: number | nul
   });
 }
 
-export function GeneratedScheduleList({ schedules, truncated, daily = false, savedPosition = null, accountId }: {
+export function GeneratedScheduleList({ schedules, truncated, daily = false, savedPosition = null, savedScheduleId, accountId }: {
   schedules: GeneratedSchedule[];
   truncated: boolean;
   daily?: boolean;
   savedPosition?: number | null;
   accountId?: string;
+  savedScheduleId?: string;
 }) {
-  const [savedId, setSavedId] = useState('');
+  const [savedId, setSavedId] = useState(savedScheduleId ?? '');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [message, setMessage] = useState('');
   const busy = useRef(false);
   const [downloadingIds, setDownloadingIds] = useState<string[]>([]);
   const [preview, setPreview] = useState<File | null>(null);
   useEffect(() => {
-    setSavedId(readSavedSchedule(accountId).schedule?.id ?? '');
-  }, [accountId]);
-
-  function saveSchedule(schedule: GeneratedSchedule, position: number | null) {
-    try {
-      localStorage.setItem(savedScheduleKey(accountId), JSON.stringify({ academicTerm: SCHEDULE_TERM, schedule, position, savedAt: new Date().toISOString() }));
-      setSavedId(schedule.id);
-      setMessage('Horario guardado en este navegador. También puedes consultarlo en Mi ciclo.');
-    } catch {
-      setMessage('No se pudo guardar en este navegador. Puedes conservar la imagen del horario.');
-    }
-  }
+    setSavedId(accountId ? savedScheduleId ?? '' : readSavedSchedule().schedule?.id ?? '');
+  }, [accountId, savedScheduleId]);
 
   async function handleDownload(schedule: GeneratedSchedule, position: number | null) {
     if (busy.current) return;
@@ -200,7 +192,7 @@ export function GeneratedScheduleList({ schedules, truncated, daily = false, sav
       </div>
 
       {!daily && <div className="grid gap-3 sm:grid-cols-3" aria-label="Comparar alternativas">
-        {schedules.map((schedule, index) => <button key={schedule.id} type="button" aria-pressed={selectedIndex === index} onClick={() => setSelectedIndex(index)} className={`rounded-2xl border p-5 text-left transition ${selectedIndex === index ? 'border-gold bg-white text-ink ring-2 ring-gold' : 'border-white/20 bg-white/10 text-white'}`}>
+        {schedules.map((schedule, index) => <button key={schedule.id} type="button" aria-pressed={selectedIndex === index} onClick={() => { setSelectedIndex(index); setMessage(''); }} className={`rounded-2xl border p-5 text-left transition ${selectedIndex === index ? 'border-gold bg-white text-ink ring-2 ring-gold' : 'border-white/20 bg-white/10 text-white'}`}>
           <span className="block text-lg font-bold">Horario {index + 1}{savedId === schedule.id ? ' · Guardado' : ''}</span>
           <span className="mt-2 block text-sm">{schedule.conflictCount ? `${schedule.conflictCount} cruces` : 'Sin cruces'} · {schedule.attendanceDays} días</span>
           <span className="mt-1 block text-sm">{schedule.gapMinutes} min libres entre clases</span>
@@ -226,10 +218,11 @@ export function GeneratedScheduleList({ schedules, truncated, daily = false, sav
             <ConflictWarning schedule={schedule} />
             <ScheduleExplorer schedule={schedule} daily={daily} />
             <div className="flex flex-wrap gap-3">
-              <button className="btn-primary gap-2" onClick={() => saveSchedule(schedule, daily ? savedPosition : index + 1)} type="button">
-                <Icon className="h-4 w-4" name="check" />
-                {savedId === schedule.id ? 'Horario guardado' : 'Guardar horario'}
-              </button>
+              <SaveScheduleButton
+                accountId={accountId} schedule={schedule} position={daily ? savedPosition : index + 1}
+                saved={savedId === schedule.id} importLocal={daily && !!accountId}
+                onSaved={() => setSavedId(schedule.id)} onMessage={setMessage}
+              />
               <button
                 className="btn-secondary gap-2"
                 disabled={downloadingIds.includes(schedule.id)}
@@ -240,7 +233,10 @@ export function GeneratedScheduleList({ schedules, truncated, daily = false, sav
                 {downloadingIds.includes(schedule.id) ? 'Preparando imagen...' : 'Ver imagen semanal'}
               </button>
             </div>
-            <p className="text-xs text-slate-500">Se guarda una sola elección en este navegador; guardar otra la reemplaza. La imagen siempre incluye la semana completa.</p>
+            <p className="text-xs text-slate-500">
+              {accountId ? 'Tu cuenta conserva el último horario que guardes. Lo verás en Mi ciclo en todos tus dispositivos.' : 'Se guarda una sola elección en este navegador.'}
+              {' '}La imagen siempre incluye la semana completa.
+            </p>
             {!daily && <a className="inline-block text-sm font-semibold text-royal underline" href="/horario">Mi horario guardado</a>}
             {message && <p role="status" className="rounded-xl bg-blue-50 p-3 text-sm text-royal">{message}</p>}
           </div>

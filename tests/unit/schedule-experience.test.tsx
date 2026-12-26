@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { savedScheduleKey } from '@/lib/schedule/saved';
 import { ScheduleExplorer } from '@/components/schedule/ScheduleExplorer';
@@ -6,6 +6,11 @@ import { GeneratedScheduleList } from '@/components/schedule/GeneratedScheduleLi
 import { SavedSchedule } from '@/components/schedule/SavedSchedule';
 import { generateScheduleCombinations } from '@/lib/schedule/generator';
 import type { CourseSection } from '@/lib/schedule/types';
+import { saveAccountSchedule } from '@/app/armar-horario/actions';
+
+const refresh = vi.fn();
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }));
+vi.mock('@/app/armar-horario/actions', () => ({ saveAccountSchedule: vi.fn() }));
 
 const section: CourseSection = {
   id: 'MAT-A', courseId: 'MAT', courseName: 'Matemática completa', section: 'A',
@@ -20,6 +25,8 @@ const second = { ...first, id: 'second' };
 
 beforeEach(() => {
   localStorage.clear();
+  vi.clearAllMocks();
+  vi.mocked(saveAccountSchedule).mockResolvedValue({ error: null });
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })));
 });
 
@@ -38,9 +45,13 @@ describe('experiencia del horario', () => {
     expect(screen.getByRole('link', { name: 'Ver horario completo' })).toHaveAttribute('href', '/horario');
     expect(screen.getByRole('link', { name: 'Cambiar horario' })).toHaveAttribute('href', '/armar-horario');
   });
-  it('separa los nuevos horarios por usuario y actualiza Mi ciclo al guardar desde otra pestaña', () => {
+  it('separa los nuevos horarios por usuario y actualiza Mi ciclo al guardar desde otra pestaña', async () => {
     const builder = render(<GeneratedScheduleList accountId="a" schedules={[first]} truncated={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Guardar horario' }));
+    await screen.findByText(/Horario guardado en tu cuenta/);
+    expect(saveAccountSchedule).toHaveBeenCalledWith('a', {
+      academicTerm: '2026-2', sections: ['MAT-A'], locked: [], position: 1,
+    }, false);
     builder.unmount();
     const { rerender } = render(<SavedSchedule compact accountId="b" />);
     expect(screen.queryByText('08:00–10:00')).not.toBeInTheDocument();
@@ -51,9 +62,38 @@ describe('experiencia del horario', () => {
     localStorage.setItem(key, JSON.stringify({ academicTerm: '2026-2', schedule: second, position: 2 }));
     fireEvent(window, new StorageEvent('storage', { key }));
     expect(screen.getByText('Mi horario · Opción 2')).toBeVisible();
+    expect(refresh).toHaveBeenCalled();
     localStorage.setItem(key, 'incompleto');
     fireEvent(window, new StorageEvent('storage', { key }));
     expect(screen.queryByText('08:00–10:00')).not.toBeInTheDocument();
+  });
+  it('muestra el horario de la cuenta sin disco local y lo prioriza sobre una copia anterior', () => {
+    render(<SavedSchedule compact accountId="a" accountSchedule={{ schedule: first, position: 1 }} />);
+    expect(screen.getByText(/Guardado en tu cuenta/)).toBeVisible();
+    expect(screen.getByText('08:00–10:00')).toBeVisible();
+    const key = savedScheduleKey('a');
+    localStorage.setItem(key, JSON.stringify({ academicTerm: '2026-2', schedule: second, position: 2 }));
+    fireEvent(window, new StorageEvent('storage', { key }));
+    expect(screen.getByText('Mi horario · Opción 1')).toBeVisible();
+    expect(screen.queryByText('Guardar en mi cuenta')).toBeNull();
+    expect(saveAccountSchedule).not.toHaveBeenCalled();
+  });
+  it('permite subir el horario anterior únicamente al pulsar Guardar en mi cuenta', async () => {
+    localStorage.setItem(savedScheduleKey(), JSON.stringify({ academicTerm: '2026-2', schedule: first }));
+    render(<SavedSchedule compact accountId="a" />);
+    expect(saveAccountSchedule).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar en mi cuenta' }));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Horario guardado en tu cuenta'));
+    expect(saveAccountSchedule).toHaveBeenCalledWith('a', expect.objectContaining({ sections: ['MAT-A'], position: null }), true);
+  });
+  it('no anuncia sincronización ni reemplaza la copia anterior cuando Supabase falla', async () => {
+    vi.mocked(saveAccountSchedule).mockResolvedValueOnce({ error: 'Error de sincronización' });
+    localStorage.setItem(savedScheduleKey('a'), 'copia anterior');
+    render(<GeneratedScheduleList accountId="a" schedules={[first]} truncated={false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar horario' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Error de sincronización');
+    expect(localStorage.getItem(savedScheduleKey('a'))).toBe('copia anterior');
+    expect(screen.getByRole('button', { name: 'Guardar horario' })).toBeEnabled();
   });
   it('presenta día completo, huecos y días sin clases', () => {
     render(<ScheduleExplorer schedule={first} />);

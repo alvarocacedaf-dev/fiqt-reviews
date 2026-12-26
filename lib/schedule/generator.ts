@@ -89,7 +89,7 @@ function compareSchedules(left: GeneratedSchedule, right: GeneratedSchedule) {
     || left.id.localeCompare(right.id);
 }
 
-function buildSchedule(sections: CourseSection[], lockedSections: LockedSectionMap): GeneratedSchedule {
+export function buildSchedule(sections: CourseSection[], lockedSections: LockedSectionMap): GeneratedSchedule {
   const blocks = sections.flatMap((section) => section.blocks);
   const conflicts = detectConflicts(blocks);
   const result = {

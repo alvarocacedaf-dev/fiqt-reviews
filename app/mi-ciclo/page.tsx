@@ -5,6 +5,7 @@ import { coursesForTerm, MY_COURSES_KEY } from '@/lib/myCycle';
 import { createClient } from '@/lib/supabase/server';
 import type { Course, Cycle } from '@/lib/types';
 import { getWorksheetLibrary } from '@/lib/worksheetLibrary';
+import { restoreAccountSchedule, SCHEDULE_KEY } from '@/lib/schedule/account';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +34,7 @@ export default async function MyCyclePage({ searchParams }: {
     <MyCycle
       key={user.id}
       accountId={user.id}
+      accountSchedule={restoreAccountSchedule(user.user_metadata?.[SCHEDULE_KEY])}
       courses={courses}
       cycles={cycles}
       savedIds={saved.map(course => course.id)}

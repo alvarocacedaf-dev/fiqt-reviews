@@ -9,9 +9,11 @@ import { SavedSchedule } from '@/components/schedule/SavedSchedule';
 import { courseKey, MY_TERM } from '@/lib/myCycle';
 import type { Course, Cycle } from '@/lib/types';
 import type { WorksheetFile } from '@/lib/worksheetLibrary';
+import type { SavedChoice } from '@/lib/schedule/saved';
 
 type Props = {
   accountId: string;
+  accountSchedule?: SavedChoice | null;
   courses: Course[];
   cycles: Cycle[];
   savedIds: string[];
@@ -28,7 +30,7 @@ function summary(courses: Course[]) {
   return `${courses.length} curso${courses.length === 1 ? '' : 's'} · ${credits} crédito${credits === 1 ? '' : 's'}`;
 }
 
-export function MyCycle({ accountId, courses, cycles, savedIds, initialCourse, library }: Props) {
+export function MyCycle({ accountId, accountSchedule, courses, cycles, savedIds, initialCourse, library }: Props) {
   const [editing, setEditing] = useState(!savedIds.length);
   const [draft, setDraft] = useState(savedIds);
   const [query, setQuery] = useState('');
@@ -94,7 +96,7 @@ export function MyCycle({ accountId, courses, cycles, savedIds, initialCourse, l
         </button>
       </div>
 
-      <SavedSchedule accountId={accountId} compact />
+      <SavedSchedule accountId={accountId} accountSchedule={accountSchedule} compact />
 
       {editing && <section className="surface-card p-4 sm:p-6" id="my-course-selection">
         <h2 className="text-xl font-black text-ink">Elige tus cursos</h2>

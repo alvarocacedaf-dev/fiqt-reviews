@@ -8,7 +8,7 @@ import { detectConflicts, generateScheduleCombinations } from '@/lib/schedule/ge
 import type { CourseSection, LockedSectionMap, ScheduleGenerationResult } from '@/lib/schedule/types';
 import { Icon } from '@/components/ui/Icon';
 
-export function ScheduleBuilderPage({ sections, accountId }: { sections: CourseSection[]; accountId?: string }) {
+export function ScheduleBuilderPage({ sections, accountId, savedScheduleId }: { sections: CourseSection[]; accountId?: string; savedScheduleId?: string }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [lockedSections, setLockedSections] = useState<LockedSectionMap>({});
   const [result, setResult] = useState<ScheduleGenerationResult | null>(null);
@@ -118,7 +118,7 @@ export function ScheduleBuilderPage({ sections, accountId }: { sections: CourseS
       </section>
 
       {message && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 font-bold text-amber-900">{message}</p>}
-      {result && result.schedules.length > 0 && <div id="horarios-generados"><GeneratedScheduleList accountId={accountId} schedules={result.schedules} truncated={result.truncated} /></div>}
+      {result && result.schedules.length > 0 && <div id="horarios-generados"><GeneratedScheduleList accountId={accountId} savedScheduleId={savedScheduleId} schedules={result.schedules} truncated={result.truncated} /></div>}
     </div>
   );
 }

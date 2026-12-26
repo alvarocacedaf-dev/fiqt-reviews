@@ -3,6 +3,7 @@ import { ScheduleBuilderPage } from '@/components/schedule/ScheduleBuilderPage';
 import type { CourseSection } from '@/lib/schedule/types';
 import { isSupabaseConfigured } from '@/lib/demo';
 import { createClient } from '@/lib/supabase/server';
+import { restoreAccountSchedule, SCHEDULE_KEY } from '@/lib/schedule/account';
 
 export const metadata = {
   title: 'Armar mi horario | FIQT Reviews',
@@ -11,6 +12,7 @@ export const metadata = {
 
 export default async function BuildSchedulePage() {
   const db = isSupabaseConfigured ? await createClient() : null;
-  const accountId = (await db?.auth.getUser())?.data.user?.id;
-  return <ScheduleBuilderPage accountId={accountId} sections={scheduleData.sections as CourseSection[]} />;
+  const user = (await db?.auth.getUser())?.data.user;
+  const saved = restoreAccountSchedule(user?.user_metadata?.[SCHEDULE_KEY]);
+  return <ScheduleBuilderPage key={user?.id} accountId={user?.id} savedScheduleId={saved?.schedule.id} sections={scheduleData.sections as CourseSection[]} />;
 }

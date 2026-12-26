@@ -1,6 +1,7 @@
 ﻿import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { Icon } from '@/components/ui/Icon';
+import { AssistantWidget } from '@/components/assistant/AssistantWidget';
 import { SignOutButton } from '@/components/SignOutButton';
 import { isSupabaseConfigured } from '@/lib/demo';
 
@@ -192,14 +193,14 @@ function LoggedInLinks({
 
 export async function Header() {
   let userName = '';
-  let isLoggedIn = false;
+  let accountId: string | undefined;
   let isAdmin = false;
 
   if (isSupabaseConfigured) {
     const db = await createClient();
     const { data } = await db.auth.getUser();
     const user = data.user;
-    isLoggedIn = Boolean(user);
+    accountId = user?.id;
 
     if (user) {
       const email = user.email?.toLowerCase();
@@ -216,6 +217,7 @@ if (email === 'alvaro.caceda.f@uni.pe') {
     }
   }
 
+  const isLoggedIn = Boolean(accountId);
   async function signOut() {
     'use server';
 
@@ -225,6 +227,7 @@ if (email === 'alvaro.caceda.f@uni.pe') {
   }
 
   return (
+    <>
     <header className="relative z-50 border-b border-white/15 bg-[#071a3d]/70 text-white backdrop-blur">
       <nav className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-4 sm:gap-3 sm:px-6 xl:max-w-7xl">
         <div className="flex min-w-0 items-center gap-2 sm:gap-4 xl:shrink-0">
@@ -284,5 +287,7 @@ if (email === 'alvaro.caceda.f@uni.pe') {
         )}
       </nav>
     </header>
+    {accountId && <AssistantWidget key={accountId} />}
+    </>
   );
 }
