@@ -20,7 +20,7 @@ const menuGroups: { label: string; links: AdminLink[] }[] = [
     label: 'Usuarios',
     links: [
       { href: '/admin/actividad', icon: 'dashboard', label: 'Estadísticas y actividad' },
-      { href: '/admin/asistente', icon: 'chat', label: 'Asistente virtual' },
+      { href: '/admin/asistente', icon: 'cat', label: 'RIGOBERTO' },
       { href: '/admin/ranking-resenas', icon: 'star', label: 'Ranking de reseñas' },
       { href: '/admin/cuentas-verificadas', icon: 'users', label: 'Cuentas verificadas' },
       { href: '/admin/cursos-cuentas', icon: 'academic', label: 'Cursos de cuentas' },

@@ -12,7 +12,7 @@ export default async function AssistantPage() {
   return <div className="min-w-0 space-y-4">
     <header className="panel">
       <p className="text-xs font-bold uppercase tracking-widest text-royal">Solo propietario</p>
-      <h1 className="my-2 text-3xl font-black text-ink">Asistente virtual</h1>
+      <h1 className="my-2 text-3xl font-black text-ink">Entrenar a RIGOBERTO</h1>
       <p className="text-sm text-slate-600">Enseña al asistente distintas formas de preguntar. Los estudiantes verán tus cambios al volver a abrir el chat.</p>
     </header>
     {unavailable && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-amber-950">Vista de prueba. No se pudo cargar el entrenamiento. Comprueba la conexión y que la migración 073_fiqt_assistant.sql esté aplicada en Supabase.</p>}

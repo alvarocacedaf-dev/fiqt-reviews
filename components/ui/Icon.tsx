@@ -9,6 +9,7 @@ export type IconName =
   | 'check'
   | 'chevron-down'
   | 'chat'
+  | 'cat'
   | 'close'
   | 'dashboard'
   | 'exchange'
@@ -39,6 +40,12 @@ const paths: Record<IconName, React.ReactNode> = {
   check: <path d="m5 12 4 4L19 6" />,
   'chevron-down': <path d="m6 9 6 6 6-6" />,
   chat: <><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z" /><path d="M8 9h8" /><path d="M8 13h5" /></>,
+  cat: <g strokeWidth="1.5">
+    <path d="M3 11 3.6 3l5.2 3.3a14 14 0 0 1 6.4 0L20.4 3l.6 8c2.3 6.6-2.8 10-9 10S.7 17.6 3 11Z" fill="#f7c558" stroke="#071a3d" />
+    <path d="M9 6.6 9.6 8M12 6v2.8M15 6.6 14.4 8" stroke="#cd7828" />
+    <ellipse cx="12" cy="16.5" rx="5.6" ry="3.5" fill="#fff6dd" stroke="none" />
+    <path d="M8 12v1m8-1v1m-5 2h2l-1 1zm1 1q-1 2-2.5.8M12 16q1 2 2.5.8M6 15l-5-.6M6 17l-4.5 1M18 15l5-.6M18 17l4.5 1" stroke="#071a3d" strokeWidth="1.3" />
+  </g>,
   close: <><path d="m6 6 12 12" /><path d="m18 6-12 12" /></>,
   dashboard: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
   exchange: <><path d="M7 7h11l-3-3" /><path d="m18 7-3 3" /><path d="M17 17H6l3 3" /><path d="m6 17 3-3" /></>,

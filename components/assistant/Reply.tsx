@@ -11,7 +11,7 @@ export function Reply({ question, entries, ask }: { question: string; entries: E
         {destinations[answer.path]} <Icon name="arrow-right" className="h-4 w-4" />
       </a>}
   </>;
-  if (/^(hola|buenas|buenos dias|buenas tardes|ayuda)$/.test(phrase(question))) return <p>¡Hola! ¿En qué puedo ayudarte con FIQT? Puedes preguntarme cómo verificar tus cursos o dónde encontrar tus planchas.</p>;
+  if (/^(rigoberto|como se llama el gat(?:o|ito)|(?:hola|buenas|buenos dias|buenas tardes|ayuda|como te llamas|quien eres|quien es)(?: rigoberto)?)$/.test(phrase(question))) return <p>¡Hola! Soy RIGOBERTO, el gato asistente de FIQT. Puedes preguntarme cómo verificar tus cursos o dónde encontrar tus planchas.</p>;
   if (suggestions.length === 0) return <p>Todavía no tengo una respuesta para esa duda. Prueba con otras palabras o indica qué sección estás usando.</p>;
   return <div className="space-y-2">
     <p>¿Te refieres a alguna de estas preguntas?</p>

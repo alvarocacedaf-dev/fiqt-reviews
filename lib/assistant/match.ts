@@ -13,6 +13,7 @@ const forms = [
   'ver veo consultar consulto leer leo encontrar encuentro buscar busco',
   'desbloquear desbloqueo habilito habilitar', 'recuperar recupero recobrar',
   'agregar agrego elegir elijo seleccionar selecciono', 'intercambiar intercambio',
+  'quitar quito eliminar elimino retirar retiro sacar saco borrar borro desmarcar desmarco',
   'examen examenes', 'curso cursos', 'contribucion contribuciones',
   'plancha planchas', 'resena resenas', 'horario horarios', 'profesor profesores docente docentes',
   'evidencia evidencias', 'yape yapes', 'celular movil telefono', '2 dos', '3 tres',
@@ -26,17 +27,32 @@ function tokens(text: string) {
   return new Set(phrase(text).split(' ').filter(word => word && !filler.has(word)).map(word => canonical.get(word) ?? word));
 }
 
+// The editor replaces an entry when it changes. Reuse its phrases across chat turns and previews.
+const prepared = new WeakMap<Entry, { normalized: string; words: Set<string> }[]>();
+function prompts(entry: Entry) {
+  let result = prepared.get(entry);
+  if (!result) {
+    result = [entry.question, ...entry.aliases].map(text => ({ normalized: phrase(text), words: tokens(text) }));
+    prepared.set(entry, result);
+  }
+  return result;
+}
+
 export function findAnswer(input: string, entries: Entry[]) {
-  const key = phrase(input);
-  const query = tokens(input);
+  const original = phrase(input);
+  const key = original.replace(/^(?:hola )?rigoberto | rigoberto$/g, '');
+  const query = tokens(key);
   const ranked = entries.filter(item => item.enabled).map(entry => {
     let score = 0;
-    for (const text of [entry.question, ...entry.aliases]) {
-      if (key && key === phrase(text)) {
-        score = 2;
+    for (const {normalized, words} of prompts(entry)) {
+      if (original && original === normalized) {
+        score = 3;
         break;
       }
-      const words = tokens(text);
+      if (key && key === normalized) {
+        score = 2;
+        continue;
+      }
       const common = [...words].filter(word => query.has(word)).length;
       if (!common) continue;
       // A single shared word in a longer question can suggest a topic, never decide it.

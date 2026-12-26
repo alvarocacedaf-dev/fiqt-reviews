@@ -76,15 +76,15 @@ export default function AssistantChat({ close }: {close: () => void}) {
     input.current?.focus();
   }
 
-  return <section role="dialog" aria-label="Asistente FIQT" onKeyDown={event => { if (event.key === 'Escape') close(); }}
+  return <section role="dialog" aria-label="RIGOBERTO, asistente de FIQT" onKeyDown={event => { if (event.key === 'Escape') close(); }}
     className="flex h-[min(35rem,calc(100dvh-3rem-env(safe-area-inset-bottom)))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-sm shadow-2xl shadow-black/30">
     <div className="flex items-center gap-3 bg-ink px-4 py-4 text-white">
-      <span className="rounded-xl bg-gold p-2.5 text-ink"><Icon name="chat" className="h-5 w-5" /></span>
-      <div className="flex-1"><h2 className="text-base font-extrabold">Asistente FIQT</h2><p className="text-xs text-blue-100">Preguntas frecuentes</p></div>
+      <Icon name="cat" className="h-10 w-10" />
+      <div className="flex-1"><h2 className="text-base font-extrabold">RIGOBERTO</h2><p className="text-xs text-blue-100">Asistente virtual de FIQT</p></div>
       <button onClick={close} className="rounded-full p-2 hover:bg-white/10" aria-label="Cerrar asistente"><Icon name="close" className="h-5 w-5" /></button>
     </div>
     <div ref={history} role="log" aria-label="Conversación" className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-slate-50 p-4 leading-relaxed [overflow-wrap:anywhere]">
-      <p className="surface-card rounded-tl-sm p-3">¡Hola! ¿Qué necesitas hacer en FIQT? Elige una pregunta o escribe la tuya.</p>
+      <p className="surface-card rounded-tl-sm p-3">¡Hola! Soy RIGOBERTO. ¿Qué necesitas hacer en FIQT? Elige una pregunta o escribe la tuya.</p>
       {failed ? <p role="alert">No pude cargar las respuestas. Vuelve a abrir el chat para reintentar.</p> : !entries ? <p>Cargando respuestas…</p> :
         !questions.length && <div className="space-y-2">
           {['verify', 'all', 'download', 'schedule', 'cycle'].map(id => entries.find(item => item.id === id)).map(item => item &&

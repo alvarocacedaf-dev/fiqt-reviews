@@ -10,6 +10,14 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc }) }));
 vi.mock('@/app/admin/asistente/actions', () => ({ saveEntry:vi.fn(), discardQuestion:vi.fn() }));
 
+it('keeps the 50 reviewed answers and 500 distinct variants editable without losing overrides', () => {
+  expect(starter).toHaveLength(50);
+  expect(new Set(starter.map(item => item.id)).size).toBe(50);
+  for (const item of starter) expect(item.aliases, item.id).toHaveLength(10);
+  const override = {...starter[0], answer: 'Respuesta personalizada', enabled: false};
+  expect(mergeKnowledge([override])[0]).toEqual(override);
+});
+
 it('recognizes every initial phrase and common variants, offers choices for ambiguous questions', () => {
   for (const entry of starter) {
     expect(conflicts(entry, starter)).toBeUndefined();
@@ -22,6 +30,9 @@ it('recognizes every initial phrase and common variants, offers choices for ambi
     'DONDE DESCARGAR PLANCHAS':'download', 'Quiero generar un examen':'exam',
     'como desbloqueo las planchas':'all', '2 reseñas y 3 planchas':'two',
     'cómo subo mi evidencia':'verify', 'ya yapee':'yape',
+    'Hola Rigoberto, ¿cómo verifico mis cursos?':'verify', 'Yape, Rigoberto':'yape',
+    'cómo elimino un curso de mi ciclo':'remove', 'cómo retiro una materia de mi lista':'remove',
+    'Rigoberto cómo descargo solo las PC2':'zip', 'cuánto demora mi verificación':'verified',
   })) expect(findAnswer(q, starter).answer?.id, q).toBe(id);
   expect(findAnswer('planchas', starter).answer).toBeNull();
   expect(findAnswer('planchas', starter).suggestions.length).toBeGreaterThan(1);
@@ -38,6 +49,8 @@ it('honors custom teaching, pauses and duplicate detection', () => {
 it('matches locally and only sends a single question after explicit confirmation', async () => {
   rpc.mockResolvedValueOnce({data:[]}).mockResolvedValueOnce({data:true});
   render(<AssistantChat close={() => {}} />);
+  expect(screen.getByRole('dialog', { name: /RIGOBERTO/ })).toBeTruthy();
+  expect(screen.getByText(/Soy RIGOBERTO/)).toBeTruthy();
   fireEvent.click(await screen.findByText(starter[0].question));
   expect(screen.getByText(starter[0].answer)).toBeTruthy();
   expect(screen.getByRole('link').getAttribute('href')).toBe('/verificacion');
@@ -60,7 +73,8 @@ it('owner can teach a new wording for an existing answer and test it without rep
   fireEvent.change(screen.getByLabelText('Elegir respuesta'),{target:{value:starter[0].id}});
   fireEvent.click(screen.getByText('Guardar y publicar'));
   await waitFor(() => expect(saveEntry).toHaveBeenCalledWith({...starter[0], aliases:[...starter[0].aliases, question]},'p'));
-  fireEvent.click(await screen.findByText('Probar'));
+  await screen.findByText(/Respuesta guardada/);
+  fireEvent.click(screen.getByText('Probar'));
   fireEvent.change(screen.getByLabelText(/Simula/), {target:{value:'verificar curso'}});
   expect(screen.getByText(starter[0].answer)).toBeTruthy();
   expect(screen.queryByText(/Enviar duda a revisión/)).toBeNull();
