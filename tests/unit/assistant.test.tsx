@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { conflicts, findAnswer } from '@/lib/assistant/match';
+import { conflicts, findAnswer, phrase } from '@/lib/assistant/match';
 import { starter, mergeKnowledge } from '@/lib/assistant/knowledge';
 import AssistantChat from '@/components/assistant/AssistantChat';
 import { AssistantTraining } from '@/components/assistant/AssistantTraining';
@@ -10,17 +10,18 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc }) }));
 vi.mock('@/app/admin/asistente/actions', () => ({ saveEntry:vi.fn(), discardQuestion:vi.fn() }));
 
-it('keeps the 50 reviewed answers and 500 distinct variants editable without losing overrides', () => {
-  expect(starter).toHaveLength(50);
-  expect(new Set(starter.map(item => item.id)).size).toBe(50);
-  for (const item of starter) expect(item.aliases, item.id).toHaveLength(10);
+it('keeps 100 answers and 1500 distinct variants editable without losing overrides', () => {
+  expect(starter).toHaveLength(100);
+  expect(new Set(starter.map(item => item.id)).size).toBe(100);
+  for (const item of starter) expect(item.aliases, item.id).toHaveLength(15);
+  const prompts = starter.flatMap(item => [item.question, ...item.aliases]);
+  expect(new Set(prompts.map(phrase)).size).toBe(1600);
   const override = {...starter[0], answer: 'Respuesta personalizada', enabled: false};
   expect(mergeKnowledge([override])[0]).toEqual(override);
 });
 
 it('recognizes every initial phrase and common variants, offers choices for ambiguous questions', () => {
   for (const entry of starter) {
-    expect(conflicts(entry, starter)).toBeUndefined();
     for (const text of [entry.question, ...entry.aliases]) {
       expect(findAnswer(text, starter).answer?.id, text).toBe(entry.id);
     }
@@ -37,6 +38,26 @@ it('recognizes every initial phrase and common variants, offers choices for ambi
   expect(findAnswer('planchas', starter).answer).toBeNull();
   expect(findAnswer('planchas', starter).suggestions.length).toBeGreaterThan(1);
   expect(findAnswer('cuánto cuesta el almuerzo', starter).answer).toBeNull();
+});
+
+it('distinguishes nearby topics, ignores paused answers and asks about ambiguous variants', () => {
+  const snapshot = mergeKnowledge([]);
+  for (const [q, id] of Object.entries({
+    'Hola Rigoberto, ¿cuántos archivos pide la entrega previa del match?': 'delivery-size',
+    'peso máximo de adjuntos del chat': 'attachment',
+    'necesito enviar un archivo por chat': 'attachment',
+    'qué archivo admite el chat': 'attachment',
+    'cómo cambio mi clave': 'password',
+    '¿Cuántas imágenes permite una denuncia?': 'report-files',
+    'cómo saco la boleta en intralu': 'intralu',
+    'quiero generar un final de métodos numéricos': 'numerical',
+    'cómo descargo el horario': 'image',
+    'no me deja descargar las planchas': 'locked',
+  })) expect(findAnswer(q, snapshot).answer?.id, q).toBe(id);
+  const entry = snapshot[0];
+  const custom = {...entry, id: 'my-entry', answer: 'Otra respuesta'};
+  expect(findAnswer(entry.question, mergeKnowledge([custom])).answer).toBeNull();
+  expect(findAnswer(entry.question, mergeKnowledge([{...entry, enabled:false}])).answer?.id).not.toBe(entry.id);
 });
 
 it('honors custom teaching, pauses and duplicate detection', () => {
@@ -74,8 +95,9 @@ it('owner can teach a new wording for an existing answer and test it without rep
   fireEvent.click(screen.getByText('Guardar y publicar'));
   await waitFor(() => expect(saveEntry).toHaveBeenCalledWith({...starter[0], aliases:[...starter[0].aliases, question]},'p'));
   await screen.findByText(/Respuesta guardada/);
+  await waitFor(() => expect(screen.getByText('Probar').hasAttribute('disabled')).toBe(false));
   fireEvent.click(screen.getByText('Probar'));
-  fireEvent.change(screen.getByLabelText(/Simula/), {target:{value:'verificar curso'}});
+  fireEvent.change(await screen.findByLabelText(/Simula/), {target:{value:'verificar curso'}});
   expect(screen.getByText(starter[0].answer)).toBeTruthy();
   expect(screen.queryByText(/Enviar duda a revisión/)).toBeNull();
 });

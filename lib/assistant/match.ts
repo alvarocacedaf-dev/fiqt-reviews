@@ -12,6 +12,8 @@ const forms = [
   'armar armo hacer hago crear creo', 'generar genera genero generador',
   'ver veo consultar consulto leer leo encontrar encuentro buscar busco',
   'desbloquear desbloqueo habilito habilitar', 'recuperar recupero recobrar',
+  'cambiar cambio modificar modifico', 'archivo archivos', 'imagen imagenes',
+  'aceptar acepta aceptan admite admiten', 'clave contrasena',
   'agregar agrego elegir elijo seleccionar selecciono', 'intercambiar intercambio',
   'quitar quito eliminar elimino retirar retiro sacar saco borrar borro desmarcar desmarco',
   'examen examenes', 'curso cursos', 'contribucion contribuciones',
@@ -38,9 +40,30 @@ function prompts(entry: Entry) {
   return result;
 }
 
+// A loaded knowledge snapshot is immutable. A new snapshot gets a new index.
+const indexes = new WeakMap<Entry[], Map<string, Entry | null>>();
+function indexFor(entries: Entry[]) {
+  const cached = indexes.get(entries);
+  if (cached) return cached;
+  const index = new Map<string, Entry | null>();
+  for (const entry of entries) {
+    if (!entry.enabled) continue;
+    for (const {normalized} of prompts(entry)) {
+      // Colliding owner and bundled variants still go through clarification.
+      const previous = index.get(normalized);
+      index.set(normalized, previous === undefined || previous === entry ? entry : null);
+    }
+  }
+  indexes.set(entries, index);
+  return index;
+}
+
 export function findAnswer(input: string, entries: Entry[]) {
   const original = phrase(input);
   const key = original.replace(/^(?:hola )?rigoberto | rigoberto$/g, '');
+  const index = indexFor(entries);
+  const exact = index.has(original) ? index.get(original) : index.get(key);
+  if (exact) return { answer: exact, suggestions: [] as Entry[] };
   const query = tokens(key);
   const ranked = entries.filter(item => item.enabled).map(entry => {
     let score = 0;
@@ -53,8 +76,9 @@ export function findAnswer(input: string, entries: Entry[]) {
         score = 2;
         continue;
       }
-      const common = [...words].filter(word => query.has(word)).length;
-      if (!common) continue;
+      let common = 0;
+      for (const word of words) if (query.has(word)) common++;
+      if (!common || (common === 1 && query.size > 1)) continue;
       // A single shared word in a longer question can suggest a topic, never decide it.
       const similarity = 2 * common / (words.size + query.size);
       const confident = common >= 2 && common / query.size >= 0.65;
