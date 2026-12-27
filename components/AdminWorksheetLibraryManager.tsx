@@ -464,6 +464,8 @@ type UploadDraft = {
 };
 
 export function AdminWorksheetLibraryTree({
+  initialCourseId,
+  initialCycleId,
   canManageFiles = true,
   cycles,
   courses,
@@ -477,6 +479,8 @@ export function AdminWorksheetLibraryTree({
   unlockAllCourses = false,
   singleCourse = false,
 }: {
+  initialCourseId?: string;
+  initialCycleId?: number;
   canManageFiles?: boolean;
   cycles: CycleOption[];
   courses: CourseOption[];
@@ -808,7 +812,8 @@ export function AdminWorksheetLibraryTree({
               : files.filter(file => cycleCourses.some(course => course.id === file.course_id)).length;
 
             return (
-              <details className="group/cycle" key={cycle.id}>
+              <details className="group/cycle scroll-mt-4" key={cycle.id}
+                open={cycle.id === initialCycleId} id={cycle.id === initialCycleId ? 'ciclo-elegido' : undefined}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 transition hover:bg-blue-50 [&::-webkit-details-marker]:hidden">
                   <span className="flex min-w-0 items-center gap-3">
                     <Icon className="h-5 w-5" name="folder" />
@@ -834,7 +839,8 @@ export function AdminWorksheetLibraryTree({
                       const practiceReplacementLabel = worksheetPracticeReplacementLabel(course.code);
 
                       return (
-                        <details className="surface-card-interactive group/course overflow-hidden" key={course.id}>
+                        <details className="surface-card-interactive group/course scroll-mt-4 overflow-hidden" key={course.id}
+                          open={course.id === initialCourseId} id={course.id === initialCourseId ? 'curso-elegido' : undefined}>
                           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
                             <span className="flex min-w-0 items-center gap-3">
                               {selectableCourseLimit !== undefined && (

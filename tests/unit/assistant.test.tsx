@@ -12,17 +12,18 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc }) }));
 vi.mock('@/app/admin/asistente/actions', () => ({ saveEntry:vi.fn(), discardQuestion:vi.fn() }));
 
-it('keeps 200 answers and 4000 distinct variants editable without losing overrides', () => {
-  expect(starter).toHaveLength(200);
-  expect(new Set(starter.map(item => item.id)).size).toBe(200);
-  expect(new Set(starter.map(item => item.answer)).size).toBe(200);
+it('keeps 300 answers and 8000 distinct variants editable without losing overrides', () => {
+  expect(starter).toHaveLength(300);
+  expect(new Set(starter.map(item => item.id)).size).toBe(300);
+  expect(new Set(starter.map(item => item.answer)).size).toBe(300);
+  expect(starter.flatMap(item => item.aliases)).toHaveLength(8000);
   for (const item of starter) {
-    expect(item.aliases, item.id).toHaveLength(20);
+    expect(item.aliases.length, item.id).toBeLessThanOrEqual(40);
     expect(item.answer.length).toBeLessThanOrEqual(1500);
     expect(item.path && Object.hasOwn(destinations, item.path)).toBe(true);
   }
   const prompts = starter.flatMap(item => [item.question, ...item.aliases]);
-  expect(new Set(prompts.map(phrase)).size).toBe(4200);
+  expect(new Set(prompts.map(phrase)).size).toBe(8300);
   const override = {...starter[0], answer: 'Respuesta personalizada', enabled: false};
   expect(mergeKnowledge([override])[0]).toEqual(override);
 });
@@ -34,6 +35,8 @@ it('links each catalog code to its course and lists it under the right section',
   for (const course of courses) {
     const result = findAnswer(course.code, starter).answer;
     expect(result?.path).toBe(course.path);
+    expect(findAnswer('planchas de ' + course.code, starter).answer?.path)
+      .toBe('/planchas-administracion?curso=' + course.code + '#curso-elegido');
     expect(result?.answer).toContain(course.credits + ' créditos');
     const section = starter.find(item => item.id === 'section-' + course.sectionId);
     expect(section?.answer).toContain(course.code + ' · ' + course.name);
@@ -57,6 +60,9 @@ it('recognizes every initial phrase and common variants, offers choices for ambi
   }
   for (const [q, id] of Object.entries({
     'Hola, como verifico mis cursos??':'verify', 'como guardo mi horario':'schedule',
+    'parciales de PI524':'worksheets-PI524', 'finales de QU 328':'worksheets-QU328',
+    'exámenes pasados de física 2':'worksheets-BFI02', 'planchas de electivos':'library-22',
+    'controles de QU428':'physical-controls', 'quiero generar un final de métodos numéricos':'numerical',
     'DONDE DESCARGAR PLANCHAS':'download', 'Quiero generar un examen':'exam',
     'como desbloqueo las planchas':'all', '2 reseñas y 3 planchas':'two',
     'cómo subo mi evidencia':'verify', 'ya yapee':'yape',

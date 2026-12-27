@@ -1,9 +1,10 @@
+import { useMemo } from 'react';
 import { destinations, type Entry } from '@/lib/assistant/knowledge';
 import { findAnswer, phrase } from '@/lib/assistant/match';
 import { Icon } from '@/components/ui/Icon';
 
 export function Reply({ question, entries, ask }: { question: string; entries: Entry[]; ask: (q: string) => void }) {
-  const { answer, suggestions } = findAnswer(question, entries);
+  const { answer, suggestions } = useMemo(() => findAnswer(question, entries), [question, entries]);
   if (answer) return <>
     <p className="whitespace-pre-line">{answer.answer}</p>
     {answer.path && Object.hasOwn(destinations, answer.path) &&

@@ -1,5 +1,6 @@
 import { REWARD_THRESHOLDS as goals } from '@/lib/rewardThresholds';
 import { catalogLinks, courseAnswers, sectionAnswers } from '@/lib/assistant/catalog';
+import { courseLink, libraryLinks, librarySections, worksheetAnswers } from '@/lib/assistant/library';
 
 const organicGuide = '/guias-laboratorio/QU328-quimica-organica-i.pdf';
 const physicalGuide = '/guias-laboratorio/QU428-fisicoquimica-ii.pdf';
@@ -18,7 +19,7 @@ export const destinations = Object.assign({
   '/privacidad': 'Privacidad y estadísticas',
   [organicGuide]: 'Guía de laboratorio de Química Orgánica I',
   [physicalGuide]: 'Guía de laboratorio de Fisicoquímica II',
-}, catalogLinks);
+}, catalogLinks, libraryLinks);
 
 export type Entry = {
   id: string;
@@ -638,37 +639,97 @@ const help = [
 ];
 
 const newHelp = [
+  faq('zip-progress', 'El botón dice «Preparando ZIP», ¿vuelvo a pulsarlo?', [
+    'preparando zip', 'qué significa descarga iniciada', 'dónde se guarda la carpeta comprimida', 'el zip demora en bajar', 'se está preparando mi carpeta',
+    'no sé si ya se descargó el zip', 'debo darle otra vez a descargar carpeta', 'descarga de planchas en proceso', 'el botón zip se desactivó', 'por qué se bloquea al bajar la carpeta',
+    'la descarga dice iniciada pero no veo el archivo', 'cómo reviso el progreso del zip', 'dónde busco el zip en el celular', 'puedo pulsar descargar dos veces', 'el zip se baja en segundo plano',
+    'cómo sé si terminó la descarga de la carpeta', 'está girando el botón de descarga', 'descarga de carpeta en el navegador', 'hay que esperar para volver a bajar el zip', 'le di clic al zip y no pasa nada',
+    'mi zip sigue cargando', 'ya pulsé descargar carpeta qué sigue', 'cuándo aparece el zip en descargas', 'tiempo de preparación de la carpeta', 'se queda reuniendo archivos',
+    'cómo encuentro la carpeta que bajé', 'el zip aparece en el historial de descargas', 'presioné dos veces descargar zip', 'cómo sé si se está bajando la carpeta', 'qué hago cuando termina el zip',
+  ], 'Espera mientras se prepara el archivo. «Descarga iniciada» indica que se solicitó la descarga al navegador. Comprueba su progreso en Descargas antes de repetirla. Cuando termine, abre el ZIP para ver los documentos.', '/planchas-administracion'),
+  faq('zip-error', '¿Qué hago si no se pudo preparar la carpeta ZIP?', [
+    'error al generar zip', 'no se pudo preparar uno de los archivos', 'uno de los archivos no está disponible', 'falló descargar carpeta', 'no se pudo preparar la carpeta',
+    'error de subcarpeta solicitada', 'zip da error 503', 'carpeta solicitada no válida', 'no descarga el comprimido', 'se interrumpió la bajada del zip',
+    'puedo bajar los archivos por separado si falla el zip', 'el zip de mi práctica da error', 'la descarga de carpeta falló', 'descarga individual funciona pero el zip falla', 'zip incompleto',
+    'cómo reintento una descarga fallida', 'error 500 al bajar el zip', 'qué datos doy si falla descargar carpeta', 'se canceló mi descarga de planchas', 'no se puede crear el archivo comprimido',
+    'qué hago si el zip se corta', 'sale carpeta vacía al bajar zip', 'tengo acceso pero falla el zip', 'el zip da error al abrir', 'me falla un archivo de la carpeta',
+    'no termina la descarga comprimida', 'no me baja la carpeta entera', 'qué hago si se cae el zip', 'alternativa si falla descargar todo', 'error en zip de finales',
+  ], 'Vuelve a abrir el curso y revisa el contador de archivos y tu acceso. Si hay documentos, prueba descargar uno por separado para identificar si falla un archivo o la carpeta completa. En prácticas puedes intentar el ZIP del número que necesitas. Si el problema persiste, anota curso, evaluación y mensaje de error para reportarlo.', '/planchas-administracion'),
+  faq('unclassified', '¿Qué son las prácticas sin número identificado?', [
+    'prácticas sin número', 'pc sin identificar', 'prácticas sin número identificado', 'dónde quedan las pc sin clasificar', 'práctica sin numeración',
+    'cómo se clasifican las pc', 'qué nombre pongo para que detecte pc2', 'dónde busco prácticas que no tienen número', 'se perdió una práctica al agrupar', 'qué significan las prácticas no identificadas',
+    'carpeta de pc desconocida', 'no detecta el número de la práctica', 'práctica mal clasificada', 'qué pasa si el nombre no dice qué pc es', 'puede reconocer primera práctica',
+    'cómo nombra la biblioteca las subcarpetas', 'qué pasa con una pc8', 'cómo saben si es pc1 o pc2', 'qué números de práctica reconoce', 'el archivo no fue a la subcarpeta correcta',
+    'dónde aparecen las prácticas sueltas', 'práctica sin etiqueta de pc', 'mi pc aparece sin número', 'cómo se asigna la carpeta de práctica', 'se ordena por nombre del archivo',
+    'cómo titular una práctica al donar', 'prácticas que no entran en ninguna pc', 'qué significa número no identificado', 'se puede descargar una práctica sin número', 'la carpeta final de prácticas desconocidas',
+  ], 'La biblioteca busca el número del 1 al 7 en el título y en el nombre del archivo. Si no lo reconoce, coloca el documento en «Prácticas sin número identificado», al final de la lista. Revisa esa carpeta si falta una PC. Al donar, usa un nombre claro como «PC2» solo si conoces el número.', '/planchas-administracion'),
+  faq('preview-choice', '¿Puedo revisar una carpeta antes de gastar un cupo de descarga?', [
+    'abrir un curso consume un cupo', 'para qué sirve el círculo junto al curso', 'cómo mirar sin habilitar', 'si entro desde el gato gasto un cupo', 'qué significa marcar en la biblioteca',
+    'abrí una carpeta por error', 'quiero ver cuántos archivos hay antes de elegir', 'cancelar confirmación de descarga permanente', 'ver contenido antes de gastar mi elección', 'mirar el catálogo me quita un curso',
+    'me salió habilitar permanentemente', 'cómo evito elegir sin querer', 'el enlace de rigoberto desbloquea el curso', 'diferencia entre abrir y marcar', 'puedo explorar planchas antes de elegir mis dos cursos',
+    'clic en nombre o en círculo', 'primero quiero revisar las carpetas', 'tocar la flecha gasta cupos', 'entrar al curso ya lo selecciona', 'qué significa confirmar descargas permanentes',
+    'la carpeta se abre sin marcar', 'por qué hay un check junto al curso', 'abrir desde el asistente usa mis descargas', 'quiero comparar dos carpetas antes de marcar', 'cómo veo el número de archivos sin habilitar',
+    'tengo que marcar para abrir la lista', 'cómo salir de la confirmación sin gastar cupo', 'puedo mirar las evaluaciones sin elegir', 'el enlace directo me consume una elección', 'qué botón confirma el curso',
+  ], 'Sí. Pulsa el nombre del curso para desplegar las carpetas y revisar sus contadores. Abrir un enlace de RIGOBERTO tampoco consume cupos. Si tienes acceso limitado, el botón circular sirve para marcar un curso y pide confirmar la habilitación permanente. Cancela si solo quieres consultar.', '/planchas-administracion'),
+  faq('organic-tests', '¿Por qué Química Orgánica I muestra «Test o Pasitos» en lugar de prácticas?', [
+    'pasitos de orgánica', 'test de qu328', 'pasos de química orgánica 1', 'dónde están los pasitos de orgánica i', 'no hay pc en orgánica 1',
+    'qué es test o pasitos', 'test o pasitos qu328', 'dónde busco los test de orgánica', 'controles cortos de orgánica', 'pruebas cortas de qu328',
+    'qué reemplaza las prácticas de orgánica', 'no veo prácticas calificadas en qu328', 'folder de pasitos', 'descargar pasitos de química orgánica', 'exámenes cortos de orgánica uno',
+    'cómo encuentro los test del curso qu328', 'pasitos pasados de qu328', 'quiz de orgánica 1', 'pasitos de qo1', 'en qué carpeta salen los pasitos',
+    'busco pasitos de química orgánica i', 'test de orga 1', 'pasitos y exámenes finales de orgánica', 'carpeta de tests en química orgánica', 'cómo bajar los test de qu328',
+    'qué son los pasitos de química', 'qué pasó con las pc de qu328', 'test antiguos de orgánica 1', 'qu328 sale test en vez de práctica', 'dónde encuentro evaluaciones cortas en orgánica',
+  ], 'En QU328 los controles cortos se agrupan en «Test o Pasitos». Entra en esa carpeta para consultar los archivos disponibles. Si quieres practicar para el examen final, cambia a «Exámenes finales» dentro del mismo curso.', courseLink('QU328')),
+  faq('physical-controls', '¿Dónde están los controles de Fisicoquímica II?', [
+    'controles de qu428', 'controles de fisicoquímica 2', 'pruebas cortas de fq2', 'no hay prácticas en fisicoquímica ii', 'dónde busco los controles de fisico 2',
+    'control de qu428', 'primer control de fisicoquímica 2', 'segundo control de qu428', 'carpeta controles', 'descargar controles de fq ii',
+    'qu428 tiene controles o prácticas', 'pasitos de fisicoquímica dos', 'no encuentro pc en qu428', 'controles antiguos de fisicoquímica', 'dónde salen los controles en la biblioteca',
+    'archivo de controles qu428', 'cuál es la carpeta de controles de fisicoquímica', 'faltan las prácticas de fisicoquímica 2', 'cómo bajar mis controles de fq2', 'control de físico química ii',
+    'pruebas de control de fisicoquímica dos', 'me sale controles y no práctica', 'qué reemplaza a las pc de qu428', 'zip de controles de fq2', 'quisiera repasar controles de fisicoquímica ii',
+    'evaluaciones cortas de qu428', 'por qué qu428 no tiene prácticas calificadas', 'práctica o control en fisicoquímica 2', 'controles de años anteriores qu428', 'cómo consulto un control de fq2',
+  ], 'En QU428 abre «Controles». Esa categoría ocupa el lugar de «Prácticas calificadas» en este curso. Los parciales, finales y sustitutorios están separados. Comprueba el contador de cada carpeta para saber qué hay disponible.', courseLink('QU428')),
   faq('lab-qu328', '¿Dónde abro la guía de laboratorio de Química Orgánica I?', [
+    'dónde bajo la guía de qo i', 'guía de experimentos de qu328', 'guía para mi laboratorio de orgánica uno', 'pdf de prácticas de laboratorio de orgánica i', 'separata de laboratorio qu328',
+    'guía del laboratorio de química orgánica 1 uni', 'busco la guía de orga uno', 'material para el laboratorio de qu328', 'manual de experimentos de orgánica 1', 'abrir el pdf del labo de orgánica i',
     'guía de laboratorio qu328', 'guía de orgánica 1', 'manual del laboratorio de orgánica', 'guía de labo de química orgánica i', 'pdf del laboratorio de qu328',
     'descargar guía de orgánica uno', 'laboratorio de química orgánica 1', 'guía de prácticas de orgánica i', 'manual de qu328', 'experimentos de orgánica 1',
     'abrir la guía de qu328', 'prácticas de laboratorio de química orgánica', 'guía para el labo de orga 1', 'manual de laboratorio qo1', 'pdf de la guía de química orgánica',
     'dónde están los experimentos de qu328', 'guía del lab de orgánica', 'necesito la guía de orgánica i', 'guía laboratorio orgánica', 'laboratorio qu328',
   ], 'Abre QU328 en el quinto ciclo y pulsa «Guía de laboratorio». El botón de abajo abre el PDF de esa guía. Para consultar finales anteriores, usa la biblioteca de planchas.', organicGuide),
   faq('lab-qu428', '¿Dónde está la guía de laboratorio de Fisicoquímica II?', [
+    'guía experimental de qu428', 'laboratorio de físico química dos', 'bajar el manual de fq2', 'prácticas de laboratorio de qu428 en pdf', 'abrir la guía de fisicoquímica 2',
+    'guía para preparar el laboratorio de fisicoquímica ii', 'guía del curso qu428', 'libro de laboratorio fq2', 'pdf de experimentos de fisicoquímica dos', 'link de la guía de laboratorio de qu428',
     'guía de laboratorio qu428', 'manual de fisicoquímica 2', 'laboratorio de fisicoquímica ii', 'guía de fq2', 'abrir guía de qu428',
     'guía del lab de fisicoquímica 2', 'descargar guía de fisicoquímica dos', 'guía de labo de fisico 2', 'pdf del laboratorio qu428', 'prácticas de laboratorio de fisicoquímica ii',
     'manual para el laboratorio de fq ii', 'guía de físico química 2', 'necesito el pdf de la guía de qu428', 'experimentos de fisicoquímica 2', 'guía de laboratorio de fisicoquimica 2',
     'dónde están los experimentos de qu428', 'manual qu428', 'pdf de la guía de fisicoquímica ii', 'guía del laboratorio de fq2', 'laboratorio qu428',
   ], 'En el quinto ciclo abre QU428 — Fisicoquímica II y pulsa «Guía de laboratorio». También puedes abrir el PDF directamente desde aquí.', physicalGuide),
   faq('lab-unavailable', '¿Qué significa «Próximamente» junto a una guía de laboratorio?', [
+    'no puedo pulsar en guía de laboratorio', 'mi guía está en preparación', 'el manual de prácticas dice próximamente', 'la guía no está habilitada', 'hay que desbloquear el manual del labo',
+    'cuándo habilitan el laboratorio en pdf', 'mi curso no muestra manual', 'sílabo disponible pero la guía no abre', 'guía pendiente de publicación', 'por qué está inactivo el botón del manual',
     'botón de guía desactivado', 'guía de laboratorio próximamente', 'cuándo subirán la guía', 'no puedo abrir el manual de laboratorio', 'no hay guía del labo',
     'solo aparece el sílabo sin guía', 'guía de laboratorio no disponible', 'el botón de guía no funciona', 'laboratorio aún sin pdf', 'cómo desbloqueo la guía de laboratorio',
     'la ficha no tiene guía', 'faltan las instrucciones de laboratorio', 'por qué dice próximamente en guía', 'tengo que pagar por la guía pendiente', 'no hay link en la guía',
     'guía de laboratorio en gris', 'fecha de publicación de la guía', 'me falta acceso al manual de laboratorio', 'no aparece la guía de mi curso', 'guía sin enlace de descarga',
   ], '«Próximamente» indica que la ficha aún no tiene un PDF de la guía disponible. Completar la ruta de recompensas no lo activa. Revisa también «Material del curso» por si hay otros recursos. No tengo una fecha de publicación.', '/ciclos'),
   faq('schedule-metrics', '¿Qué significan los minutos cruzados y los libres entre clases?', [
+    'cómo interpreto el tiempo perdido', 'qué indica el total de cruces', 'comparar huecos y días de clase', 'puedo tener huecos sin cruces', 'por qué los minutos se muestran en rojo',
+    'qué significan los indicadores del horario', 'días de asistencia en el resumen', 'ver cuánto espero entre clases', 'qué combinación tiene menos huecos', 'minutos con clases simultáneas',
     'cómo leo el resumen del horario', 'qué es minutos cruzados', 'qué significa libres entre clases', 'cómo comparo los huecos de dos horarios', 'cómo interpretar días en la uni',
     'cruces y huecos son lo mismo', 'mi horario dice minutos cruzados', 'por qué hay minutos libres', 'tengo cero cruces pero huecos', 'cómo elijo el horario más compacto',
     'cómo reducir horas muertas', 'quiero ir menos días a la universidad', 'comparar tiempos de espera', 'qué significan las cifras del horario', 'qué mide el resumen semanal',
     'diferencia entre cruces y horas libres', 'qué indican las secciones fijas del resumen', 'qué es tiempo libre en horario', 'cómo comparar días de asistencia', 'qué es un hueco en el horario',
   ], 'Los minutos cruzados son tiempo con clases superpuestas. Los libres entre clases son esperas entre bloques del mismo día. Revisa primero los cruces. Si dos opciones no tienen cruces, compara los huecos y «Días en la UNI» para elegir la que te convenga.', '/armar-horario'),
   faq('zip-or-exam', '¿Descargo la carpeta ZIP o genero un examen?', [
+    'hay que descargar el zip para generar', 'el simulacro me da los originales', 'quiero la prueba sin cambiar el orden', 'cuál es el botón para obtener el examen real', 'bajar una prueba completa de un solo semestre',
+    'qué pasa si elijo generar en lugar de descargar', 'hay un pdf de todas las pruebas juntas', 'todos los archivos o una prueba al azar', 'cómo bajo el original de una práctica generada', 'quiero practicar con el examen intacto',
     'diferencia entre zip y simulacro', 'qué contiene el zip de finales', 'quiero el examen original sin mezclar', 'el zip trae preguntas aleatorias', 'obtener todas las pruebas originales',
     'quiero un examen de un año exacto', 'bajar una plancha sin generar', 'quiero solo un final de una sección', 'pdf generado o carpeta completa', 'el zip es un examen nuevo',
     'qué diferencia hay entre descargar y practicar', 'cómo elijo el año de un examen anterior', 'practicar sin mezclar ciclos', 'descargar evaluación original', 'conservar la prueba tal como vino',
     'necesito todos los exámenes de la carpeta', 'puedo descargar un examen individual', 'solo quiero el original de mi profesor', 'elegir un examen por periodo', 'dónde veo el año de la plancha',
   ], 'Para resolver una prueba tal como se tomó, busca el periodo y la sección en el título y descarga ese archivo. El ZIP reúne los archivos de la carpeta elegida. El generador, cuando está disponible, mezcla preguntas de evaluaciones anteriores en un PDF nuevo.', '/planchas-administracion'),
   faq('assistant-scope', '¿Qué puedes hacer por mí, RIGOBERTO?', [
+    'rigoberto puedes resolver mi parcial', 'tienes acceso a mis documentos privados', 'puedes darme las claves del examen', 'tú me puedes habilitar un curso', 'puedes revisar mi matrícula por mí',
+    'me das permiso para descargar una plancha', 'puedes hacer cambios en mi perfil', 'puedes ver el estado real de mi cuenta', 'el gato puede verificar aportes', 'puedes decirme qué cursos estoy llevando',
     'en qué me ayudas', 'qué sabe hacer el gato', 'puedes ver mi cuenta', 'me puedes aprobar el yape', 'puedes verificarme tú',
     'rigoberto puedes cambiar mis datos', 'puedes matricularme en un curso', 'puedes ver mis notas', 'puedes aprobar mis reseñas', 'resuelves problemas de química',
     'qué puedo preguntarte', 'funciones del asistente', 'puedes leer mis mensajes privados', 'el bot puede modificar mi horario', 'eres una persona de soporte',
@@ -676,7 +737,9 @@ const newHelp = [
   ], 'Soy RIGOBERTO, el asistente de FIQT. Busco respuestas preparadas sobre la página y te enlazo a sus secciones. Prueba con «¿Cuántos créditos tiene QU328?» o «¿Cómo guardo mi horario?». No puedo ver tu expediente, aprobar envíos ni cambiar tu cuenta.', '/ciclos'),
 ];
 
-export const starter: Entry[] = [...help, ...newHelp, ...courseAnswers, ...sectionAnswers];
+export const starter: Entry[] = [
+  ...help, ...newHelp, ...courseAnswers, ...sectionAnswers, ...worksheetAnswers, ...librarySections,
+];
 
 export function mergeKnowledge(overrides: Entry[]) {
   const knowledge = new Map(starter.map(item => [item.id, item]));

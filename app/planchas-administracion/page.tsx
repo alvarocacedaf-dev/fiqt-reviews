@@ -20,7 +20,9 @@ type Course = {
   cycle_id: number | null;
 };
 
-export default async function PublicAdminWorksheetsPage() {
+export default async function PublicAdminWorksheetsPage({ searchParams }: {
+  searchParams: Promise<{ curso?: string | string[]; ciclo?: string | string[] }>;
+}) {
   const authDb = await createClient();
   const { data: { user } } = await authDb.auth.getUser();
   if (!user) redirect('/login?next=/planchas-administracion');
@@ -38,6 +40,10 @@ export default async function PublicAdminWorksheetsPage() {
 
   const cycles = (rawCycles ?? []) as Cycle[];
   const courses = (rawCourses ?? []) as Course[];
+  const { curso, ciclo } = await searchParams;
+  const initialCourse = typeof curso === 'string'
+    ? courses.find(course => course.code === curso.toUpperCase()) : undefined;
+  const initialCycleId = initialCourse?.cycle_id ?? cycles.find(cycle => String(cycle.number) === ciclo)?.id;
   const files = [...library.files, ...resolveBundledAdminWorksheets(courses)];
   const loadError = cyclesError || coursesError || library.error;
 
@@ -67,6 +73,9 @@ export default async function PublicAdminWorksheetsPage() {
           </div>
 
           <AdminWorksheetLibraryTree
+            key={initialCourse?.id ?? initialCycleId ?? 'all'}
+            initialCourseId={initialCourse?.id}
+            initialCycleId={initialCycleId}
             courses={courses}
             cycles={cycles}
             files={files}

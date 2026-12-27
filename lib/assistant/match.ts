@@ -20,6 +20,8 @@ const forms = [
   'plancha planchas', 'resena resenas', 'horario horarios', 'profesor profesores docente docentes',
   'evidencia evidencias', 'yape yapes', 'celular movil telefono', '1 uno i', '2 dos ii', '3 tres iii',
   'credito creditos', 'ciclo ciclos',
+  'parcial parciales', 'final finales', 'susti sustitutorio sustitutorios sustis',
+  'practica practicas', 'solucionario solucionarios', 'prueba pruebas',
 ];
 const canonical = new Map<string, string>();
 for (const group of forms) {
@@ -42,26 +44,57 @@ function prompts(entry: Entry) {
 }
 
 // A loaded knowledge snapshot is immutable. A new snapshot gets a new index.
-const indexes = new WeakMap<Entry[], Map<string, Entry | null>>();
+type SearchIndex = {
+  exact: Map<string, Entry | null>;
+  byWord: Map<string, Set<Entry>>;
+};
+const indexes = new WeakMap<Entry[], SearchIndex>();
 function indexFor(entries: Entry[]) {
   const cached = indexes.get(entries);
   if (cached) return cached;
   const index = new Map<string, Entry | null>();
+  const byWord = new Map<string, Set<Entry>>();
   for (const entry of entries) {
     if (!entry.enabled) continue;
-    for (const {normalized} of prompts(entry)) {
+    for (const {normalized, words} of prompts(entry)) {
       // Colliding owner and bundled variants still go through clarification.
       const previous = index.get(normalized);
       index.set(normalized, previous === undefined || previous === entry ? entry : null);
+      for (const word of words) {
+        const bucket = byWord.get(word) ?? new Set<Entry>();
+        bucket.add(entry);
+        byWord.set(word, bucket);
+      }
     }
   }
-  indexes.set(entries, index);
-  return index;
+  const result = { exact: index, byWord };
+  indexes.set(entries, result);
+  return result;
+}
+
+const libraryWords = new Set(['plancha', 'parcial', 'final', 'susti', 'practica', 'pc', 'examen', 'prueba', 'zip', 'solucionario']);
+const qualifiers = new Set(['descargar', 'ver', 'conseguir', 'consigo', 'anteriores', 'pasados', 'pasadas', 'antiguos', 'antiguas', 'calificadas', 'calificada']);
+
+// Match a named course before comparing long, similar folder descriptions.
+function libraryMatch(query: Set<string>, index: SearchIndex['exact']) {
+  const subject: string[] = [];
+  let looksLikeFolder = false;
+  for (const word of query) {
+    if (libraryWords.has(word)) looksLikeFolder = true;
+    else if (!qualifiers.has(word)) subject.push(word);
+  }
+  if (!looksLikeFolder || !subject.length) return;
+  const name = subject.join(' ');
+  const roman = name.replace(/ [123]$/, n => ' ' + 'i'.repeat(Number(n)));
+  for (const variant of [name, roman]) {
+    const folder = index.get('planchas de ' + variant);
+    if (folder?.id.startsWith('worksheets-') || folder?.id.startsWith('library-')) return folder;
+  }
 }
 
 export function findAnswer(input: string, entries: Entry[]) {
   const original = phrase(input);
-  const index = indexFor(entries);
+  const { exact: index, byWord } = indexFor(entries);
   const key = original.replace(/^(?:hola )?rigoberto | rigoberto$/g, '')
     .replace(/\b([a-z]{2,3}) (\d{2,3})\b/g, (whole, prefix, digits) =>
       index.has(prefix + digits) ? prefix + digits : whole);
@@ -77,10 +110,16 @@ export function findAnswer(input: string, entries: Entry[]) {
     if (levels.size > 1) return { answer: null, suggestions: [...levels] };
   }
   const query = tokens(key);
+  if (!index.has(original) && !index.has(key)) {
+    const folder = libraryMatch(query, index);
+    if (folder) return { answer: folder, suggestions: [] as Entry[] };
+  }
   const numbers = [...query].filter(word => /^\d+$/.test(word));
-  const ranked = entries.filter(item => item.enabled).map(entry => {
+  const candidates = new Set<Entry>();
+  for (const word of query) byWord.get(word)?.forEach(item => candidates.add(item));
+  const ranked = [...candidates].map(entry => {
     let score = 0;
-    const catalog = entry.id.startsWith('course-') || entry.id.startsWith('section-');
+    const catalog = /^(course|section|worksheets|library)-/.test(entry.id);
     for (const {normalized, words} of prompts(entry)) {
       if (original && original === normalized) {
         score = 3;
