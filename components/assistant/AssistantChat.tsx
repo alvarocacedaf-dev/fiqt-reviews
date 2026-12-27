@@ -17,7 +17,8 @@ function Feedback({ question }: { question: string }) {
         setState('sent');
         return;
       }
-      setError(error?.code === '22023' ? 'Escribe al menos 4 caracteres y evita datos personales y enlaces.' :
+      setError(error?.code === 'P0001' ? 'No se admite esta consulta o el chat está suspendido.' :
+        error?.code === '22023' ? 'Escribe al menos 4 caracteres y evita datos personales y enlaces.' :
         data === false ? 'Alcanzaste el límite de envíos. Inténtalo dentro de una hora.' : 'No se pudo enviar. Inténtalo más tarde.');
     } catch {
       setError('No se pudo enviar. Comprueba tu conexión.');
@@ -74,11 +75,33 @@ export default function AssistantChat({ close }: {close: () => void}) {
       log.scrollTop += latest.getBoundingClientRect().top - log.getBoundingClientRect().top - 16;
     }
   }, [questions]);
-  function ask(text: string) {
-    if (!text.trim() || !entries) return;
-    setQuestions(prev => [...prev, text.trim()]);
-    setDraft('');
-    input.current?.focus();
+  const busy = useRef(false);
+  const [notice, setNotice] = useState('');
+  async function ask(text: string) {
+    if (!text.trim() || !entries || busy.current) return;
+    busy.current = true;
+    setNotice('Consultando…');
+    try {
+      const {data, error} = await createClient().rpc('assistant_check', {p_question:text.trim()});
+      if (error || !data) throw new Error();
+      switch (data.status) {
+        case 'blocked': return setNotice('Solo RIGOBERTO está suspendido por uso indebido hasta el ' + new Date(data.until).toLocaleString('es-PE') + '.');
+        case 'rate': return setNotice('Límite de 10 mensajes por minuto. Espera un minuto y vuelve a intentar.');
+        case 'repeat': return setNotice('Ya recibí esa pregunta. Prueba con otras palabras o espera 15 segundos.');
+        case 'reminder': return setNotice('¡Miau! Pregúntame sobre FIQT o tus estudios. Dejemos los juegos de lado y mantengamos el respeto.');
+        case 'warning': return setNotice('Advertencia. Si continúas con mensajes inapropiados o de entretenimiento, se suspenderá temporalmente tu acceso a RIGOBERTO.');
+        case 'ok': break;
+        default: throw new Error();
+      }
+      setNotice('');
+      setQuestions(prev => [...prev, text.trim()]);
+      setDraft(value => value.trim() === text.trim() ? '' : value);
+      input.current?.focus();
+    } catch {
+      setNotice('No pude comprobar el límite de uso. Inténtalo más tarde.');
+    } finally {
+      busy.current = false;
+    }
   }
 
   return <section role="dialog" aria-label="RIGOBERTO, asistente de FIQT" onKeyDown={event => { if (event.key === 'Escape') close(); }}
@@ -103,11 +126,12 @@ export default function AssistantChat({ close }: {close: () => void}) {
       </div>)}
     </div>
     <form className="border-t border-slate-200 p-3" onSubmit={event => { event.preventDefault(); ask(draft); }}>
+      {notice && <p role="status" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs text-amber-950">{notice}</p>}
       <div className="flex gap-2">
         <input ref={input} autoFocus value={draft} onChange={e => setDraft(e.target.value)} aria-label="Tu pregunta" placeholder="Escribe tu pregunta…" className="input min-w-0 text-base" maxLength={250} autoComplete="off" />
         <button className="btn-primary px-3" aria-label="Preguntar" disabled={!draft.trim() || !entries}><Icon name="arrow-right" className="h-5 w-5" /></button>
       </div>
-      <p className="mt-2 text-center text-xs text-slate-500">Evita compartir datos personales o contraseñas.</p>
+      <p className="mt-2 text-center text-xs text-slate-500">El servidor revisa cada mensaje para prevenir abusos. Solo se guarda el texto si lo envías a revisión. Evita datos personales.</p>
     </form>
   </section>;
 }

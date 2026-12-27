@@ -108,19 +108,20 @@ it('honors custom teaching, pauses and duplicate detection', () => {
   expect(conflicts({...item, id:'other', aliases:['VERIFICACION']}, starter)).toEqual(starter[0]);
 });
 
-it('matches locally and only sends a single question after explicit confirmation', async () => {
-  rpc.mockResolvedValueOnce({data:[]}).mockResolvedValueOnce({data:true});
+it('checks usage and only submits feedback after explicit confirmation', async () => {
+  rpc.mockResolvedValueOnce({data:[]}).mockResolvedValueOnce({data:{status:'ok'}})
+    .mockResolvedValueOnce({data:{status:'ok'}}).mockResolvedValueOnce({data:true});
   render(<AssistantChat close={() => {}} />);
   expect(screen.getByRole('dialog', { name: /RIGOBERTO/ })).toBeTruthy();
   expect(screen.getByText(/Soy RIGOBERTO/)).toBeTruthy();
   fireEvent.click(await screen.findByText(starter[0].question));
-  expect(screen.getByText(starter[0].answer)).toBeTruthy();
+  expect(await screen.findByText(starter[0].answer)).toBeTruthy();
   expect(screen.getByRole('link').getAttribute('href')).toBe('/verificacion');
   fireEvent.change(screen.getByLabelText('Tu pregunta'),{target:{value:'¿Cuánto cuesta el almuerzo?'}});
   fireEvent.click(screen.getByLabelText('Preguntar'));
-  expect(screen.getByText(/Todavía no tengo/)).toBeTruthy();
+  expect(await screen.findByText(/Todavía no tengo/)).toBeTruthy();
   fireEvent.click(screen.getAllByText(/Enviar duda a revisión/)[1]);
-  expect(rpc).toHaveBeenCalledTimes(1);
+  expect(rpc).toHaveBeenCalledTimes(3);
   fireEvent.click(screen.getByText('Enviar esta duda'));
   await screen.findByText(/Duda enviada/);
   expect(rpc).toHaveBeenLastCalledWith('submit_assistant_question',{ p_question:'¿Cuánto cuesta el almuerzo?' });
