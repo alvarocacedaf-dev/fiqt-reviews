@@ -112,7 +112,7 @@ export default function AssistantChat({ close }: {close: () => void}) {
       <button onClick={close} className="rounded-full p-2 hover:bg-white/10" aria-label="Cerrar asistente"><Icon name="close" className="h-5 w-5" /></button>
     </div>
     <div ref={history} role="log" aria-label="Conversación" className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-slate-50 p-4 leading-relaxed [overflow-wrap:anywhere]">
-      <p className="surface-card rounded-tl-sm p-3">¡Hola! Soy RIGOBERTO. ¿Qué necesitas hacer en FIQT? Elige una pregunta o escribe la tuya.</p>
+      <p className="surface-card rounded-tl-sm p-3">¡Hola! Soy RIGOBERTO. Puedo ayudarte con FIQT y matemáticas. Prueba con «¿Qué es una derivada?», «15% de 250» o «25 °C a Kelvin».</p>
       {failed ? <p role="alert">No pude cargar las respuestas. Vuelve a abrir el chat para reintentar.</p> : !entries ? <p>Cargando respuestas…</p> :
         !questions.length && <div className="space-y-2">
           {['verify', 'all', 'download', 'schedule', 'cycle'].map(id => entries.find(item => item.id === id)).map(item => item &&

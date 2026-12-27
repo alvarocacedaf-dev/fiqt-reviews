@@ -1,3 +1,5 @@
+import { syllabusSummaries } from './syllabusSummaries';
+
 // Public course metadata from the FIQT catalog. The last two groups are not semesters.
 // Keep stable course codes as training ids so owner edits survive catalog refreshes.
 export const sections = [
@@ -112,6 +114,10 @@ for (const course of courses) catalogLinks[course.path] = course.code + ' · ' +
 
 export const courseAnswers = courses.map(({code, name, shortName, credits, path, sectionId}) => {
   const section = sections.find(item => item.id === sectionId)!;
+  const summary = syllabusSummaries[code];
+  const description = summary
+    ? summary + ' En la ficha, pulsa «Ver sílabo del curso» para consultar el documento completo.'
+    : 'Aún no tengo el sílabo de este curso para confirmar su temario. Puedes consultar los docentes y el material disponible en la ficha.';
   return {
     id: 'course-' + code,
     question: `¿En qué sección está ${name} y cuántos créditos tiene?`,
@@ -127,7 +133,7 @@ export const courseAnswers = courses.map(({code, name, shortName, credits, path,
       `código de ${shortName}`, `qué significa ${code} en mi horario`, `cómo llego a ${name} desde la ruta`,
       `profesores de ${name}`, `sílabos y materiales de ${shortName}`, `ficha docente de ${code}`, `dónde veo el sílabo de ${code}`,
     ],
-    answer: `${code} — ${name} figura en «${section.name}» y tiene ${credits} créditos. En la ficha puedes consultar los docentes asociados y abrir «Material del curso».`,
+    answer: `${code} — ${name} figura en «${section.name}» y tiene ${credits} créditos.\n\n${description}`,
     path, enabled: true,
   };
 });

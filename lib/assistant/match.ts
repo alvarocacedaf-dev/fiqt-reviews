@@ -100,6 +100,19 @@ export function findAnswer(input: string, entries: Entry[]) {
       index.has(prefix + digits) ? prefix + digits : whole);
   const exact = index.has(original) ? index.get(original) : index.get(key);
   if (exact) return { answer: exact, suggestions: [] as Entry[] };
+  if (!index.has(original) && !index.has(key)) {
+    const subject = key.match(/^(?:hola )?(?:me puedes decir |quiero saber |dime )?(?:de que (?:trata|va|se trata)|en que consiste|que (?:se ve|se estudia|se aprende|voy a aprender|aprendo|veremos|temas (?:hay|se ven|incluye|abarca|tiene|entran|cubre))(?: en| de)?|(?:resumen|temas|temario|contenido|sumilla|silabo)(?: del? silabo)?(?: del?)?|resumeme el silabo de) (?:(?:el |la )?(?:curso|asignatura) de )?(.+)$/)?.[1];
+    if (subject) {
+      const course = index.get(subject) ?? index.get(subject.replace(/ (iii|ii|i)$/, (_, n: string) => ' ' + n.length));
+      if (course?.id.startsWith('course-')) return {answer: course, suggestions: [] as Entry[]};
+      const options = [...new Set(['1','2','3','i','ii','iii'].map(level => index.get(subject + ' ' + level))
+        .filter((item): item is Entry => !!item?.id.startsWith('course-')))];
+      if (options.length > 1) return {answer: null, suggestions: options};
+    }
+    const topic = key.replace(/^(?:hola )?(?:que (?:es|son|significa)|explicame|como funciona|para que sirve) (?:el |la |los |las |un |una )?/, '');
+    const definition = index.get(topic);
+    if (definition?.id.startsWith('math-')) return { answer: definition, suggestions: [] as Entry[] };
+  }
   // A subject without its level should offer the matching courses before guessing.
   if (key && !index.has(key)) {
     const levels = new Set<Entry>();

@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs';
+import { syllabusSummaries } from '@/lib/assistant/syllabusSummaries';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { conflicts, findAnswer, phrase } from '@/lib/assistant/match';
@@ -12,20 +14,35 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc }) }));
 vi.mock('@/app/admin/asistente/actions', () => ({ saveEntry:vi.fn(), discardQuestion:vi.fn() }));
 
-it('keeps 300 answers and 8000 distinct variants editable without losing overrides', () => {
-  expect(starter).toHaveLength(300);
-  expect(new Set(starter.map(item => item.id)).size).toBe(300);
-  expect(new Set(starter.map(item => item.answer)).size).toBe(300);
-  expect(starter.flatMap(item => item.aliases)).toHaveLength(8000);
+it('keeps 500 answers and 15000 distinct variants editable without losing overrides', () => {
+  expect(starter).toHaveLength(500);
+  expect(new Set(starter.map(item => item.id)).size).toBe(500);
+  expect(new Set(starter.map(item => item.answer)).size).toBe(500);
+  expect(starter.flatMap(item => item.aliases)).toHaveLength(15000);
   for (const item of starter) {
     expect(item.aliases.length, item.id).toBeLessThanOrEqual(40);
     expect(item.answer.length).toBeLessThanOrEqual(1500);
-    expect(item.path && Object.hasOwn(destinations, item.path)).toBe(true);
+    expect(item.id.length).toBeLessThanOrEqual(64);
+    expect(item.path ? Object.hasOwn(destinations, item.path) : item.id.startsWith('math-')).toBe(true);
   }
   const prompts = starter.flatMap(item => [item.question, ...item.aliases]);
-  expect(new Set(prompts.map(phrase)).size).toBe(8300);
+  expect(new Set(prompts.map(phrase)).size).toBe(15500);
   const override = {...starter[0], answer: 'Respuesta personalizada', enabled: false};
   expect(mergeKnowledge([override])[0]).toEqual(override);
+});
+
+it('links every local syllabus to its summary and marks missing documents', () => {
+  const codes = readdirSync('public/silabos').filter(f => f.endsWith('.pdf')).map(f => f.split('-')[0]);
+  expect(Object.keys(syllabusSummaries).sort()).toEqual(codes.sort());
+  for (const {code, name, shortName} of courses) {
+    for (const q of ['de qué trata ' + code, 'qué temas se ven en ' + name, 'temario de ' + shortName]) {
+      const result = findAnswer(q,starter).answer;
+      expect(result?.id,q).toBe('course-' + code);
+      expect(result?.answer).toContain(syllabusSummaries[code] ?? 'Aún no tengo el sílabo');
+    }
+  }
+  expect(findAnswer('¿De qué trata QU 328?',starter).answer?.answer).toContain('grupos funcionales');
+  expect(findAnswer('¿Qué se ve en física?',starter).suggestions).toHaveLength(3);
 });
 
 it('links each catalog code to its course and lists it under the right section', () => {

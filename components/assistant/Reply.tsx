@@ -1,10 +1,13 @@
 import { useMemo } from 'react';
+import { calculate } from '@/lib/assistant/calculator';
 import { destinations, type Entry } from '@/lib/assistant/knowledge';
 import { findAnswer, phrase } from '@/lib/assistant/match';
 import { Icon } from '@/components/ui/Icon';
 
 export function Reply({ question, entries, ask }: { question: string; entries: Entry[]; ask: (q: string) => void }) {
-  const { answer, suggestions } = useMemo(() => findAnswer(question, entries), [question, entries]);
+  const result = useMemo(() => calculate(question) ?? findAnswer(question, entries), [question, entries]);
+  if (typeof result === 'string') return <p><strong>Calculadora</strong> · {result}</p>;
+  const { answer, suggestions } = result;
   if (answer) return <>
     <p className="whitespace-pre-line">{answer.answer}</p>
     {answer.path && Object.hasOwn(destinations, answer.path) &&
