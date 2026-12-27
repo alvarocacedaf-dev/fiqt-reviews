@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { conflicts, findAnswer, phrase } from '@/lib/assistant/match';
-import { starter, mergeKnowledge } from '@/lib/assistant/knowledge';
+import { starter, mergeKnowledge, destinations } from '@/lib/assistant/knowledge';
+import { courses, sections } from '@/lib/assistant/catalog';
+import { courseLaboratoryGuides } from '@/lib/courseLaboratoryGuides';
 import AssistantChat from '@/components/assistant/AssistantChat';
 import { AssistantTraining } from '@/components/assistant/AssistantTraining';
 import { saveEntry } from '@/app/admin/asistente/actions';
@@ -10,14 +12,41 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc }) }));
 vi.mock('@/app/admin/asistente/actions', () => ({ saveEntry:vi.fn(), discardQuestion:vi.fn() }));
 
-it('keeps 100 answers and 1500 distinct variants editable without losing overrides', () => {
-  expect(starter).toHaveLength(100);
-  expect(new Set(starter.map(item => item.id)).size).toBe(100);
-  for (const item of starter) expect(item.aliases, item.id).toHaveLength(15);
+it('keeps 200 answers and 4000 distinct variants editable without losing overrides', () => {
+  expect(starter).toHaveLength(200);
+  expect(new Set(starter.map(item => item.id)).size).toBe(200);
+  expect(new Set(starter.map(item => item.answer)).size).toBe(200);
+  for (const item of starter) {
+    expect(item.aliases, item.id).toHaveLength(20);
+    expect(item.answer.length).toBeLessThanOrEqual(1500);
+    expect(item.path && Object.hasOwn(destinations, item.path)).toBe(true);
+  }
   const prompts = starter.flatMap(item => [item.question, ...item.aliases]);
-  expect(new Set(prompts.map(phrase)).size).toBe(1600);
+  expect(new Set(prompts.map(phrase)).size).toBe(4200);
   const override = {...starter[0], answer: 'Respuesta personalizada', enabled: false};
   expect(mergeKnowledge([override])[0]).toEqual(override);
+});
+
+it('links each catalog code to its course and lists it under the right section', () => {
+  expect(courses).toHaveLength(82);
+  expect(new Set(courses.map(c => c.path)).size).toBe(courses.length);
+  expect(sections).toHaveLength(12);
+  for (const course of courses) {
+    const result = findAnswer(course.code, starter).answer;
+    expect(result?.path).toBe(course.path);
+    expect(result?.answer).toContain(course.credits + ' créditos');
+    const section = starter.find(item => item.id === 'section-' + course.sectionId);
+    expect(section?.answer).toContain(course.code + ' · ' + course.name);
+    expect(section?.path).toBe('/ciclos/' + course.sectionId);
+  }
+  expect(findAnswer('electivos', starter).answer?.path).toBe('/ciclos/22');
+  expect(findAnswer('complementarios', starter).answer?.path).toBe('/ciclos/23');
+  expect(findAnswer('Física', starter).suggestions.map(item => item.id)).toEqual([
+    'course-BFI01', 'course-BFI02', 'course-BFI03',
+  ]);
+  for (const code of ['QU328', 'QU428']) {
+    expect(findAnswer('Guía de laboratorio ' + code, starter).answer?.path).toBe(courseLaboratoryGuides[code]);
+  }
 });
 
 it('recognizes every initial phrase and common variants, offers choices for ambiguous questions', () => {
@@ -48,6 +77,12 @@ it('distinguishes nearby topics, ignores paused answers and asks about ambiguous
     'necesito enviar un archivo por chat': 'attachment',
     'qué archivo admite el chat': 'attachment',
     'cómo cambio mi clave': 'password',
+    '¿Cuántos créditos tiene QU 328?': 'course-QU328',
+    'Docentes de Química Orgánica 2': 'course-QU338',
+    'En qué ciclo está física 2': 'course-BFI02',
+    '¿Qué cursos hay en el ciclo 5?': 'section-5',
+    '¿Qué cursos hay en el cuarto ciclo?': 'section-4',
+    'Guía de laboratorio QU428': 'lab-qu428',
     '¿Cuántas imágenes permite una denuncia?': 'report-files',
     'cómo saco la boleta en intralu': 'intralu',
     'quiero generar un final de métodos numéricos': 'numerical',

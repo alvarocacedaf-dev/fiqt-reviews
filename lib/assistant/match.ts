@@ -18,7 +18,8 @@ const forms = [
   'quitar quito eliminar elimino retirar retiro sacar saco borrar borro desmarcar desmarco',
   'examen examenes', 'curso cursos', 'contribucion contribuciones',
   'plancha planchas', 'resena resenas', 'horario horarios', 'profesor profesores docente docentes',
-  'evidencia evidencias', 'yape yapes', 'celular movil telefono', '2 dos', '3 tres',
+  'evidencia evidencias', 'yape yapes', 'celular movil telefono', '1 uno i', '2 dos ii', '3 tres iii',
+  'credito creditos', 'ciclo ciclos',
 ];
 const canonical = new Map<string, string>();
 for (const group of forms) {
@@ -60,13 +61,26 @@ function indexFor(entries: Entry[]) {
 
 export function findAnswer(input: string, entries: Entry[]) {
   const original = phrase(input);
-  const key = original.replace(/^(?:hola )?rigoberto | rigoberto$/g, '');
   const index = indexFor(entries);
+  const key = original.replace(/^(?:hola )?rigoberto | rigoberto$/g, '')
+    .replace(/\b([a-z]{2,3}) (\d{2,3})\b/g, (whole, prefix, digits) =>
+      index.has(prefix + digits) ? prefix + digits : whole);
   const exact = index.has(original) ? index.get(original) : index.get(key);
   if (exact) return { answer: exact, suggestions: [] as Entry[] };
+  // A subject without its level should offer the matching courses before guessing.
+  if (key && !index.has(key)) {
+    const levels = new Set<Entry>();
+    for (const suffix of ['i', 'ii', 'iii', '1', '2', '3']) {
+      const item = index.get(key + ' ' + suffix);
+      if (item?.id.startsWith('course-')) levels.add(item);
+    }
+    if (levels.size > 1) return { answer: null, suggestions: [...levels] };
+  }
   const query = tokens(key);
+  const numbers = [...query].filter(word => /^\d+$/.test(word));
   const ranked = entries.filter(item => item.enabled).map(entry => {
     let score = 0;
+    const catalog = entry.id.startsWith('course-') || entry.id.startsWith('section-');
     for (const {normalized, words} of prompts(entry)) {
       if (original && original === normalized) {
         score = 3;
@@ -76,6 +90,7 @@ export function findAnswer(input: string, entries: Entry[]) {
         score = 2;
         continue;
       }
+      if (catalog && numbers.some(n => !words.has(n))) continue;
       let common = 0;
       for (const word of words) if (query.has(word)) common++;
       if (!common || (common === 1 && query.size > 1)) continue;

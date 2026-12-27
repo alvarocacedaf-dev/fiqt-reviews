@@ -67,7 +67,12 @@ export default function AssistantChat({ close }: {close: () => void}) {
     return () => { active = false; };
   }, []);
   useEffect(() => {
-    if (history.current) history.current.scrollTop = history.current.scrollHeight;
+    const log = history.current;
+    const latest = log?.lastElementChild;
+    if (log && latest && questions.length) {
+      // Keep the start of a long list (e.g. electives) visible.
+      log.scrollTop += latest.getBoundingClientRect().top - log.getBoundingClientRect().top - 16;
+    }
   }, [questions]);
   function ask(text: string) {
     if (!text.trim() || !entries) return;
