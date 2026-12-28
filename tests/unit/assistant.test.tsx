@@ -14,11 +14,11 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc }) }));
 vi.mock('@/app/admin/asistente/actions', () => ({ saveEntry:vi.fn(), discardQuestion:vi.fn() }));
 
-it('keeps 500 answers and 15000 distinct variants editable without losing overrides', () => {
-  expect(starter).toHaveLength(500);
-  expect(new Set(starter.map(item => item.id)).size).toBe(500);
-  expect(new Set(starter.map(item => item.answer)).size).toBe(500);
-  expect(starter.flatMap(item => item.aliases)).toHaveLength(15000);
+it('keeps 800 answers and 25000 distinct variants editable without losing overrides', () => {
+  expect(starter).toHaveLength(800);
+  expect(new Set(starter.map(item => item.id)).size).toBe(800);
+  expect(new Set(starter.map(item => item.answer)).size).toBe(800);
+  expect(starter.flatMap(item => item.aliases)).toHaveLength(25000);
   for (const item of starter) {
     expect(item.aliases.length, item.id).toBeLessThanOrEqual(40);
     expect(item.answer.length).toBeLessThanOrEqual(1500);
@@ -26,9 +26,28 @@ it('keeps 500 answers and 15000 distinct variants editable without losing overri
     expect(item.path ? Object.hasOwn(destinations, item.path) : item.id.startsWith('math-')).toBe(true);
   }
   const prompts = starter.flatMap(item => [item.question, ...item.aliases]);
-  expect(new Set(prompts.map(phrase)).size).toBe(15500);
+  expect(new Set(prompts.map(phrase)).size).toBe(25800);
   const override = {...starter[0], answer: 'Respuesta personalizada', enabled: false};
   expect(mergeKnowledge([override])[0]).toEqual(override);
+});
+
+it('separates physics definitions, worked examples, misconceptions and course navigation', () => {
+  for (const code of ['BFI01','BFI02','BFI03','BFI04']) {
+    const path = courses.find(item => item.code === code)?.path;
+    const group = starter.filter(item => item.id.startsWith('phys-') && item.path === path);
+    expect(group).toHaveLength(75);
+    expect(group.flatMap(entry => entry.aliases)).toHaveLength(2500);
+  }
+  for (const [question, id] of Object.entries({
+    '¿Qué es la cantidad de movimiento?':'phys-cantidad-de-movimiento',
+    'Cantidad de movimiento':'course-PI142',
+    '¿Qué es el movimiento rectilíneo uniforme?':'phys-mru',
+    '¿Qué es el MRUV?':'phys-mruv',
+    '¿Qué es RMN?':'phys-resonancia-magnetica-nuclear',
+    'Explícame la segunda ley de Newton':'phys-segunda-ley-de-newton',
+    'Dame un ejemplo de la segunda ley de Newton':'phys-segunda-ley-de-newton-ex',
+    '¿La normal siempre es igual al peso?':'phys-fuerza-normal-faq',
+  })) expect(findAnswer(question,starter).answer?.id,question).toBe(id);
 });
 
 it('links every local syllabus to its summary and marks missing documents', () => {

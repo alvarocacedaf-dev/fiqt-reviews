@@ -110,8 +110,12 @@ export function findAnswer(input: string, entries: Entry[]) {
       if (options.length > 1) return {answer: null, suggestions: options};
     }
     const topic = key.replace(/^(?:hola )?(?:que (?:es|son|significa)|explicame|como funciona|para que sirve) (?:el |la |los |las |un |una )?/, '');
-    const definition = index.get(topic);
-    if (definition?.id.startsWith('math-')) return { answer: definition, suggestions: [] as Entry[] };
+    const definition = topic === 'cantidad de movimiento' && topic !== key ? index.get('momento lineal') : index.get(topic);
+    if (definition?.id.startsWith('math-') || definition?.id.startsWith('phys-')) return { answer: definition, suggestions: [] as Entry[] };
+    const simple = key.replace(/^(?:hola |por favor |me das |dame |un )+/, '')
+      .replace(/^(ejemplo|ejercicio|problema)(?: resuelto)? (?:de la|del|sobre la|sobre el|sobre|de) /, 'ejemplo de ');
+    const physics = index.get(simple);
+    if (physics?.id.startsWith('phys-')) return {answer: physics, suggestions: [] as Entry[]};
   }
   // A subject without its level should offer the matching courses before guessing.
   if (key && !index.has(key)) {

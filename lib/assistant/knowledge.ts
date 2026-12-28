@@ -1,3 +1,4 @@
+import { physicsKnowledge } from './physicsKnowledge';
 import { mathKnowledge } from './mathKnowledge';
 import { REWARD_THRESHOLDS as goals } from '@/lib/rewardThresholds';
 import { catalogLinks, courseAnswers, sectionAnswers } from '@/lib/assistant/catalog';
@@ -741,6 +742,7 @@ const newHelp = [
 export const starter: Entry[] = [
   ...help, ...newHelp, ...courseAnswers, ...sectionAnswers, ...worksheetAnswers, ...librarySections,
   ...mathKnowledge,
+  ...physicsKnowledge,
 ];
 
 export function mergeKnowledge(overrides: Entry[]) {
