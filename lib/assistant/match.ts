@@ -101,6 +101,21 @@ export function findAnswer(input: string, entries: Entry[]) {
   const exact = index.has(original) ? index.get(original) : index.get(key);
   if (exact) return { answer: exact, suggestions: [] as Entry[] };
   if (!index.has(original) && !index.has(key)) {
+    // A conversational preamble can include unrelated numbers and words like “más”.
+    // Only use a documented count for an explicitly identified course.
+    const labCount = /\b(?:cuantos?|cuantas?|cantidad de|numero de) (?:practicas? de |sesiones? de |experiencias? de )?(?:laboratorios?|labos?|labs?)\b/.test(key);
+    if (labCount) {
+      const organicOne = /\b(?:qu ?328|(?:quimica organica|organica|orga|qo) ?(?:i|1|uno))\b/.test(key);
+      const organicTwo = /\b(?:qu ?338|(?:quimica organica|organica|orga|qo) ?(?:ii|2|dos))\b/.test(key);
+      const count = organicOne && !organicTwo
+        ? entries.find(entry => entry.enabled && entry.id === 'lab-count-qu328') : null;
+      if (count) return {answer: count, suggestions: [] as Entry[]};
+      const suggestions = entries.filter(entry => entry.enabled && entry.id.startsWith('course-') &&
+        (' ' + key + ' ').includes(' ' + entry.id.slice(7).toLowerCase() + ' '));
+      const second = index.get('qu338');
+      if (organicTwo && !suggestions.length && second?.id === 'course-QU338') suggestions.push(second);
+      return {answer: null, suggestions};
+    }
     const subject = key.match(/^(?:hola )?(?:me puedes decir |quiero saber |dime )?(?:de que (?:trata|va|se trata)|en que consiste|que (?:se ve|se estudia|se aprende|voy a aprender|aprendo|veremos|temas (?:hay|se ven|incluye|abarca|tiene|entran|cubre))(?: en| de)?|(?:resumen|temas|temario|contenido|sumilla|silabo)(?: del? silabo)?(?: del?)?|resumeme el silabo de) (?:(?:el |la )?(?:curso|asignatura) de )?(.+)$/)?.[1];
     if (subject) {
       const course = index.get(subject) ?? index.get(subject.replace(/ (iii|ii|i)$/, (_, n: string) => ' ' + n.length));

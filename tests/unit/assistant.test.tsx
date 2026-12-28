@@ -14,11 +14,23 @@ const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc }) }));
 vi.mock('@/app/admin/asistente/actions', () => ({ saveEntry:vi.fn(), discardQuestion:vi.fn() }));
 
-it('keeps 800 answers and 25000 distinct variants editable without losing overrides', () => {
-  expect(starter).toHaveLength(800);
-  expect(new Set(starter.map(item => item.id)).size).toBe(800);
-  expect(new Set(starter.map(item => item.answer)).size).toBe(800);
-  expect(starter.flatMap(item => item.aliases)).toHaveLength(25000);
+it('answers lab counts from the guide without confusing them with class hours or another course', () => {
+  for (const q of ['ya que sabes mas de 40 silabus , dime cuantos laboratorios tiene el curso de quimica organica I',
+    'QU 328, ¿cuántas prácticas de laboratorio hay?', '¿Cuántos labos llevo en orgánica 1?']) {
+    const result = findAnswer(q, starter).answer;
+    expect(result?.answer).toContain('12 prácticas');
+    expect(result?.path).toBe(courseLaboratoryGuides.QU328);
+  }
+  for (const q of ['cuántos laboratorios tiene química orgánica II','cuántos laboratorios tiene física 1']) {
+    expect(findAnswer(q,starter).answer).toBeNull();
+  }
+});
+
+it('keeps 801 answers and 25006 distinct variants editable without losing overrides', () => {
+  expect(starter).toHaveLength(801);
+  expect(new Set(starter.map(item => item.id)).size).toBe(801);
+  expect(new Set(starter.map(item => item.answer)).size).toBe(801);
+  expect(starter.flatMap(item => item.aliases)).toHaveLength(25006);
   for (const item of starter) {
     expect(item.aliases.length, item.id).toBeLessThanOrEqual(40);
     expect(item.answer.length).toBeLessThanOrEqual(1500);
@@ -26,7 +38,7 @@ it('keeps 800 answers and 25000 distinct variants editable without losing overri
     expect(item.path ? Object.hasOwn(destinations, item.path) : item.id.startsWith('math-')).toBe(true);
   }
   const prompts = starter.flatMap(item => [item.question, ...item.aliases]);
-  expect(new Set(prompts.map(phrase)).size).toBe(25800);
+  expect(new Set(prompts.map(phrase)).size).toBe(25807);
   const override = {...starter[0], answer: 'Respuesta personalizada', enabled: false};
   expect(mergeKnowledge([override])[0]).toEqual(override);
 });

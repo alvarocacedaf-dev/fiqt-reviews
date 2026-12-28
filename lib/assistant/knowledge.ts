@@ -689,6 +689,11 @@ const newHelp = [
     'pruebas de control de fisicoquímica dos', 'me sale controles y no práctica', 'qué reemplaza a las pc de qu428', 'zip de controles de fq2', 'quisiera repasar controles de fisicoquímica ii',
     'evaluaciones cortas de qu428', 'por qué qu428 no tiene prácticas calificadas', 'práctica o control en fisicoquímica 2', 'controles de años anteriores qu428', 'cómo consulto un control de fq2',
   ], 'En QU428 abre «Controles». Esa categoría ocupa el lugar de «Prácticas calificadas» en este curso. Los parciales, finales y sustitutorios están separados. Comprueba el contador de cada carpeta para saber qué hay disponible.', courseLink('QU428')),
+  faq('lab-count-qu328', '¿Cuántos laboratorios tiene Química Orgánica I?', [
+    'cuántos laboratorios tiene QU328', 'cuántos labos hay en orgánica 1',
+    'número de prácticas de laboratorio de química orgánica uno', 'cantidad de laboratorios de QU328',
+    'cuántos labs son en QO1', 'cuántas prácticas de laboratorio hay en orgánica I',
+  ], 'La guía de Química Orgánica I (QU328, edición 2021) enumera 12 prácticas de laboratorio. Puedes comprobarlo en el índice, páginas iii a vi. El sílabo 2021-2 indica que son semanales. Para saber cuántas se realizarán este ciclo, revisa el cronograma de tu sección.', organicGuide),
   faq('lab-qu328', '¿Dónde abro la guía de laboratorio de Química Orgánica I?', [
     'dónde bajo la guía de qo i', 'guía de experimentos de qu328', 'guía para mi laboratorio de orgánica uno', 'pdf de prácticas de laboratorio de orgánica i', 'separata de laboratorio qu328',
     'guía del laboratorio de química orgánica 1 uni', 'busco la guía de orga uno', 'material para el laboratorio de qu328', 'manual de experimentos de orgánica 1', 'abrir el pdf del labo de orgánica i',
